@@ -35,12 +35,27 @@ type ProductModule = {
   icon: LucideIcon;
 };
 
+type ProductPanel = {
+  kicker: string;
+  title: string;
+  titleAccent?: string;
+  body: string;
+  image: string;
+  imageAlt: string;
+  flip?: boolean;
+  objectPosition?: string;
+  imageFit?: "cover" | "contain";
+  imageBackground?: string;
+};
+
 type ProductPage = {
   title: string;
   kicker: string;
   summary: string;
   detail?: string;
   image: string;
+  imageAlt?: string;
+  imageBackground?: string;
   modules: ProductModule[];
   more?: { heading?: string; intro: string; items: { title: string; icon: LucideIcon }[] };
   flow?: {
@@ -48,8 +63,8 @@ type ProductPage = {
     intro: string;
     steps: { title: string; body: string; icon: LucideIcon }[];
   };
-  spotlight?: { kicker: string; title: string; titleAccent?: string; body: string; image: string; imageAlt: string; flip?: boolean; objectPosition?: string };
-  companion?: { kicker: string; title: string; titleAccent?: string; body: string; image: string; imageAlt: string; flip?: boolean; objectPosition?: string };
+  spotlight?: ProductPanel;
+  companion?: ProductPanel;
   closing?: { title: string; body: string; options?: { title: string; body: string; icon: LucideIcon }[] };
 };
 
@@ -246,12 +261,23 @@ const curatedProductDetails: Record<string, ProductPage> = {
     summary:
       "A comprehensive hotel and room management system featuring integrated POS, kitchen workflows, cashier operations, front desk check-ins, room availability tracking, and housekeeping management.",
     image: "https://api.beltechsolns.et/uploads/1795174334564-yes-pos_logo.jpg",
+    imageAlt: "Yes POS logo",
+    imageBackground: "#111827",
     detail: `<h2>One system from front desk to cashier</h2>
       <p>Reception staff check guests in, assign rooms and see live availability without a separate paper register. Orders placed in the restaurant, bar or through room service reach the kitchen as clear preparation tickets, and approved charges post to the correct guest folio or sales invoice.</p>
       <p>Cashiers close tables and room charges from one till, with receipts and daily settlement reports that reconcile against payments and room occupancy.</p>
       <h2>Inventory, housekeeping and local reporting</h2>
       <p>Stock levels update as items are sold or used in recipes, so managers can watch low-stock alerts, wastage and item movement. Housekeeping sees room status changes as guests check out, and supervisors can assign cleaning tasks before the next arrival.</p>
       <p>Yes POS supports Ethiopian tax handling and local payment methods, and it can be connected with BelTech ERP, accounting and HR records for a single view of daily operations.</p>`,
+    spotlight: {
+      kicker: "Yes POS",
+      title: "One system for rooms, orders and payments",
+      body: "Front desk, kitchen, cashier, inventory and housekeeping working from the same record.",
+      image: "https://api.beltechsolns.et/uploads/1795174334564-yes-pos_logo.jpg",
+      imageAlt: "Yes POS logo",
+      imageFit: "contain",
+      imageBackground: "#111827",
+    },
     modules: [
       {
         title: "Front desk and rooms",
@@ -500,10 +526,13 @@ const ProductDetail = () => {
           </div>
           <div className="relative mx-auto mt-14 max-w-3xl">
             <div className="absolute inset-x-8 top-8 h-44 rounded-[2.75rem] bg-[#0078B7] md:inset-x-16" aria-hidden="true" />
-            <div className="relative flex min-h-72 items-center justify-center rounded-[2rem] bg-white px-8 py-10 shadow-[0_28px_70px_rgba(0,70,110,0.14)]">
+            <div
+              className="relative flex min-h-72 items-center justify-center rounded-[2rem] bg-white px-8 py-10 shadow-[0_28px_70px_rgba(0,70,110,0.14)]"
+              style={product.imageBackground ? { backgroundColor: product.imageBackground } : undefined}
+            >
               <img
                 src={resolveImageUrl(product.image)}
-                alt={`${product.title} product overview`}
+                alt={product.imageAlt ?? `${product.title} product overview`}
                 width="1200"
                 height="700"
                 className="max-h-60 w-full object-contain"
@@ -544,14 +573,21 @@ const ProductDetail = () => {
           <div className="site-wide space-y-8">
             {[product.spotlight, product.companion].filter(Boolean).map((panel) => (
               <div key={panel!.kicker} className="grid min-h-80 items-stretch overflow-hidden rounded-[2rem] bg-[#f3f8fb] sm:min-h-96 lg:grid-cols-2">
-                <div className={`relative min-h-80 bg-white sm:min-h-96 ${panel!.flip ? "order-2 lg:order-2" : ""}`}>
+                <div
+                  className={`relative min-h-80 bg-white sm:min-h-96 ${panel!.flip ? "order-2 lg:order-2" : ""}`}
+                  style={panel!.imageBackground ? { backgroundColor: panel!.imageBackground } : undefined}
+                >
                   <img
                     src={resolveImageUrl(panel!.image)}
                     alt={panel!.imageAlt}
                     width="1200"
                     height="800"
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover"
+                    className={`absolute inset-0 h-full w-full ${
+                      panel!.imageFit === "contain"
+                        ? "bg-white p-8 object-contain sm:p-12"
+                        : "object-cover"
+                    }`}
                     style={{ objectPosition: panel!.objectPosition ?? "center" }}
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = humanResource;
