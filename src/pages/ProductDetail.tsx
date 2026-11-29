@@ -35,6 +35,12 @@ type ProductModule = {
   icon: LucideIcon;
 };
 
+type DeepDiveCard = {
+  title: string;
+  body: string;
+  icon: LucideIcon;
+};
+
 type ProductPanel = {
   kicker: string;
   title: string;
@@ -65,6 +71,7 @@ type ProductPage = {
   };
   spotlight?: ProductPanel;
   companion?: ProductPanel;
+  deepDiveCards?: DeepDiveCard[];
   closing?: { title: string; body: string; options?: { title: string; body: string; icon: LucideIcon }[] };
 };
 
@@ -278,6 +285,28 @@ const curatedProductDetails: Record<string, ProductPage> = {
       imageFit: "contain",
       imageBackground: "#111827",
     },
+    deepDiveCards: [
+      {
+        title: "Front desk and rooms",
+        body: "Check guests in, assign rooms and see live availability. Charges post to the correct folio without a separate paper register.",
+        icon: Building2,
+      },
+      {
+        title: "Kitchen to cashier",
+        body: "Orders reach the kitchen as clear preparation tickets, then cashiers settle tables and room charges with tax-compliant receipts.",
+        icon: Wallet,
+      },
+      {
+        title: "Inventory and recipes",
+        body: "Every sale and recipe update reduces stock, so managers can watch movement, wastage and low-stock alerts in real time.",
+        icon: Boxes,
+      },
+      {
+        title: "Housekeeping and reporting",
+        body: "Room status changes become cleaning tasks, while sales, payments and occupancy feed daily reports for local decisions.",
+        icon: LayoutDashboard,
+      },
+    ],
     modules: [
       {
         title: "Front desk and rooms",
@@ -658,35 +687,83 @@ const ProductDetail = () => {
       ) : null}
 
       {/* In-Depth Product Deep Dive & Architecture (Configured via the Rich Studio Editor) */}
-      {(detailHtml || detailParagraphs.length > 0) && (
-        <section className="bg-white py-20 border-t border-gray-100">
-          <div className="site-wide max-w-5xl mx-auto px-4">
-            <div className="text-center mb-12">
-              <p className="text-sm font-bold tracking-wide text-[#0078B7] uppercase">Deep Dive & Technical Details</p>
+      {(product.deepDiveCards?.length || detailHtml || detailParagraphs.length > 0) && (
+        <section className="border-t border-gray-100 bg-white py-20">
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="mb-12 text-center">
+              <p className="text-sm font-bold uppercase tracking-wide text-[#0078B7]">
+                Deep Dive & Technical Details
+              </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 md:text-5xl">
                 Inside {product.title}
               </h2>
-              <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-                Explore comprehensive specifications, architecture workflows, and integration guides.
+              <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+                {product.deepDiveCards?.length
+                  ? "A closer look at the operational layers behind daily hotel, restaurant and retail work."
+                  : "Explore comprehensive specifications, architecture workflows, and integration guides."}
               </p>
             </div>
 
-            <div className="bg-[#fcfdfd] border border-gray-100 rounded-3xl p-6 sm:p-12 shadow-xs">
-              {detailHtml ? (
-                <div
-                  className="blog-content leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: detailHtml }}
-                />
-              ) : (
-                <div className="blog-content space-y-6 leading-relaxed">
-                  {detailParagraphs.map((p, idx) => (
-                    <p key={idx} className="text-lg leading-relaxed text-gray-700">
-                      {p}
-                    </p>
-                  ))}
+            {product.deepDiveCards?.length ? (
+              <>
+                <div className="grid gap-6 md:grid-cols-2">
+                  {product.deepDiveCards.map((card, index) => {
+                    const Icon = card.icon;
+                    return (
+                      <article
+                        key={card.title}
+                        className="group rounded-[1.75rem] border border-gray-100 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#0078B7]/30 hover:shadow-lg"
+                      >
+                        <div className="flex items-start gap-5">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#e8f4fb] text-[#0078B7] transition group-hover:bg-[#0078B7] group-hover:text-white">
+                            <Icon className="h-6 w-6" strokeWidth={1.75} />
+                          </div>
+                          <div>
+                            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0078B7]">
+                              Layer {String(index + 1).padStart(2, "0")}
+                            </p>
+                            <h3 className="mt-2 text-xl font-bold text-gray-900">{card.title}</h3>
+                            <p className="mt-3 text-base leading-relaxed text-gray-600">{card.body}</p>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
-              )}
-            </div>
+
+                <div className="mt-8 flex flex-col gap-5 rounded-[1.75rem] bg-[#0078B7] px-8 py-8 text-white sm:flex-row sm:items-center sm:justify-between sm:px-10">
+                  <div>
+                    <h3 className="text-2xl font-bold">Connected to the rest of your operations</h3>
+                    <p className="mt-2 max-w-2xl text-base text-white/85">
+                      Sales, payments, stock and room activity can feed BelTech ERP and accounting records without retyping daily settlements.
+                    </p>
+                  </div>
+                  <Link
+                    to="/contact"
+                    className="inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#0078B7] transition hover:bg-[#e8f4fb]"
+                  >
+                    Request a walkthrough
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <div className="rounded-3xl border border-gray-100 bg-[#fcfdfd] p-6 shadow-xs sm:p-12">
+                {detailHtml ? (
+                  <div
+                    className="blog-content leading-relaxed"
+                    dangerouslySetInnerHTML={{ __html: detailHtml }}
+                  />
+                ) : (
+                  <div className="blog-content space-y-6 leading-relaxed">
+                    {detailParagraphs.map((p, idx) => (
+                      <p key={idx} className="text-lg leading-relaxed text-gray-700">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </section>
       )}
