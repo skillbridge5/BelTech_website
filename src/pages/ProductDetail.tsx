@@ -245,6 +245,30 @@ const curatedProductDetails: Record<string, ProductPage> = {
       <p>Registration, triage, consultations, admissions, investigations, prescriptions and billing all reference the same patient record. Clinicians see relevant history, laboratory results and current medication, while administrators see bed occupancy, revenue and stock levels without reconciling separate registers.</p>
       <h2>Built for local conditions</h2>
       <p>CareCentral supports on-premise installation on hospital servers so clinical work continues during internet downtime and patient data stays within the organisation. Role-based access protects sensitive records, and reports can be configured for management and regulatory needs.</p>`,
+    deepDiveIntro:
+      "A closer look at the clinical, pharmacy and reporting workflows behind Ethiopian hospitals and clinics.",
+    deepDiveCards: [
+      {
+        title: "One patient record",
+        body: "Registration, triage, notes, results, prescriptions and billing all reference the same patient file.",
+        icon: Users,
+      },
+      {
+        title: "Lab and pharmacy",
+        body: "Investigations, results and medicines update the patient record without separate paper registers.",
+        icon: Boxes,
+      },
+      {
+        title: "Beds and revenue",
+        body: "Administrators see bed occupancy, charges and stock levels together instead of reconciling departments.",
+        icon: PieChart,
+      },
+      {
+        title: "Local and secure",
+        body: "On-premise hosting, role-based access and configurable reports keep records local and controlled.",
+        icon: Shield,
+      },
+    ],
     modules: [
       {
         title: "OPD, IPD and EMR",
@@ -265,6 +289,46 @@ const curatedProductDetails: Record<string, ProductPage> = {
         title: "Billing and reports",
         body: "Unified invoices, revenue, occupancy and management reports.",
         icon: PieChart,
+      },
+      {
+        title: "Patient registration",
+        body: "One record per visit, linked to every department that treats the patient.",
+        icon: Users,
+      },
+      {
+        title: "Triage and consultation",
+        body: "Clinical notes, orders and relevant history captured at the point of care.",
+        icon: CalendarCheck,
+      },
+      {
+        title: "Bed management",
+        body: "Admissions, bed allocation and live occupancy for inpatient teams.",
+        icon: Building2,
+      },
+      {
+        title: "Patient history",
+        body: "Past visits, results and current medication visible to clinicians.",
+        icon: Fingerprint,
+      },
+      {
+        title: "Prescription tracking",
+        body: "Prescriptions and dispensing stay linked to the same patient file.",
+        icon: Shield,
+      },
+      {
+        title: "Stock levels",
+        body: "Medicine movement and current stock visible to administrators.",
+        icon: Boxes,
+      },
+      {
+        title: "Role-based access",
+        body: "Sensitive clinical records protected by role-based permissions.",
+        icon: Target,
+      },
+      {
+        title: "On-premise deployment",
+        body: "Runs on hospital servers so work continues during internet downtime.",
+        icon: Building2,
       },
     ],
     flow: {
