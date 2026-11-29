@@ -339,6 +339,41 @@ const curatedProductDetails: Record<string, ProductPage> = {
         body: "Cleaning assignments and room readiness before the next guest.",
         icon: CalendarCheck,
       },
+      {
+        title: "Guest folios",
+        body: "Room charges and restaurant orders post to the correct guest account.",
+        icon: Users,
+      },
+      {
+        title: "Local tax handling",
+        body: "Ethiopian tax rules and compliant receipts calculated at settlement.",
+        icon: Calculator,
+      },
+      {
+        title: "Daily reports",
+        body: "Sales, payments, occupancy and stock movement ready to audit.",
+        icon: PieChart,
+      },
+      {
+        title: "ERP and accounting link",
+        body: "Daily settlements can feed BelTech ERP and accounting records.",
+        icon: LayoutDashboard,
+      },
+      {
+        title: "User roles",
+        body: "Front desk, kitchen, cashier and manager access kept separate.",
+        icon: Shield,
+      },
+      {
+        title: "Recipe costing",
+        body: "Ingredient usage and item costs tracked against every sale.",
+        icon: Boxes,
+      },
+      {
+        title: "Table management",
+        body: "Table status and room-service orders visible to staff in real time.",
+        icon: Clock,
+      },
     ],
     flow: {
       heading: "The Yes POS workflow",
@@ -700,7 +735,7 @@ const ProductDetail = () => {
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
                 {product.deepDiveCards?.length
-                  ? "A closer look at the operational layers behind daily hotel, restaurant and retail work."
+                  ? "A closer look at the connected capabilities behind daily hotel, restaurant and retail work."
                   : "Explore comprehensive specifications, architecture workflows, and integration guides."}
               </p>
             </div>
@@ -708,7 +743,7 @@ const ProductDetail = () => {
             {product.deepDiveCards?.length ? (
               <>
                 <div className="grid gap-6 md:grid-cols-2">
-                  {product.deepDiveCards.map((card, index) => {
+                  {product.deepDiveCards.map((card) => {
                     const Icon = card.icon;
                     return (
                       <article
@@ -720,10 +755,7 @@ const ProductDetail = () => {
                             <Icon className="h-6 w-6" strokeWidth={1.75} />
                           </div>
                           <div>
-                            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0078B7]">
-                              Layer {String(index + 1).padStart(2, "0")}
-                            </p>
-                            <h3 className="mt-2 text-xl font-bold text-gray-900">{card.title}</h3>
+                            <h3 className="text-xl font-bold text-gray-900">{card.title}</h3>
                             <p className="mt-3 text-base leading-relaxed text-gray-600">{card.body}</p>
                           </div>
                         </div>
