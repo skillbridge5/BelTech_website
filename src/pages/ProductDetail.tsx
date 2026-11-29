@@ -73,8 +73,7 @@ type ProductPage = {
   companion?: ProductPanel;
   deepDiveCards?: DeepDiveCard[];
   deepDiveIntro?: string;
-  closing?: { title: string; body: string; options?: { title: string; body: string; icon: LucideIcon }[] };
-  hideClosingSections?: boolean;
+  hideBottomCta?: boolean;
 };
 
 const tones = ["#0078B7", "#1493D4", "#0C6A8A", "#3D8EB5"];
@@ -107,23 +106,6 @@ const defaultModuleIcons: LucideIcon[] = [
   LayoutDashboard,
   Calculator,
 ];
-
-const defaultClosing = (title: string): NonNullable<ProductPage["closing"]> => ({
-  title: `Ready to get started with ${title}?`,
-  body: "Talk to our engineering team for a full demonstration, architecture review, and deployment roadmap.",
-  options: [
-    {
-      title: "Cloud SaaS",
-      body: "Fully managed, secure cloud hosting with automatic updates, high availability, and 24/7 monitoring.",
-      icon: Shield,
-    },
-    {
-      title: "On-Premise Deployment",
-      body: "Deploy directly on your local servers for complete data residency and internal network compliance.",
-      icon: Building2,
-    },
-  ],
-});
 
 /**
  * Curated detail content for the four published products. The API still owns
@@ -233,7 +215,6 @@ const curatedProductDetails: Record<string, ProductPage> = {
         { title: "Publish payslips", body: "Employees see final payslips in the self-service portal.", icon: Users },
       ],
     },
-    closing: defaultClosing("BelTech Ethiopian HRMS"),
   },
   carecentral: {
     title: "CareCentral",
@@ -341,7 +322,6 @@ const curatedProductDetails: Record<string, ProductPage> = {
         { title: "Bill and report", body: "Charges, stock and revenue are reported together.", icon: PieChart },
       ],
     },
-    closing: defaultClosing("CareCentral"),
   },
   school360: {
     title: "School360",
@@ -444,7 +424,6 @@ const curatedProductDetails: Record<string, ProductPage> = {
         { title: "Notify parents", body: "Results, notices and fee status reach the parent portal.", icon: LayoutDashboard },
       ],
     },
-    closing: defaultClosing("School360"),
   },
   "yes-pos": {
     title: "Yes POS",
@@ -572,7 +551,7 @@ const curatedProductDetails: Record<string, ProductPage> = {
         { title: "Review daily reports", body: "Sales, payments, occupancy and stock movement are ready to audit.", icon: PieChart },
       ],
     },
-    hideClosingSections: true,
+    hideBottomCta: true,
   },
 };
 
@@ -611,7 +590,6 @@ const ProductDetail = () => {
                   imageAlt: `${curated.title} product overview`,
                 }
               : undefined),
-          closing: curated.closing ?? defaultClosing(curated.title),
         };
       }
 
@@ -669,7 +647,6 @@ const ProductDetail = () => {
           image,
           imageAlt: match.title,
         },
-        closing: defaultClosing(match.title),
       };
     };
 
@@ -986,31 +963,7 @@ const ProductDetail = () => {
         </section>
       )}
 
-      {product.closing && !product.hideClosingSections ? (
-        <section className="py-20">
-          <div className="site-wide">
-            <h2 className="text-center text-4xl font-bold tracking-tight text-gray-900 md:text-5xl">{product.closing.title}</h2>
-            <p className="mx-auto mt-4 max-w-3xl text-center text-lg leading-relaxed text-gray-600">{product.closing.body}</p>
-            {product.closing.options ? (
-              <div className="mt-12 grid gap-6 md:grid-cols-2">
-                {product.closing.options.map((option, index) => {
-                  const Icon = option.icon;
-                  const lead = index === 0;
-                  return (
-                    <article key={option.title} className={`rounded-[2rem] p-10 ${lead ? "bg-[#0078B7] text-white" : "bg-[#e8f4fb] text-gray-900"}`}>
-                      <Icon className="h-8 w-8" />
-                      <h3 className="mt-6 text-3xl font-bold">{option.title}</h3>
-                      <p className={`mt-3 text-lg leading-relaxed ${lead ? "text-white/90" : "text-gray-600"}`}>{option.body}</p>
-                    </article>
-                  );
-                })}
-              </div>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
-
-      {!product.hideClosingSections ? (
+      {!product.hideBottomCta ? (
         <section
           className="relative py-20 text-white"
           style={{
