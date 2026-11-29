@@ -90,22 +90,16 @@
       ]
     },
     "/services": {
-      "title": "ERP Implementation, Training, Automation & Software in Ethiopia | BelTech Solutions",
-      "description": "Odoo and ERPNext implementation, corporate team training, business automation, and custom software development from BelTech Solutions in Addis Ababa, Ethiopia.",
+      "title": "ERP, Bahmni EMR, Training, Automation & Software in Ethiopia | BelTech Solutions",
+      "description": "Odoo and ERPNext implementation, Bahmni EMR deployment for hospitals and clinics, corporate team training, business automation, and custom software development from BelTech Solutions in Addis Ababa, Ethiopia.",
       "type": "website",
-      "h1": "ERP services in Ethiopia",
-      "lead": "From first process map to post-go-live support, BelTech Solutions provides the services needed to make ERP software useful in day-to-day operations.",
+      "h1": "ERP and EMR services in Ethiopia",
+      "lead": "From first process map to post-go-live support, BelTech Solutions provides ERP, Bahmni EMR implementation, training and the custom software needed to make systems useful in day-to-day operations.",
       "sections": [
         {
           "h2": "ERP implementation and migration",
           "paragraphs": [
             "We document current workflows, configure Odoo or ERPNext, clean and migrate existing data, test critical transactions with your team, and launch in controlled phases. Local tax, pension and import-export requirements are validated during configuration rather than added later."
-          ]
-        },
-        {
-          "h2": "Corporate ERP training",
-          "paragraphs": [
-            "Training is organised by role, so finance, sales, warehouse and HR staff practise the transactions they perform every day. Sessions are available in English and Amharic, on site in Addis Ababa or remotely, and include short reference guides for each process."
           ]
         },
         {
@@ -118,6 +112,18 @@
           "h2": "Custom software development",
           "paragraphs": [
             "When an off-the-shelf module does not match a unique process, we build web applications, dashboards and APIs around your ERP. Custom work stays maintainable because it uses the same data model and access controls as the core system."
+          ]
+        },
+        {
+          "h2": "Bahmni EMR implementation",
+          "paragraphs": [
+            "BelTech deploys and customises Bahmni, an open-source hospital information system, for hospitals and clinics that need patient registration, clinical records, laboratory, pharmacy, billing and reporting in one place. We handle local installation, configuration, user training, go-live support and integrations such as PACS/DICOM and SNOMED CT where required."
+          ]
+        },
+        {
+          "h2": "Corporate ERP training",
+          "paragraphs": [
+            "Training is organised by role, so finance, sales, warehouse and HR staff practise the transactions they perform every day. Sessions are available in English and Amharic, on site in Addis Ababa or remotely, and include short reference guides for each process."
           ]
         }
       ],

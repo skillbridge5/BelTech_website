@@ -1,10 +1,11 @@
 import { Button } from '../components/ui/button';
 import { useEffect, type ComponentType, type ReactNode } from 'react';
 // @ts-ignore
-import { CheckCircle, Zap, Users, Globe, Settings, GraduationCap } from 'lucide-react';
+import { CheckCircle, Zap, Users, Globe, Settings, GraduationCap, HeartPulse, FlaskConical } from 'lucide-react';
 import customSoft from "./../assets/servicepage/customSoftNew.jpg";
 import servicesIntro from "./../assets/servicepage/services-intro.jpg";
 import bussinesAuto from "./../assets/servicepage/business-automation.jpg";
+import hospitalImg from "./../assets/in/hospital.jpg";
 import trainingImg from "./../assets/servicepage/training.jpg";
 import ERPImp from "./../assets/servicepage/erp_implementation.jpg";
 import above_the_footer from "./../assets/above_the_footer.jpg";
@@ -87,9 +88,9 @@ const Servicespage = () => {
       <PageIntro
         image={servicesIntro}
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
-        title="Odoo & ERPNext implementation, training, and software."
+        title="Odoo, ERPNext & Bahmni EMR implementation, training, and software."
       >
-        BelTech sets up ERP, trains your team on Odoo or ERPNext, integrates systems, and builds custom software for daily operations in Ethiopia and across Africa.
+        BelTech sets up ERP, deploys Bahmni EMR for hospitals and clinics, trains your team on Odoo or ERPNext, integrates systems, and builds custom software for daily operations in Ethiopia and across Africa.
       </PageIntro>
 
       <section id="erp-implementation" className="scroll-mt-24 bg-white py-20">
@@ -238,7 +239,7 @@ const Servicespage = () => {
         </div>
       </section>
 
-      <section id="corporate-erp-training" className="scroll-mt-24 bg-[#f7f8fa] py-20">
+      <section id="bahmni-emr-implementation" className="scroll-mt-24 bg-[#f7f8fa] py-20">
         <div className="site-wide">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -248,6 +249,61 @@ const Servicespage = () => {
             className="flex flex-col items-center gap-10 lg:flex-row lg:gap-14"
           >
             <div className="w-full lg:order-2 lg:w-1/2">
+              <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">Bahmni EMR Implementation</h2>
+              <p className="mb-8 text-base leading-relaxed text-gray-600">
+                Deploy and customize Bahmni, an open-source hospital information system, for hospitals and clinics that need patient records, clinical workflows, laboratory, pharmacy, and billing in one place. The service includes:
+              </p>
+              <ul className="space-y-3">
+                <CheckItem>Patient Registration & Clinical Records</CheckItem>
+                <CheckItem>Laboratory, Pharmacy & Billing Integration</CheckItem>
+                <CheckItem>Local Setup, Training & Go-Live Support</CheckItem>
+                <CheckItem>PACS/DICOM & SNOMED CT Integration Support</CheckItem>
+              </ul>
+            </div>
+            <ServicePhoto src={hospitalImg} alt="Bahmni EMR Implementation" fromLeft objectPosition="center" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4"
+          >
+            <FeatureCard
+              icon={HeartPulse}
+              title="Patient registration & records"
+              description="OPD/IPD workflows and clinical records in one place."
+            />
+            <FeatureCard
+              icon={FlaskConical}
+              title="Laboratory & pharmacy"
+              description="Lab results, prescriptions and stock movements connected to care."
+            />
+            <FeatureCard
+              icon={CheckCircle}
+              title="Billing & reporting"
+              description="Hospital billing, inventories and operational reports."
+            />
+            <FeatureCard
+              icon={Globe}
+              title="Integration & support"
+              description="PACS/DICOM, SNOMED CT, local setup and go-live training."
+            />
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="corporate-erp-training" className="scroll-mt-24 bg-white py-20">
+        <div className="site-wide">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col items-center gap-10 lg:flex-row lg:gap-14"
+          >
+            <div className="w-full lg:w-1/2">
               <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">Corporate ERP Training</h2>
               <p className="mb-8 text-base leading-relaxed text-gray-600">
                 BelTech trains company teams on Odoo and ERPNext. Sessions are for the people who will use the system every day, not only for IT. The training includes:
@@ -259,7 +315,7 @@ const Servicespage = () => {
                 <CheckItem>Daily work covered for the people who use the system, not only IT</CheckItem>
               </ul>
             </div>
-            <ServicePhoto src={trainingImg} alt="Corporate ERP Training" fromLeft />
+            <ServicePhoto src={trainingImg} alt="Corporate ERP Training" />
           </motion.div>
 
           <motion.div
@@ -293,7 +349,7 @@ const Servicespage = () => {
         </div>
       </section>
 
-      <section id="faq" className="scroll-mt-24 bg-white py-20">
+      <section id="faq" className="scroll-mt-24 bg-[#f7f8fa] py-20">
         <div className="site-wide max-w-3xl">
           <h2 className="mb-4 text-center text-3xl font-bold text-gray-900 md:text-4xl">
             Frequently asked questions
@@ -302,25 +358,25 @@ const Servicespage = () => {
             Straight answers about BelTech ERP implementation and training in Addis Ababa.
           </p>
           <div className="space-y-6">
-            <article className="rounded-2xl border border-gray-200 bg-[#f7f8fa] p-6">
+            <article className="rounded-2xl border border-gray-200 bg-white p-6">
               <h3 className="text-lg font-bold text-gray-900">What ERP systems does BelTech implement?</h3>
               <p className="mt-2 text-base leading-relaxed text-gray-600">
                 BelTech implements and customizes Odoo and ERPNext for finance, sales, inventory, HR, manufacturing, and related operations.
               </p>
             </article>
-            <article className="rounded-2xl border border-gray-200 bg-[#f7f8fa] p-6">
+            <article className="rounded-2xl border border-gray-200 bg-white p-6">
               <h3 className="text-lg font-bold text-gray-900">Do you train the company team after go-live?</h3>
               <p className="mt-2 text-base leading-relaxed text-gray-600">
                 Yes. Corporate ERP training is part of how BelTech works. Sessions are organised by role for the people who will use the system every day, not only for IT.
               </p>
             </article>
-            <article className="rounded-2xl border border-gray-200 bg-[#f7f8fa] p-6">
+            <article className="rounded-2xl border border-gray-200 bg-white p-6">
               <h3 className="text-lg font-bold text-gray-900">Where is BelTech based, and who do you work with?</h3>
               <p className="mt-2 text-base leading-relaxed text-gray-600">
                 BelTech Solutions is based in Addis Ababa, Ethiopia, and supports businesses across Africa that need ERP, automation, training, or custom software.
               </p>
             </article>
-            <article className="rounded-2xl border border-gray-200 bg-[#f7f8fa] p-6">
+            <article className="rounded-2xl border border-gray-200 bg-white p-6">
               <h3 className="text-lg font-bold text-gray-900">What products does BelTech offer besides implementation?</h3>
               <p className="mt-2 text-base leading-relaxed text-gray-600">
                 Products include Ethiopian HRMS for payroll and attendance, CareCentral for hospitals and clinics, and School360 for school management — all built around Odoo where relevant.

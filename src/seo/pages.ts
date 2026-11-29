@@ -35,12 +35,14 @@ export const STATIC_PAGE_SEO: Record<string, PageSeo> = {
   },
   "/services": {
     path: "/services",
-    title: title("ERP Implementation, Training, Automation & Software in Ethiopia"),
+    title: title("ERP, Bahmni EMR, Training, Automation & Software in Ethiopia"),
     description:
-      "Odoo and ERPNext implementation, corporate team training, business automation, and custom software development from BelTech Solutions in Addis Ababa, Ethiopia.",
+      "Odoo and ERPNext implementation, Bahmni EMR deployment for hospitals and clinics, corporate team training, business automation, and custom software development from BelTech Solutions in Addis Ababa, Ethiopia.",
     keywords: [
       "Odoo implementation Ethiopia",
       "ERPNext training Addis Ababa",
+      "Bahmni EMR implementation Ethiopia",
+      "hospital information system Ethiopia",
       "business automation Addis Ababa",
       "custom software Ethiopia",
       "ERP consultant Ethiopia",
