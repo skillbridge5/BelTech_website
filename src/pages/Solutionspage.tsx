@@ -190,11 +190,11 @@ const SolutionsPage = () => {
           <Button
             size="lg"
             className="bg-[#0078B7] px-8 py-3 text-lg text-white hover:bg-[#005C8A]"
-            onClick={() => {
-              window.location.href = "/contact";
-            }}
+            asChild
           >
+            <a href="/contact">
             Contact the team
+            </a>
           </Button>
         </div>
       </section>

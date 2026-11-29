@@ -236,16 +236,20 @@ const About = () => {
                             <Button
                                 size="lg"
                                 className="px-8 py-3 text-lg transition-all duration-200 hover:scale-105 bg-[#0078B7] text-white"
-                                onClick={() => window.location.href = '/contact'}
+                                asChild
                             >
+                                <a href="/contact">
                                 Contact the team
+                                </a>
                             </Button>
                             <Button
                                 size="lg"
                                 className="px-8 py-3 text-lg transition-all duration-200 hover:scale-105 bg-[#0078B7] text-white"
-                                onClick={() => window.location.href = '/solutions'}
+                                asChild
                             >
+                                <a href="/solutions">
                                 View Success Stories
+                                </a>
                             </Button>
                         </div>
                         </motion.div>

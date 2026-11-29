@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, useLocation, Link } from "react-router-dom";
 // @ts-ignore
 import { ArrowLeft, Calendar, User, Clock, Share2 } from "lucide-react";
 import { loadInsight, loadInsights } from "../api/client";
@@ -13,13 +13,17 @@ import {
   sanitizeBlogHtml,
   calculateReadingTime,
 } from "../lib/sanitizeHtml";
+import { applyPageSeo } from "../seo/applySeo";
+import { blogSeoFromInsight } from "../seo/dynamic";
 
 const defaultInsights: Insight[] = [];
 
 
 const BlogDetail = () => {
   const { id } = useParams<{ id: string }>();
+  const location = useLocation();
   const [insight, setInsight] = useState<Insight | null>(null);
+  const [related, setRelated] = useState<Insight[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -36,11 +40,27 @@ const BlogDetail = () => {
       return itemId === normalized || itemSlug === normalized;
     };
 
+    const setRelatedFrom = (item: Insight, items: Insight[]) => {
+      if (!active || !Array.isArray(items)) return;
+      setRelated(
+        items
+          .filter((candidate) => {
+            const candidateId = candidate._id || candidate.id;
+            return candidateId && candidateId !== (item._id || item.id);
+          })
+          .slice(0, 3),
+      );
+    };
+
     loadInsight(id)
       .then((item) => {
         if (!active) return;
         if (item && (item.title || item.detail)) {
           setInsight(item);
+          applyPageSeo(blogSeoFromInsight(item, location.pathname), location.pathname);
+          loadInsights(true)
+            .then((items) => setRelatedFrom(item, items))
+            .catch(() => undefined);
           setLoading(false);
           return;
         }
@@ -49,7 +69,11 @@ const BlogDetail = () => {
           const match =
             (Array.isArray(items) ? items.find(matches) : undefined) ||
             defaultInsights.find(matches);
-          if (match) setInsight(match);
+          if (match) {
+            setInsight(match);
+            applyPageSeo(blogSeoFromInsight(match, location.pathname), location.pathname);
+            setRelatedFrom(match, items);
+          }
           setLoading(false);
         });
       })
@@ -61,7 +85,7 @@ const BlogDetail = () => {
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [id, location.pathname]);
 
   const handleShare = () => {
     if (navigator.clipboard) {
@@ -170,7 +194,9 @@ const BlogDetail = () => {
           <div className="mb-12 overflow-hidden rounded-2xl border border-gray-100 shadow-md bg-gray-50">
             <img
               src={resolveImageUrl(insight.imageUrl)}
-              alt={insight.title}
+              alt={`Cover image for ${insight.title}`}
+              width="1200"
+              height="675"
               className="w-full max-h-[500px] object-cover"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = "/assets/new-logo-free.png";
@@ -213,6 +239,30 @@ const BlogDetail = () => {
           </button>
         </div>
       </article>
+
+      {related.length > 0 && (
+        <section className="border-t border-gray-100 bg-[#f8fbfe] py-14">
+          <div className="site-wide max-w-4xl">
+            <h2 className="text-2xl font-extrabold text-gray-900">Related guides</h2>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {related.map((item) => {
+                const itemId = item._id || item.id;
+                if (!itemId) return null;
+                return (
+                  <li key={itemId}>
+                    <Link
+                      to={`/blog/${itemId}`}
+                      className="block rounded-xl border border-gray-200 bg-white px-5 py-4 font-semibold text-[#0078B7] transition hover:border-[#0078B7] hover:bg-[#f0f8fd]"
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Bottom CTA */}
       <section

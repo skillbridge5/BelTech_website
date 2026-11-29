@@ -1,10 +1,19 @@
+import seoContent from "../../scripts/seo-content.json";
 import {
   COMPANY,
+  DEFAULT_OG_IMAGE,
   SITE_NAME,
   SITE_URL,
   absoluteUrl,
   type PageSeo,
 } from "./config";
+
+type FaqRoute = { faq?: { q: string; a: string }[]; h1?: string };
+type ServiceRoute = {
+  services?: { name: string; description: string; url: string }[];
+};
+
+const routes = seoContent.routes as Record<string, FaqRoute & ServiceRoute>;
 
 export function organizationJsonLd() {
   return {
@@ -13,8 +22,8 @@ export function organizationJsonLd() {
     name: COMPANY.legalName,
     legalName: COMPANY.legalName,
     url: SITE_URL,
-    logo: absoluteUrl("/favicon.png"),
-    image: absoluteUrl("/og-default.jpg"),
+    logo: COMPANY.logo,
+    image: COMPANY.image,
     email: COMPANY.email,
     telephone: COMPANY.telephone,
     priceRange: COMPANY.priceRange,
@@ -75,7 +84,7 @@ export function professionalServiceJsonLd() {
     "@id": `${SITE_URL}/#localservice`,
     name: COMPANY.legalName,
     url: SITE_URL,
-    image: absoluteUrl("/og-default.jpg"),
+    image: COMPANY.image,
     email: COMPANY.email,
     telephone: COMPANY.telephone[0],
     priceRange: COMPANY.priceRange,
@@ -104,7 +113,6 @@ export function professionalServiceJsonLd() {
 }
 
 const BREADCRUMB_LABELS: Record<string, string> = {
-  "": "Home",
   about: "About",
   services: "Services",
   solutions: "Projects",
@@ -113,12 +121,6 @@ const BREADCRUMB_LABELS: Record<string, string> = {
   contact: "Contact",
   projects: "Projects",
   products: "Products",
-  "diligent-trade": "Diligent Trade",
-  skillbridge: "SkillBridge",
-  "eyoha-digitals": "Eyoha Digitals",
-  "ethiopian-hrms": "Ethiopian HRMS",
-  carecentral: "CareCentral",
-  school360: "School360",
 };
 
 export function breadcrumbJsonLd(pathname: string) {
@@ -138,7 +140,10 @@ export function breadcrumbJsonLd(pathname: string) {
     items.push({
       "@type": "ListItem",
       position: index + 2,
-      name: BREADCRUMB_LABELS[part] || part.replace(/-/g, " "),
+      name:
+        routes[cumulative]?.h1 ||
+        BREADCRUMB_LABELS[part] ||
+        part.replace(/-/g, " "),
       item: absoluteUrl(cumulative),
     });
   });
@@ -150,59 +155,31 @@ export function breadcrumbJsonLd(pathname: string) {
 }
 
 export function servicePageJsonLd() {
+  const services = routes["/services"]?.services || [];
   return {
     "@type": "ItemList",
     name: "BelTech Solutions Services",
-    itemListElement: [
-      {
-        "@type": "Service",
-        position: 1,
-        name: "ERP Implementation",
-        description:
-          "Odoo and ERPNext implementation for manufacturing, inventory, sales, HR, and accounting.",
-        provider: { "@id": `${SITE_URL}/#organization` },
-        areaServed: "Ethiopia",
-        url: absoluteUrl("/services#erp-implementation"),
-      },
-      {
-        "@type": "Service",
-        position: 2,
-        name: "Business Automation & Integration",
-        description:
-          "Connect systems and automate operational workflows around ERP.",
-        provider: { "@id": `${SITE_URL}/#organization` },
-        url: absoluteUrl("/services#business-process-automation"),
-      },
-      {
-        "@type": "Service",
-        position: 3,
-        name: "Custom Software Development",
-        description:
-          "Custom business applications, dashboards, and API integrations.",
-        provider: { "@id": `${SITE_URL}/#organization` },
-        url: absoluteUrl("/services#custom-software-development"),
-      },
-      {
-        "@type": "Service",
-        position: 4,
-        name: "Corporate ERP Training",
-        description:
-          "Role-based Odoo and ERPNext training for finance, sales, inventory, and HR teams.",
-        provider: { "@id": `${SITE_URL}/#organization` },
-        url: absoluteUrl("/services#corporate-erp-training"),
-      },
-    ],
+    itemListElement: services.map((service, index) => ({
+      "@type": "Service",
+      position: index + 1,
+      name: service.name,
+      description: service.description,
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: "Ethiopia",
+      url: absoluteUrl(service.url),
+    })),
   };
 }
 
-export function softwareProductJsonLd(page: PageSeo, productName: string) {
+export function softwareProductJsonLd(page: PageSeo) {
   return {
     "@type": "SoftwareApplication",
-    name: productName,
+    name: page.title.split("|")[0].trim(),
     description: page.description,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     url: absoluteUrl(page.path),
+    image: page.image ? absoluteUrl(page.image) : DEFAULT_OG_IMAGE,
     provider: { "@id": `${SITE_URL}/#organization` },
     offers: {
       "@type": "Offer",
@@ -212,136 +189,42 @@ export function softwareProductJsonLd(page: PageSeo, productName: string) {
   };
 }
 
-export function homepageFaqJsonLd() {
+export function articleJsonLd(pathname: string, page: PageSeo) {
+  const canonical = absoluteUrl(page.path || pathname);
   return {
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What ERP systems does BelTech Solutions implement in Ethiopia?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "BelTech Solutions is an ERP implementer based in Addis Ababa specializing in Odoo and ERPNext. We configure modules for accounting, inventory, supply chain, manufacturing, and HR tailored specifically to Ethiopian business regulations and tax requirements.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does BelTech provide support for Ethiopian payroll and biometric attendance?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. We offer BelTech Ethiopian HRMS, which features native Ethiopian income tax calculations (0% to 35%), 7% employee pension, 11% employer pension, and direct integration with ZKTeco biometric attendance hardware.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can our company deploy Odoo or ERPNext on-premise in Addis Ababa?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. BelTech supports both secure Cloud SaaS hosting and on-premise local server deployments for businesses requiring complete data residency, offline reliability, or internal network compliance.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do you train non-technical staff and provide ongoing support?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Corporate team training is a core pillar of our implementations. We provide hands-on, role-based training for finance, inventory, sales, and HR teams in both English and Amharic, alongside SLA-backed local technical support.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How can Ethiopian businesses get a quotation or consultation?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "You can request a custom quotation or schedule a consultation by visiting our Contact page, calling +251 955 935 455 or +251 932 058 398, or emailing beltechsolns@gmail.com. Our team typically delivers tailored proposals within 24 hours.",
-        },
-      },
-    ],
+    "@type": "BlogPosting",
+    "@id": `${canonical}#article`,
+    headline: page.title.split("|")[0].trim(),
+    description: page.description,
+    image: page.image ? absoluteUrl(page.image) : DEFAULT_OG_IMAGE,
+    datePublished: page.publishedTime,
+    dateModified: page.modifiedTime || page.publishedTime,
+    author: {
+      "@type": "Organization",
+      name: page.author || SITE_NAME,
+      url: SITE_URL,
+    },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    mainEntityOfPage: { "@id": `${canonical}#webpage` },
+    articleSection: page.section,
+    keywords: page.tags?.join(", "),
+    inLanguage: "en",
   };
 }
 
-export function productFaqJsonLd(pathname: string) {
-  if (pathname.includes("ethiopian-hrms") || pathname.includes("hrms")) {
-    return {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Is BelTech Ethiopian HRMS fully compliant with Ethiopian labor and tax laws?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. It automates Ethiopian progressive income tax brackets, mandatory 7% employee and 11% employer pension contributions, severance calculations, and holiday leave policies according to current Ethiopian labor proclamations.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Does BelTech HRMS connect with ZKTeco biometric attendance devices?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. BelTech Ethiopian HRMS connects directly with ZKTeco biometric fingerprint and face recognition devices over local network or cloud sync, automatically feeding punches into shift schedules, overtime, and monthly payroll.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can employees access their payslips and request leave on mobile?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. The self-service portal lets employees view payslips, check remaining leave balances, submit leave and advance requests, and track supervisor approvals from web and mobile devices.",
-          },
-        },
-      ],
-    };
-  }
-
-  if (pathname.includes("carecentral")) {
-    return {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "What hospital departments does CareCentral ERP support in Ethiopia?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "CareCentral supports outpatient (OPD), inpatient (IPD), emergency triage, operating theatre, electronic medical records (EMR), laboratory diagnostics, pharmacy dispensary, and unified medical billing.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Does CareCentral support offline or on-premise hospital deployment?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. CareCentral can be installed directly on local hospital servers to ensure uninterrupted clinical operations, fast patient record retrieval, and local network privacy even during internet downtime.",
-          },
-        },
-      ],
-    };
-  }
-
-  if (pathname.includes("school360")) {
-    return {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "How does School360 help Ethiopian schools manage student fees and reports?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "School360 tracks student admissions, tuition fees, bus transport billing, exam grading, report cards, and automated SMS / portal notifications for parents in one unified school management ERP.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can parents view student academic performance online?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Parents can log into the School360 portal on smartphone or computer to check attendance records, exam results, disciplinary notices, and fee receipts.",
-          },
-        },
-      ],
-    };
-  }
-
-  return null;
+export function faqJsonLd(pathname: string) {
+  const faq = routes[pathname]?.faq;
+  if (!faq?.length) return null;
+  const canonical = absoluteUrl(pathname);
+  return {
+    "@type": "FAQPage",
+    "@id": `${canonical}#faq`,
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
 }
 
 export function buildJsonLdGraph(pathname: string, page: PageSeo) {
@@ -368,65 +251,19 @@ export function buildJsonLdGraph(pathname: string, page: PageSeo) {
     graph.push(professionalServiceJsonLd());
   }
 
-  if (pathname === "/") {
-    graph.push(homepageFaqJsonLd());
-  }
-
   if (pathname === "/services") {
     graph.push(servicePageJsonLd());
-    graph.push({
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "What ERP systems does BelTech implement?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "BelTech implements and customizes Odoo and ERPNext for finance, sales, inventory, HR, manufacturing, and related operations.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Do you train the company team after go-live?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Corporate ERP training is part of how BelTech works. Sessions are organised by role for the people who will use the system every day, not only for IT.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Where is BelTech based, and who do you work with?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "BelTech Solutions is based in Addis Ababa, Ethiopia, and supports businesses across Africa that need ERP, automation, training, or custom software.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What products does BelTech offer besides implementation?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Products include Ethiopian HRMS for payroll and attendance, CareCentral for hospitals and clinics, and School360 for school management.",
-          },
-        },
-      ],
-    });
+  }
+
+  const faq = faqJsonLd(pathname);
+  if (faq) graph.push(faq);
+
+  if (page.type === "article") {
+    graph.push(articleJsonLd(pathname, page));
   }
 
   if (pathname.startsWith("/products/")) {
-    const productName = pathname.includes("ethiopian-hrms")
-      ? "BelTech Ethiopian HRMS"
-      : pathname.includes("carecentral")
-        ? "CareCentral"
-        : pathname.includes("school360")
-          ? "School360"
-          : page.title;
-    graph.push(softwareProductJsonLd(page, productName));
-
-    const productFaq = productFaqJsonLd(pathname);
-    if (productFaq) {
-      graph.push(productFaq);
-    }
+    graph.push(softwareProductJsonLd(page));
   }
 
   return {

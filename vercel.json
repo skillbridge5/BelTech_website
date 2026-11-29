@@ -6,6 +6,7 @@
     { "source": "/CharityPlatform", "destination": "/projects/skillbridge", "permanent": true },
     { "source": "/RetailAuto", "destination": "/projects/eyoha-digitals", "permanent": true },
     { "source": "/insights", "destination": "/blog", "permanent": true },
+    { "source": "/insights/:id", "destination": "/blog/:id", "permanent": true },
     { "source": "/DigitalMarketingDetail", "destination": "/solutions", "permanent": true }
   ],
   "headers": [
@@ -55,9 +56,10 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/((?!assets/|favicon\\.png|og-default\\.jpg|robots\\.txt|sitemap\\.xml|vite\\.svg).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/blog/:id", "destination": "/index.html" },
+    { "source": "/insights/:id", "destination": "/index.html" },
+    { "source": "/products/:slug", "destination": "/index.html" },
+    { "source": "/projects/:slug", "destination": "/index.html" },
+    { "source": "/solutions/:slug", "destination": "/index.html" }
   ]
 }

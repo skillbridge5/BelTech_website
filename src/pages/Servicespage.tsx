@@ -411,16 +411,20 @@ const Servicespage = () => {
               <Button
                 size="lg"
                 className="bg-[#0078B7] px-8 py-3 text-lg text-white hover:bg-[#005C8A]"
-                onClick={() => { window.location.href = '/contact'; }}
+                asChild
               >
+                <a href="/contact">
                 Contact the team
+                </a>
               </Button>
               <Button
                 size="lg"
                 className="bg-[#0078B7] px-8 py-3 text-lg text-white hover:bg-[#005C8A]"
-                onClick={() => { window.location.href = '/solutions'; }}
+                asChild
               >
+                <a href="/solutions">
                 View Success Stories
+                </a>
               </Button>
             </div>
           </motion.div>

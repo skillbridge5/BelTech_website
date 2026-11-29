@@ -161,7 +161,10 @@ const Industries = () => {
                     <div className="relative overflow-hidden rounded-3xl">
                       <img
                         src={industry.image}
-                        alt={industry.title}
+                        alt={`${industry.title} operations supported by BelTech ERP`}
+                        width="800"
+                        height="600"
+                        loading="lazy"
                         className="w-full h-[400px] lg:h-[500px] object-cover transform group-hover:scale-110 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
@@ -170,9 +173,9 @@ const Industries = () => {
                           <div className="p-3 bg-[#0078B7] rounded-xl">
                             <Icon className="w-6 h-6 text-white" />
                           </div>
-                          <h3 className="text-2xl md:text-3xl font-bold text-white">
+                          <h2 className="text-2xl md:text-3xl font-bold text-white">
                             {industry.title}
-                          </h3>
+                          </h2>
                         </div>
                         <p className="text-white/90 text-lg font-medium">
                           {industry.lead}
@@ -262,16 +265,20 @@ const Industries = () => {
               <Button
                 size="lg"
                 className="px-8 py-3 text-lg transition-all duration-200 hover:scale-105 bg-[#0078B7]  text-white hover:bg-[#005C8A]"
-                onClick={() => (window.location.href = "/contact")}
+                asChild
               >
+                <a href="/contact">
                 Contact the team
+                </a>
               </Button>
               <Button
                 size="lg"
                 className="px-8 py-3 text-lg transition-all duration-200 hover:scale-105 bg-[#0078B7]  text-white hover:bg-[#005C8A]"
-                onClick={() => (window.location.href = "/solutions")}
+                asChild
               >
+                <a href="/solutions">
                 View Success Stories
+                </a>
               </Button>
             </div>
           </div>

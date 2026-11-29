@@ -79,7 +79,7 @@ const productDetailPaths: Record<string, string> = {
   "Human Resource": "/products/ethiopian-hrms",
   CareCentral: "/products/carecentral",
   School360: "/products/school360",
-  "Yes POS": "/yes-pos",
+  "Yes POS": "/contact",
 };
 
 const productHref = (product: Product) => {
@@ -100,7 +100,9 @@ const productHref = (product: Product) => {
       }
       return link;
     }
-    return link.startsWith("/") ? link : `/${link}`;
+    const path = link.startsWith("/") ? link : `/${link}`;
+    if (path === "/yes-pos") return "/contact";
+    return path;
   }
   const title = product.title.replace(/CareCental/g, "CareCentral");
   if (productDetailPaths[title]) return productDetailPaths[title];
@@ -662,8 +664,8 @@ const Homepage: React.FC = () => {
                   </span>
                 </div>
               </div>
-              <h1 className="text-4xl md:text-[64px] mb-6 leading-tight" style={{ fontFamily: 'Poppins', fontWeight: 90 }}>
-                BelTech Solutions
+              <h1 className="text-3xl md:text-[52px] mb-6 leading-tight" style={{ fontFamily: 'Poppins', fontWeight: 600 }}>
+                ERP software and implementation in Addis Ababa, Ethiopia
               </h1>
               <p className="text-2xl md:text-3xl text-white/95 max-w-2xl mx-auto mb-4 font-semibold" style={{ fontFamily: 'Poppins', fontWeight: 600 }}>
                 Streamline. Automate. Scale.
@@ -679,9 +681,11 @@ const Homepage: React.FC = () => {
                 data-analytics-cta="hero_free_consultation"
                 className="w-full sm:w-auto text-white px-8 py-3 transition-all duration-200 hover:scale-105 bg-[#0078B7]"
                 style={{ fontFamily: 'Inter', fontSize: '18px', fontWeight: 200 }}
-                onClick={() => (window.location.href = "/contact")}
+                asChild
               >
+                <a href="/contact">
                 Get a Free Consultation
+                </a>
               </Button>
 
               <TooltipProvider>
@@ -725,9 +729,11 @@ const Homepage: React.FC = () => {
                 data-analytics-cta="hero_book_demo"
                 className="w-full sm:w-auto border-white text-white px-8 py-3 transition-all duration-200 hover:scale-105 bg-transparent"
                 style={{ fontFamily: 'Inter', fontSize: '18px', fontWeight: 200 }}
-                onClick={() => (window.location.href = "/contact")}
+                asChild
               >
+                <a href="/contact">
                 Book a Demo
+                </a>
               </Button>
 
             </div>
@@ -1245,9 +1251,11 @@ const Homepage: React.FC = () => {
                     size="lg"
                     data-analytics-cta="pricing_starter_get_started"
                     className="w-full text-white bg-[#0078B7] hover:bg-[#005C8A] transition-all duration-200 font-semibold cursor-pointer"
-                    onClick={() => (window.location.href = "/contact")}
+                    asChild
                   >
+                    <a href="/contact">
                     Get Started
+                    </a>
                   </Button>
                 </div>
               </motion.div>
@@ -1305,9 +1313,11 @@ const Homepage: React.FC = () => {
                     size="lg"
                     data-analytics-cta="pricing_pro_request_demo"
                     className="w-full bg-white text-[#0078B7] hover:bg-gray-50 transition-all duration-200 font-semibold cursor-pointer shadow-md"
-                    onClick={() => (window.location.href = "/contact")}
+                    asChild
                   >
+                    <a href="/contact">
                     Request a Demo
+                    </a>
                   </Button>
                 </div>
               </motion.div>
@@ -1361,9 +1371,11 @@ const Homepage: React.FC = () => {
                     size="lg"
                     data-analytics-cta="pricing_enterprise_contact_sales"
                     className="w-full text-white bg-[#0078B7] hover:bg-[#005C8A] transition-all duration-200 font-semibold cursor-pointer"
-                    onClick={() => (window.location.href = "/contact")}
+                    asChild
                   >
+                    <a href="/contact">
                     Contact Sales
+                    </a>
                   </Button>
                 </div>
               </motion.div>
@@ -1394,9 +1406,11 @@ const Homepage: React.FC = () => {
                 size="lg"
                 data-analytics-cta="pricing_get_custom_quote_24h"
                 className="bg-[#0078B7] hover:bg-[#005C8A] text-white px-7 py-3 font-semibold shrink-0 cursor-pointer shadow-sm hover:shadow transition-all"
-                onClick={() => (window.location.href = "/contact")}
+                asChild
               >
+                <a href="/contact">
                 Get Custom Quote in 24 Hours &rarr;
+                </a>
               </Button>
             </motion.div>
           </div>
@@ -1551,23 +1565,25 @@ const Homepage: React.FC = () => {
                     key={index}
                     className="border border-gray-200 rounded-2xl bg-white overflow-hidden transition-all duration-200 shadow-xs"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : index)}
-                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-gray-50/50"
-                      aria-expanded={isOpen}
-                    >
-                      <span className="font-semibold text-gray-900 text-base md:text-lg">
-                        {faq.question}
-                      </span>
-                      <div className="shrink-0 h-8 w-8 rounded-full bg-[#0078B7]/10 text-[#0078B7] flex items-center justify-center">
-                        {isOpen ? (
-                          <ChevronUp className="h-5 w-5" />
-                        ) : (
-                          <ChevronDown className="h-5 w-5" />
-                        )}
-                      </div>
-                    </button>
+                    <h3 className="m-0">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : index)}
+                        className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-gray-50/50"
+                        aria-expanded={isOpen}
+                      >
+                        <span className="font-semibold text-gray-900 text-base md:text-lg">
+                          {faq.question}
+                        </span>
+                        <div className="shrink-0 h-8 w-8 rounded-full bg-[#0078B7]/10 text-[#0078B7] flex items-center justify-center">
+                          {isOpen ? (
+                            <ChevronUp className="h-5 w-5" />
+                          ) : (
+                            <ChevronDown className="h-5 w-5" />
+                          )}
+                        </div>
+                      </button>
+                    </h3>
                     {isOpen && (
                       <div className="px-6 pb-6 text-gray-600 leading-relaxed text-sm md:text-base border-t border-gray-100 pt-4">
                         {faq.answer}
@@ -1583,9 +1599,11 @@ const Homepage: React.FC = () => {
               <Button
                 variant="outline"
                 className="border-[#0078B7] text-[#0078B7] hover:bg-[#0078B7]/10 cursor-pointer"
-                onClick={() => (window.location.href = "/contact")}
+                asChild
               >
+                <a href="/contact">
                 Ask Our Engineering Team &rarr;
+                </a>
               </Button>
             </div>
           </div>
@@ -1628,17 +1646,21 @@ const Homepage: React.FC = () => {
                 size="lg"
                 data-analytics-cta="footer_cta_start_journey"
                 className="px-8 py-3 text-lg transition-all duration-200 hover:scale-105 bg-[#0078B7]  text-white hover:bg-[#005C8A]"
-                onClick={() => (window.location.href = "/contact")}
+                asChild
               >
+                <a href="/contact">
                 Start Your Digital Journey
+                </a>
               </Button>
               <Button
                 size="lg"
                 data-analytics-cta="footer_cta_success_stories"
                 className="px-8 py-3 text-lg transition-all duration-200 hover:scale-105 bg-[#0078B7]  text-white hover:bg-[#005C8A]"
-                onClick={() => (window.location.href = "/solutions")}
+                asChild
               >
+                <a href="/solutions">
                 View Success Stories
+                </a>
               </Button>
             </div>
           </div>

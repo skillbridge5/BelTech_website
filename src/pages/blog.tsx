@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "../components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "../components/ui/card";
 import { loadInsights } from "../api/client"; // named import
 import Hero from "./../assets/insightpage/blog-intro.jpg";
 import above_the_footer from "./../assets/above_the_footer.jpg";
@@ -31,7 +31,10 @@ const ArticleCard = ({
         <img
           className="w-full aspect-video rounded-t-lg object-cover hover:scale-105 transition-transform duration-300"
           src={resolveImageUrl(insight.imageUrl)}
-          alt={insight.title}
+          alt={`Cover image for ${insight.title}`}
+          width="1200"
+          height="675"
+          loading="lazy"
           onError={(e) => {
             (e.currentTarget as HTMLImageElement).src = "/assets/placeholder.jpg";
           }}
@@ -43,9 +46,9 @@ const ArticleCard = ({
           {insight.date ? new Date(insight.date).toLocaleDateString() : ""}
         </p>
         <Link to={detailLink}>
-          <CardTitle className="text-xl font-bold leading-tight hover:text-[#0078B7] transition-colors">
+          <h3 className="text-xl font-bold leading-tight hover:text-[#0078B7] transition-colors">
             {insight.title}
-          </CardTitle>
+          </h3>
         </Link>
       </CardHeader>
 
@@ -154,9 +157,11 @@ const Blog = () => {
             <Button
               size="lg"
               className="px-8 py-3 text-lg transition-all duration-200 hover:scale-105 bg-[#0078B7] text-white"
-              onClick={() => window.location.href = "/contact"}
+              asChild
             >
+              <a href="/contact">
               Start Your Digital Journey
+              </a>
             </Button>
           </div>
           </motion.div>

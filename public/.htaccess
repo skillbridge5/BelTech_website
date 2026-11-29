@@ -13,6 +13,7 @@
   RewriteRule ^CharityPlatform$ /projects/skillbridge [R=301,L]
   RewriteRule ^RetailAuto$ /projects/eyoha-digitals [R=301,L]
   RewriteRule ^insights$ /blog [R=301,L]
+  RewriteRule ^insights/([^/]+)$ /blog/$1 [R=301,L]
   RewriteRule ^DigitalMarketingDetail$ /solutions [R=301,L]
 
   # 1. Force HTTPS (Optional - uncomment if your SSL certificate is installed)
@@ -31,9 +32,16 @@
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Route all other URLs to index.html for React Router
-  RewriteRule ^ index.html [L]
+  # Dynamic client routes only. Unknown paths fall through to a real 404.
+  RewriteRule ^blog/[^/]+$ /index.html [L]
+  RewriteRule ^insights/[^/]+$ /index.html [L]
+  RewriteRule ^products/[^/]+$ /index.html [L]
+  RewriteRule ^projects/[^/]+$ /index.html [L]
+  RewriteRule ^solutions/[^/]+$ /index.html [L]
 </IfModule>
+
+# Real 404 status instead of a soft-200 SPA fallback.
+ErrorDocument 404 /404.html
 
 # ----------------------------------------------------------------------
 # Caching & Performance

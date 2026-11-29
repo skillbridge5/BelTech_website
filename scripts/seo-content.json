@@ -5,7 +5,10 @@
     "legalName": "BelTech Solutions",
     "url": "https://beltechsolns.et",
     "email": "beltechsolns@gmail.com",
-    "telephone": ["+251955935455", "+251932058398"],
+    "telephone": [
+      "+251955935455",
+      "+251932058398"
+    ],
     "logo": "https://beltechsolns.et/favicon.png",
     "image": "https://beltechsolns.et/og-default.jpg",
     "address": {
@@ -15,19 +18,29 @@
       "postalCode": "1000",
       "addressCountry": "ET"
     },
-    "geo": { "latitude": 9.005401, "longitude": 38.785002 },
+    "geo": {
+      "latitude": 9.005401,
+      "longitude": 38.785002
+    },
     "sameAs": [
       "https://www.linkedin.com/company/beltech-solution/",
       "https://t.me/belTechSolns",
       "https://www.youtube.com/@BeltechSolns",
       "https://www.instagram.com/beltech_solutions",
       "https://wa.me/251955935455"
-    ]
+    ],
+    "foundingDate": "2024",
+    "description": "BelTech Solutions is an enterprise ERP implementer in Addis Ababa, Ethiopia. We specialize in Odoo and ERPNext implementation, corporate team training, workflow automation, and custom software development across Africa.",
+    "salesEmail": "sales@beltechsolns.et",
+    "whatsapp": "https://wa.me/251955935455",
+    "openingHours": "Mo,Tu,We,Th,Fr 08:30-17:30",
+    "priceRange": "$$",
+    "demoUrl": "https://beltech-erp.blsglob.com/"
   },
   "routes": {
     "/": {
       "title": "BelTech Solutions Ethiopia | Odoo & ERPNext Implementation in Addis Ababa",
-      "description": "BelTech Solutions is an ERP implementer in Addis Ababa, Ethiopia. We set up Odoo and ERPNext, train corporate teams, and build automation and custom software for African enterprises.",
+      "description": "BelTech Solutions implements Odoo and ERPNext in Addis Ababa, trains teams, and builds automation and custom software for African enterprises.",
       "type": "website",
       "h1": "ERP software and implementation in Addis Ababa, Ethiopia",
       "lead": "BelTech Solutions helps Ethiopian and East African businesses run on one connected system. We implement Odoo and ERPNext, configure accounting, inventory, HR and sales, train the people who use the system, and stay available for local support after go-live.",
@@ -69,29 +82,44 @@
       "faq": [
         {
           "q": "What ERP systems does BelTech Solutions implement in Ethiopia?",
-          "a": "BelTech Solutions is an ERP implementer based in Addis Ababa specialising in Odoo and ERPNext. We configure modules for accounting, inventory, supply chain, manufacturing and HR, tailored to Ethiopian business regulations and tax requirements."
+          "a": "BelTech Solutions is an ERP implementer based in Addis Ababa specializing in Odoo and ERPNext. We configure modules for accounting, inventory, supply chain, manufacturing, and HR tailored specifically to Ethiopian business regulations and tax requirements."
         },
         {
           "q": "Does BelTech provide support for Ethiopian payroll and biometric attendance?",
-          "a": "Yes. BelTech Ethiopian HRMS supports Ethiopian income tax bands, 7% employee and 11% employer pension contributions, and integrates with ZKTeco biometric attendance devices."
+          "a": "Yes. We offer BelTech Ethiopian HRMS, which features native Ethiopian income tax calculations (0% to 35%), 7% employee pension, 11% employer pension, and direct plug-and-play integration with ZKTeco biometric attendance hardware."
         },
         {
-          "q": "Can Odoo or ERPNext be deployed on-premise in Addis Ababa?",
-          "a": "Yes. We support secure cloud hosting and on-premise deployments for businesses that need local data residency, offline operation or internal network compliance."
+          "q": "Can our company deploy Odoo or ERPNext on-premise in Addis Ababa?",
+          "a": "Yes. BelTech supports both secure Cloud SaaS hosting and on-premise local server deployments for businesses requiring complete data residency, offline reliability, or internal network compliance."
         },
         {
-          "q": "Do you train non-technical staff?",
-          "a": "Yes. Corporate ERP training is part of every implementation, with role-based sessions for finance, inventory, sales and HR teams in English and Amharic."
+          "q": "Do you train non-technical staff and provide ongoing support?",
+          "a": "Yes. Corporate team training is a core pillar of our implementations. We provide hands-on, role-based training for finance, inventory, sales, and HR teams in both English and Amharic, alongside SLA-backed local technical support."
         },
         {
-          "q": "How do I request an ERP quotation in Ethiopia?",
-          "a": "Visit our contact page, call +251 955 935 455 or +251 932 058 398, or email beltechsolns@gmail.com. We usually send a tailored proposal within 24 hours."
+          "q": "How can Ethiopian businesses get a quotation or consultation?",
+          "a": "You can request a custom quotation or schedule a consultation by visiting our Contact page, calling +251 955 935 455 or +251 932 058 398, or emailing beltechsolns@gmail.com. Our team typically delivers tailored proposals within 24 hours."
         }
-      ]
+      ],
+      "keywords": [
+        "BelTech Solutions Ethiopia",
+        "ERP implementer Addis Ababa",
+        "Odoo Ethiopia",
+        "ERPNext Ethiopia",
+        "ERP software Addis Ababa",
+        "Odoo partner Addis Ababa",
+        "business automation Ethiopia",
+        "Ethiopian ERP system"
+      ],
+      "image": "/assets/homepage/beltech-hero.jpg",
+      "lastmod": "2026-11-29",
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "ERP software and implementation in Addis Ababa, Ethiopia"
     },
     "/services": {
       "title": "ERP, Bahmni EMR, Training, Automation & Software in Ethiopia | BelTech Solutions",
-      "description": "Odoo and ERPNext implementation, Bahmni EMR deployment for hospitals and clinics, corporate team training, business automation, and custom software development from BelTech Solutions in Addis Ababa, Ethiopia.",
+      "description": "Odoo, ERPNext and Bahmni implementation, workflow automation, custom software, corporate training and local ERP support in Ethiopia.",
       "type": "website",
       "h1": "ERP and EMR services in Ethiopia",
       "lead": "From first process map to post-go-live support, BelTech Solutions provides ERP, Bahmni EMR implementation, training and the custom software needed to make systems useful in day-to-day operations.",
@@ -130,21 +158,70 @@
       "faq": [
         {
           "q": "What ERP systems does BelTech implement?",
-          "a": "BelTech implements and customises Odoo and ERPNext for finance, sales, inventory, HR, manufacturing and related operations."
+          "a": "BelTech implements and customizes Odoo and ERPNext for finance, sales, inventory, HR, manufacturing, and related operations."
         },
         {
           "q": "Do you train the company team after go-live?",
-          "a": "Yes. Corporate ERP training is part of how we work, with role-based sessions for the people who use the system every day."
+          "a": "Yes. Corporate ERP training is part of how BelTech works. Sessions are organised by role for the people who will use the system every day, not only for IT."
         },
         {
-          "q": "Where is BelTech based?",
-          "a": "BelTech Solutions is based in Addis Ababa, Ethiopia, and supports businesses across Africa that need ERP, automation, training or custom software."
+          "q": "Where is BelTech based, and who do you work with?",
+          "a": "BelTech Solutions is based in Addis Ababa, Ethiopia, and supports businesses across Africa that need ERP, automation, training, or custom software."
+        },
+        {
+          "q": "Do you implement open-source EMR systems such as Bahmni?",
+          "a": "Yes. BelTech deploys and customizes Bahmni for hospitals and clinics that need patient records, clinical workflows, laboratory, pharmacy, and billing in one system."
+        },
+        {
+          "q": "What products does BelTech offer besides implementation?",
+          "a": "Products include Ethiopian HRMS for payroll and attendance, CareCentral for hospitals and clinics, and School360 for school management — all built around Odoo where relevant."
         }
-      ]
+      ],
+      "keywords": [
+        "Odoo implementation Ethiopia",
+        "ERPNext training Addis Ababa",
+        "Bahmni EMR implementation Ethiopia",
+        "hospital information system Ethiopia",
+        "business automation Addis Ababa",
+        "custom software Ethiopia",
+        "ERP consultant Ethiopia"
+      ],
+      "image": "/assets/servicepage/services-intro.jpg",
+      "lastmod": "2026-11-29",
+      "services": [
+        {
+          "name": "ERP Implementation",
+          "description": "Odoo and ERPNext implementation for finance, sales, inventory, HR, and accounting.",
+          "url": "/services#erp-implementation"
+        },
+        {
+          "name": "Business Process Automation",
+          "description": "Workflow automation and system integration around ERP.",
+          "url": "/services#business-process-automation"
+        },
+        {
+          "name": "Custom Software Development",
+          "description": "Custom web applications, dashboards, and API integrations.",
+          "url": "/services#custom-software-development"
+        },
+        {
+          "name": "Bahmni EMR Implementation",
+          "description": "Deployment and customization of Bahmni for hospitals and clinics.",
+          "url": "/services#bahmni-emr-implementation"
+        },
+        {
+          "name": "Corporate ERP Training",
+          "description": "Role-based Odoo and ERPNext training for daily users.",
+          "url": "/services#corporate-erp-training"
+        }
+      ],
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "ERP and EMR services in Ethiopia"
     },
     "/about": {
       "title": "About Us — ERP & Digital Solutions in Addis Ababa | BelTech Solutions",
-      "description": "BelTech Solutions was founded in 2024 in Addis Ababa to help African businesses modernise with Odoo, ERPNext, corporate ERP training and tailored digital solutions.",
+      "description": "Meet the Addis Ababa ERP team behind BelTech Solutions: Odoo and ERPNext implementation, training and custom software across Africa.",
       "type": "website",
       "h1": "About BelTech Solutions",
       "lead": "We are an Addis Ababa based ERP and software company helping African organisations replace fragmented tools with systems that their teams can actually use.",
@@ -169,11 +246,21 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "BelTech Solutions Addis Ababa",
+        "ERP company Ethiopia",
+        "Odoo developers Addis Ababa"
+      ],
+      "image": "/assets/aboutPage/about-intro.jpg",
+      "lastmod": "2026-11-27",
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "About BelTech Solutions"
     },
     "/industries": {
       "title": "Industries We Serve — Retail, Manufacturing & Healthcare ERP Ethiopia | BelTech Solutions",
-      "description": "ERP and digital operations tailored for retail, manufacturing, import-export, construction, accounting firms, healthcare, and schools in Ethiopia and East Africa.",
+      "description": "ERP and automation for retail, manufacturing, healthcare, education, logistics and import-export businesses in Ethiopia and Africa.",
       "type": "website",
       "h1": "Industries we serve",
       "lead": "BelTech Solutions configures ERP software around the way different industries operate in Ethiopia, from stock-intensive retail to patient records and school administration.",
@@ -198,11 +285,22 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "ERP for retail Ethiopia",
+        "manufacturing ERP Addis Ababa",
+        "import export ERP Ethiopia",
+        "hospital ERP Ethiopia"
+      ],
+      "image": "/assets/in/industries-intro.jpg",
+      "lastmod": "2026-11-27",
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "Industries we serve"
     },
     "/solutions": {
       "title": "Projects & Case Studies — ERP Implementations in Ethiopia | BelTech Solutions",
-      "description": "Explore BelTech ERP case studies and enterprise digital systems, including Diligent Trade on Odoo, SkillBridge Institute, and Eyoha Digitals in Addis Ababa.",
+      "description": "Explore BelTech ERP implementations, websites and automation projects delivered for businesses and institutions in Addis Ababa.",
       "type": "website",
       "h1": "Projects and case studies",
       "lead": "A look at systems BelTech Solutions has delivered for businesses and institutions in Addis Ababa.",
@@ -220,11 +318,21 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "Odoo case study Ethiopia",
+        "ERP projects Addis Ababa",
+        "ERP implementation portfolio"
+      ],
+      "image": "/assets/solutionpage/projects-intro.jpg",
+      "lastmod": "2026-11-28",
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "Projects and case studies"
     },
     "/blog": {
       "title": "ERP & Digital Operations Blog — Guides for Ethiopian Businesses | BelTech Solutions",
-      "description": "Practical articles and guides on Odoo, ERPNext, biometric payroll, tax compliance, and digital business operations in Ethiopia.",
+      "description": "Practical guides on Odoo, ERPNext, Ethiopian payroll, biometric attendance and digital operations from the BelTech Solutions team.",
       "type": "website",
       "h1": "ERP and digital operations guides",
       "lead": "Practical writing from the BelTech team about ERP software, payroll compliance and running digital operations in Ethiopia.",
@@ -237,11 +345,22 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "ERP blog Ethiopia",
+        "Odoo tips Africa",
+        "Ethiopian payroll automation",
+        "ERPNext vs Odoo Ethiopia"
+      ],
+      "image": "/assets/insightpage/blog-intro.jpg",
+      "lastmod": "2026-11-29",
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "ERP and digital operations guides"
     },
     "/contact": {
       "title": "Contact BelTech Solutions — Addis Ababa, Ethiopia",
-      "description": "Talk with the BelTech Solutions engineering team in Bole Sub-City, Addis Ababa for ERP implementation, corporate training, automation, or custom software. Call +251 955 935 455 or email beltechsolns@gmail.com.",
+      "description": "Contact BelTech Solutions in Addis Ababa for ERP quotes, Odoo and ERPNext support, training and custom software consultations.",
       "type": "website",
       "h1": "Contact BelTech Solutions",
       "lead": "Tell us about your processes and we will recommend an ERP approach, provide an estimate and arrange a demonstration with your own data.",
@@ -260,11 +379,21 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "contact BelTech",
+        "ERP consultant Addis Ababa",
+        "Odoo support Ethiopia"
+      ],
+      "image": "/assets/homepage/beltech-hero.jpg",
+      "lastmod": "2026-11-27",
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "Contact BelTech Solutions"
     },
     "/products/ethiopian-hrms": {
       "title": "BelTech Ethiopian HRMS | Ethiopian Payroll & Biometric Attendance Software",
-      "description": "BelTech Ethiopian HRMS: Complete Odoo-based HR and payroll software engineered for Ethiopian labor laws. Automated tax brackets, pension deductions, ZKTeco biometric sync, and self-service.",
+      "description": "Payroll, Ethiopian tax and pension calculations, biometric attendance and employee self-service built on Odoo for local businesses.",
       "type": "product",
       "h1": "BelTech Ethiopian HRMS",
       "lead": "Payroll, attendance and HR software built in Ethiopia for Ethiopian labour rules, running on Odoo and ready to connect to biometric devices.",
@@ -285,22 +414,35 @@
       ],
       "faq": [
         {
-          "q": "Is BelTech Ethiopian HRMS compliant with Ethiopian labour and tax law?",
-          "a": "Yes. It automates progressive income tax bands, 7% employee and 11% employer pension contributions, severance calculations and leave policies according to current Ethiopian labour proclamations."
+          "q": "Is BelTech Ethiopian HRMS fully compliant with Ethiopian labor and tax laws?",
+          "a": "Yes. It automates Ethiopian progressive income tax brackets, mandatory 7% employee and 11% employer pension contributions, severance calculations, and holiday leave policies according to current Ethiopian labor proclamations."
         },
         {
-          "q": "Does it connect with ZKTeco biometric devices?",
-          "a": "Yes. Attendance punches sync over a local network or cloud connection and feed timesheets, shift management and monthly payroll."
+          "q": "Does BelTech HRMS connect with ZKTeco biometric attendance devices?",
+          "a": "Yes. BelTech Ethiopian HRMS connects directly with ZKTeco biometric fingerprint and face recognition devices over local network or cloud sync, automatically feeding punches into shift schedules, overtime, and monthly payroll."
         },
         {
-          "q": "Can employees access payslips on mobile?",
-          "a": "Yes. The self-service portal works on web and mobile for payslips, leave balances, requests and approvals."
+          "q": "Can employees access their payslips and request leave on mobile?",
+          "a": "Yes. The self-service portal lets employees view payslips, check remaining leave balances, submit leave and advance requests, and track supervisor approvals from web and mobile devices."
         }
-      ]
+      ],
+      "keywords": [
+        "Ethiopian payroll software",
+        "biometric attendance Ethiopia",
+        "Odoo HRMS Ethiopia",
+        "Ethiopian pension tax calculator",
+        "HR software Addis Ababa",
+        "ZKTeco integration Ethiopia"
+      ],
+      "image": "/assets/homepage/payroll.jpg",
+      "lastmod": "2026-11-27",
+      "imageWidth": 1152,
+      "imageHeight": 864,
+      "imageAlt": "BelTech Ethiopian HRMS"
     },
     "/products/carecentral": {
       "title": "CareCentral | Hospital & Clinic Management System in Ethiopia",
-      "description": "CareCentral is BelTech's specialised healthcare ERP for hospitals and clinics in Ethiopia: patient records, OPD/IPD, laboratory, pharmacy, and unified administration in one system.",
+      "description": "Hospital and clinic management with EMR, laboratory, pharmacy, billing and reporting for Ethiopian healthcare providers.",
       "type": "product",
       "h1": "CareCentral hospital and clinic management system",
       "lead": "CareCentral brings patient records, outpatient and inpatient care, laboratory, pharmacy and billing into one healthcare ERP for Ethiopian hospitals and clinics.",
@@ -320,18 +462,30 @@
       ],
       "faq": [
         {
-          "q": "Which hospital departments does CareCentral support?",
-          "a": "Outpatient and inpatient care, emergency triage, operating theatre, electronic medical records, laboratory, pharmacy and unified medical billing."
+          "q": "What hospital departments does CareCentral ERP support in Ethiopia?",
+          "a": "CareCentral supports outpatient (OPD), inpatient (IPD), emergency triage, operating theatre, electronic medical records (EMR), laboratory diagnostics, pharmacy dispensary, and unified medical billing."
         },
         {
-          "q": "Can it run offline or on-premise?",
-          "a": "Yes. CareCentral can be installed on local hospital servers for uninterrupted clinical operations and local data privacy."
+          "q": "Does CareCentral support offline or on-premise hospital deployment?",
+          "a": "Yes. CareCentral can be installed directly on local hospital servers to ensure uninterrupted clinical operations, fast patient record retrieval, and local network privacy even during internet downtime."
         }
-      ]
+      ],
+      "keywords": [
+        "hospital management system Ethiopia",
+        "clinic ERP Addis Ababa",
+        "healthcare software Ethiopia",
+        "EMR Ethiopia",
+        "hospital information system Addis Ababa"
+      ],
+      "image": "/assets/homepage/care.jpg",
+      "lastmod": "2026-11-27",
+      "imageWidth": 873,
+      "imageHeight": 733,
+      "imageAlt": "CareCentral hospital and clinic management system"
     },
     "/products/school360": {
       "title": "School360 | School Management System & ERP in Ethiopia",
-      "description": "School360 digitizes admissions, student records, biometric attendance, examinations, fee collection, and parent communication on an integrated Odoo school management platform in Ethiopia.",
+      "description": "Admissions, fees, exams, attendance, report cards and parent notifications in one school management system for Ethiopian schools.",
       "type": "product",
       "h1": "School360 school management system",
       "lead": "School360 manages admissions, attendance, examinations, fees and parent communication in one school ERP built for Ethiopian schools.",
@@ -346,18 +500,30 @@
       ],
       "faq": [
         {
-          "q": "How does School360 manage student fees and reports?",
-          "a": "It tracks tuition, transport billing, examinations, grading and report cards, with automated notifications to parents through the portal."
+          "q": "How does School360 help Ethiopian schools manage student fees and reports?",
+          "a": "School360 tracks student admissions, tuition fees, bus transport billing, exam grading, report cards, and automated SMS / portal notifications for parents in one unified school management ERP."
         },
         {
-          "q": "Can parents view academic performance online?",
-          "a": "Yes. Parents can check attendance, exam results, notices and fee receipts from a smartphone or computer."
+          "q": "Can parents view student academic performance online?",
+          "a": "Yes. Parents can log into the School360 portal on smartphone or computer to check attendance records, exam results, disciplinary notices, and fee receipts."
         }
-      ]
+      ],
+      "keywords": [
+        "school management system Ethiopia",
+        "school ERP Addis Ababa",
+        "Odoo education Ethiopia",
+        "school fees software Ethiopia",
+        "student information system Ethiopia"
+      ],
+      "image": "/assets/homepage/school.jpg",
+      "lastmod": "2026-11-27",
+      "imageWidth": 1280,
+      "imageHeight": 905,
+      "imageAlt": "School360 school management system"
     },
     "/blog/insight-erp-ethiopia": {
       "title": "How ERP Systems Transform Ethiopian Businesses | BelTech Solutions",
-      "description": "Why integrating sales, inventory, and finance into a single platform like Odoo or ERPNext accelerates business growth in Ethiopia.",
+      "description": "How Odoo and ERPNext help Ethiopian businesses unify finance, inventory and operations, and what to consider before implementation.",
       "type": "article",
       "h1": "How ERP systems transform Ethiopian businesses",
       "lead": "Disconnected spreadsheets make it hard to know what is actually happening in a growing company. An ERP system gives every department the same numbers.",
@@ -377,11 +543,30 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "ERP Ethiopia",
+        "Odoo benefits Addis Ababa",
+        "business operations Ethiopia"
+      ],
+      "image": "/assets/insightpage/blog-intro.jpg",
+      "lastmod": "2026-11-27",
+      "publishedTime": "2026-11-27T00:00:00Z",
+      "modifiedTime": "2026-11-29T00:00:00Z",
+      "author": "BelTech Editorial Team",
+      "section": "ERP & Digital Operations",
+      "tags": [
+        "ERP Ethiopia",
+        "Odoo benefits Addis Ababa",
+        "business operations Ethiopia"
+      ],
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "How ERP systems transform Ethiopian businesses"
     },
     "/blog/odoo-vs-erpnext-ethiopian-companies": {
       "title": "Odoo vs. ERPNext for Ethiopian Import/Export & Manufacturing Companies | BelTech Solutions",
-      "description": "A comprehensive comparison of Odoo and ERPNext for Ethiopian businesses: local tax support, multi-currency customs, licence costs, and flexibility.",
+      "description": "Compare Odoo and ERPNext for Ethiopian companies: licence costs, localisation, modules, flexibility, support and implementation effort.",
       "type": "article",
       "h1": "Odoo vs ERPNext for Ethiopian companies",
       "lead": "Both platforms can run finance, inventory and operations. The right choice depends on your processes, budget and the skills available in your team.",
@@ -405,11 +590,30 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "Odoo vs ERPNext Ethiopia",
+        "ERP comparison Ethiopia",
+        "import export software Addis Ababa"
+      ],
+      "image": "/assets/insightpage/blog-intro.jpg",
+      "lastmod": "2026-11-27",
+      "publishedTime": "2026-11-27T00:00:00Z",
+      "modifiedTime": "2026-11-29T00:00:00Z",
+      "author": "BelTech Editorial Team",
+      "section": "ERP & Digital Operations",
+      "tags": [
+        "Odoo vs ERPNext Ethiopia",
+        "ERP comparison Ethiopia",
+        "import export software Addis Ababa"
+      ],
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "Odoo vs ERPNext for Ethiopian companies"
     },
     "/blog/automate-ethiopian-payroll-pension-odoo": {
       "title": "How to Automate Ethiopian Payroll & Pension Calculations in Odoo | BelTech Solutions",
-      "description": "Step-by-step guide on configuring Ethiopian income tax brackets, 7% employee and 11% employer pension contributions, and biometric attendance sync in Odoo.",
+      "description": "Automate Ethiopian income tax, 7% employee pension and 11% employer pension in Odoo, with practical payroll configuration steps.",
       "type": "article",
       "h1": "Automating Ethiopian payroll and pension in Odoo",
       "lead": "Payroll is one of the first processes where ERP produces a visible return, because it removes repeated manual calculations and reconciliation.",
@@ -428,11 +632,30 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "Ethiopian payroll in Odoo",
+        "Ethiopian tax bracket calculation",
+        "Ethiopian pension automation"
+      ],
+      "image": "/assets/homepage/payroll.jpg",
+      "lastmod": "2026-11-27",
+      "publishedTime": "2026-11-27T00:00:00Z",
+      "modifiedTime": "2026-11-29T00:00:00Z",
+      "author": "BelTech Editorial Team",
+      "section": "ERP & Digital Operations",
+      "tags": [
+        "Ethiopian payroll in Odoo",
+        "Ethiopian tax bracket calculation",
+        "Ethiopian pension automation"
+      ],
+      "imageWidth": 1152,
+      "imageHeight": 864,
+      "imageAlt": "Automating Ethiopian payroll and pension in Odoo"
     },
     "/blog/biometric-attendance-zkteco-ethiopia": {
       "title": "Integrating ZKTeco Biometric Devices with Odoo HRMS in Ethiopia | BelTech Solutions",
-      "description": "How to connect ZKTeco fingerprint and face recognition attendance hardware with Odoo for accurate timesheets, shift management, and automated payroll.",
+      "description": "Connect ZKTeco fingerprint and face devices to Odoo for reliable attendance, overtime and payroll data in Ethiopian workplaces.",
       "type": "article",
       "h1": "Integrating ZKTeco biometric attendance with Odoo",
       "lead": "Biometric attendance removes buddy punching and manual timesheets, but only when device data reaches payroll in a reliable way.",
@@ -445,11 +668,30 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "ZKTeco Odoo Ethiopia",
+        "biometric attendance Addis Ababa",
+        "time and attendance sync"
+      ],
+      "image": "/assets/homepage/attendance.jpg",
+      "lastmod": "2026-11-27",
+      "publishedTime": "2026-11-27T00:00:00Z",
+      "modifiedTime": "2026-11-29T00:00:00Z",
+      "author": "BelTech Editorial Team",
+      "section": "ERP & Digital Operations",
+      "tags": [
+        "ZKTeco Odoo Ethiopia",
+        "biometric attendance Addis Ababa",
+        "time and attendance sync"
+      ],
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "imageAlt": "Integrating ZKTeco biometric attendance with Odoo"
     },
     "/projects/diligent-trade": {
       "title": "Diligent Trade — Odoo ERP Case Study | BelTech Solutions",
-      "description": "How BelTech implemented Odoo ERP for Diligent Trade, connecting import-export orders, inventory, and finance in one system.",
+      "description": "See how BelTech implemented Odoo ERP for Diligent Trade, connecting import, inventory, sales and accounting in Addis Ababa.",
       "type": "article",
       "h1": "Diligent Trade — Odoo ERP implementation",
       "lead": "A case study of an Odoo rollout that connected import-export orders, warehouse stock and finance for an Addis Ababa trading business.",
@@ -467,11 +709,30 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "Odoo case study Ethiopia",
+        "import export ERP Addis Ababa",
+        "ERP implementation portfolio"
+      ],
+      "image": "/assets/homepage/business-operations.jpg",
+      "lastmod": "2026-11-26",
+      "publishedTime": "2026-11-27T00:00:00Z",
+      "modifiedTime": "2026-11-29T00:00:00Z",
+      "author": "BelTech Editorial Team",
+      "section": "ERP & Digital Operations",
+      "tags": [
+        "Odoo case study Ethiopia",
+        "import export ERP Addis Ababa",
+        "ERP implementation portfolio"
+      ],
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "Diligent Trade — Odoo ERP implementation"
     },
     "/projects/skillbridge": {
       "title": "SkillBridge Institute — Website Case Study | BelTech Solutions",
-      "description": "Website BelTech built for SkillBridge Institute of Technology so programs and student enquiries live in one place.",
+      "description": "A website and digital platform project for SkillBridge Institute, designed for clear programmes, admissions and student enquiries.",
       "type": "article",
       "h1": "SkillBridge Institute website",
       "lead": "A website project that gave SkillBridge Institute a single place to present programmes and capture student enquiries.",
@@ -483,11 +744,30 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "website case study Ethiopia",
+        "school website Addis Ababa",
+        "BelTech projects"
+      ],
+      "image": "/assets/homepage/business-operations.jpg",
+      "lastmod": "2026-11-26",
+      "publishedTime": "2026-11-27T00:00:00Z",
+      "modifiedTime": "2026-11-29T00:00:00Z",
+      "author": "BelTech Editorial Team",
+      "section": "ERP & Digital Operations",
+      "tags": [
+        "website case study Ethiopia",
+        "school website Addis Ababa",
+        "BelTech projects"
+      ],
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "SkillBridge Institute website"
     },
     "/projects/eyoha-digitals": {
       "title": "Eyoha Digitals — Website Case Study | BelTech Solutions",
-      "description": "Website BelTech built for Eyoha Digitals covering services, portfolio, and consultation requests.",
+      "description": "A website project for Eyoha Digitals, built to present services, work and client enquiries with a fast, mobile-friendly experience.",
       "type": "article",
       "h1": "Eyoha Digitals website",
       "lead": "A portfolio and consultation website built for Eyoha Digitals in Addis Ababa.",
@@ -499,7 +779,26 @@
           ]
         }
       ],
-      "faq": []
+      "faq": [],
+      "keywords": [
+        "website case study Ethiopia",
+        "digital agency website Addis Ababa",
+        "BelTech projects"
+      ],
+      "image": "/assets/homepage/business-operations.jpg",
+      "lastmod": "2026-11-26",
+      "publishedTime": "2026-11-27T00:00:00Z",
+      "modifiedTime": "2026-11-29T00:00:00Z",
+      "author": "BelTech Editorial Team",
+      "section": "ERP & Digital Operations",
+      "tags": [
+        "website case study Ethiopia",
+        "digital agency website Addis Ababa",
+        "BelTech projects"
+      ],
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "Eyoha Digitals website"
     }
   }
 }

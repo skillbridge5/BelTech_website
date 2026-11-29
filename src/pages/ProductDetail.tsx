@@ -18,12 +18,14 @@ import {
 // @ts-ignore
 } from "lucide-react";
 import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { Button } from "../components/ui/button";
 import { getProducts } from "../api/client";
 import type { Product } from "../api/client";
 import { resolveImageUrl } from "../lib/image";
 import { sanitizeBlogHtml, isHtmlContent } from "../lib/sanitizeHtml";
+import { applyPageSeo } from "../seo/applySeo";
+import { productSeoFromProduct } from "../seo/dynamic";
 import above_the_footer from "../assets/above_the_footer.jpg";
 import humanResource from "../assets/homepage/human-resource.svg";
 type ProductModule = {
@@ -83,6 +85,7 @@ const defaultModuleIcons: LucideIcon[] = [
 
 const ProductDetail = () => {
   const { slug } = useParams();
+  const location = useLocation();
   const [product, setProduct] = useState<ProductPage | undefined>();
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -163,6 +166,7 @@ const ProductDetail = () => {
               ],
             },
           });
+          applyPageSeo(productSeoFromProduct(match, location.pathname), location.pathname);
         }
         setLoading(false);
       })
@@ -173,7 +177,7 @@ const ProductDetail = () => {
     return () => {
       active = false;
     };
-  }, [slug]);
+  }, [slug, location.pathname]);
 
   if (loading) {
     return (
@@ -230,7 +234,9 @@ const ProductDetail = () => {
             <div className="relative flex min-h-72 items-center justify-center rounded-[2rem] bg-white px-8 py-10 shadow-[0_28px_70px_rgba(0,70,110,0.14)]">
               <img
                 src={resolveImageUrl(product.image)}
-                alt={product.title}
+                alt={`${product.title} product overview`}
+                width="1200"
+                height="700"
                 className="max-h-60 w-full object-contain"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = humanResource;
@@ -273,6 +279,9 @@ const ProductDetail = () => {
                   <img
                     src={resolveImageUrl(panel!.image)}
                     alt={panel!.imageAlt}
+                    width="1200"
+                    height="800"
+                    loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover"
                     style={{ objectPosition: panel!.objectPosition ?? "center" }}
                     onError={(e) => {
@@ -419,11 +428,11 @@ const ProductDetail = () => {
           <Button
             size="lg"
             className="bg-[#0078B7] px-8 py-3 text-lg text-white hover:bg-[#005C8A]"
-            onClick={() => {
-              window.location.href = "/contact";
-            }}
+            asChild
           >
+            <a href="/contact">
             Contact the team
+            </a>
           </Button>
         </div>
       </section>
