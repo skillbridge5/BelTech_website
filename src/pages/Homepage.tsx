@@ -106,6 +106,23 @@ const productCardDescription = (product: Product) => {
   );
 };
 
+/** Curated card images keep all four products visually distinct in the grid. */
+const productCardImages: Record<string, string> = {
+  "/products/ethiopian-hrms": "/assets/homepage/payroll.jpg",
+  "/products/carecentral": "/assets/homepage/care.jpg",
+  "/products/school360": "/assets/homepage/school.jpg",
+  "/products/yes-pos": "https://api.beltechsolns.et/uploads/1795174334564-yes-pos_logo.jpg",
+};
+
+const productCardImage = (product: Product) => {
+  const link = (product.link || "").trim();
+  const title = (product.title || "").trim();
+  const curated =
+    productCardImages[link] || productCardImages[productDetailPaths[title] || ""];
+  if (curated) return resolveImageUrl(curated);
+  return product.imageUrl ? resolveImageUrl(product.imageUrl) : "";
+};
+
 const productHref = (product: Product) => {
   const link = (product.link || "").trim();
   if (link) {
@@ -1026,10 +1043,10 @@ const Homepage: React.FC = () => {
                 : products.map((product) => (
                 <div key={product._id} className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col">
                   <div className="flex h-56 w-full items-center justify-center overflow-hidden bg-white">
-                    {product.imageUrl ? (
+                    {productCardImage(product) ? (
                       <img
-                        src={resolveImageUrl(product.imageUrl)}
-                        alt={product.title}
+                        src={productCardImage(product)}
+                        alt={`${product.title} product image`}
                         className="h-full w-full object-contain"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = humanResource;
