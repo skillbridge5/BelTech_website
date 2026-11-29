@@ -12,6 +12,7 @@ const Footer = () => {
     { name: "Ethiopian HRMS", path: "/products/ethiopian-hrms" },
     { name: "CareCentral", path: "/products/carecentral" },
     { name: "School360", path: "/products/school360" },
+    { name: "Yes POS", path: "/products/yes-pos" },
     { name: "About", path: "/about" },
     { name: "Projects", path: "/solutions" },
     { name: "Industries", path: "/industries" },

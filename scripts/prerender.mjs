@@ -73,6 +73,7 @@ const labelFor = (segment) =>
     "ethiopian-hrms": "Ethiopian HRMS",
     carecentral: "CareCentral",
     school360: "School360",
+    "yes-pos": "Yes POS",
     "insight-erp-ethiopia": "ERP in Ethiopia",
     "odoo-vs-erpnext-ethiopian-companies": "Odoo vs ERPNext",
     "automate-ethiopian-payroll-pension-odoo": "Payroll Automation",
@@ -262,6 +263,7 @@ function bodyHtml(path, route) {
     ["/products/ethiopian-hrms", "Ethiopian HRMS"],
     ["/products/carecentral", "CareCentral"],
     ["/products/school360", "School360"],
+    ["/products/yes-pos", "Yes POS"],
   ]
     .map(([href, label]) => `<a href="${href}">${label}</a>`)
     .join(" · ");
@@ -466,7 +468,7 @@ async function loadDynamicRoutes() {
         const id = product.id || product._id || slugify(product.title);
         const link = slugify(String(product.link || "").replace(/^\/?products\//, ""));
         const path = `/products/${link || id}`;
-        if (!id || path === "/products/yes-pos" || data.routes[path] || extra[path]) continue;
+        if (!id || data.routes[path] || extra[path]) continue;
         extra[path] = {
           title: `${product.title} | BelTech Solutions`,
           description: clip(product.description || product.kicker || "BelTech Solutions product."),

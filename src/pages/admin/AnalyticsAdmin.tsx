@@ -1197,6 +1197,9 @@ const AnalyticsAdmin = () => {
                 >
                   <option value="/">Homepage (/)</option>
                   <option value="/products/ethiopian-hrms">Ethiopian HRMS Product</option>
+                  <option value="/products/carecentral">CareCentral Product</option>
+                  <option value="/products/school360">School360 Product</option>
+                  <option value="/products/yes-pos">Yes POS Product</option>
                   <option value="/products/retail-automation">Retail Automation ERP</option>
                   <option value="/projects">All Projects / Solutions</option>
                   <option value="/projects/diligent-trade">Diligent Trade Case Study</option>

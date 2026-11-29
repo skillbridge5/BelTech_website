@@ -69,7 +69,7 @@
         {
           "h2": "Products built for Ethiopian operations",
           "paragraphs": [
-            "Alongside implementation services we maintain three ready-to-use products: BelTech Ethiopian HRMS for payroll, tax and biometric attendance; CareCentral for hospitals and clinics; and School360 for admissions, fees, exams and parent communication. Each product is built on the same ERP foundation and can be connected to your wider finance and inventory records."
+            "Alongside implementation services we maintain four ready-to-use products: BelTech Ethiopian HRMS for payroll, tax and biometric attendance; CareCentral for hospitals and clinics; School360 for admissions, fees, exams and parent communication; and Yes POS for hotel, restaurant and retail operations with front desk, kitchen, cashier, room and housekeeping workflows. Each product is built on the same ERP foundation and can be connected to your wider finance and inventory records."
           ]
         },
         {
@@ -520,6 +520,56 @@
       "imageWidth": 1280,
       "imageHeight": 905,
       "imageAlt": "School360 school management system"
+    },
+    "/products/yes-pos": {
+      "title": "Yes POS | Hotel, Restaurant and Retail POS Software in Ethiopia",
+      "description": "Hotel and restaurant POS with front desk check-in, room availability, kitchen tickets, cashier payments, inventory and housekeeping workflows.",
+      "type": "product",
+      "h1": "Yes POS hotel and retail point of sale",
+      "lead": "Yes POS connects front desk check-ins, room availability, kitchen tickets, cashier payments, inventory and housekeeping in one system for Ethiopian hotels, restaurants and shops.",
+      "sections": [
+        {
+          "h2": "From room check-in to kitchen and cashier",
+          "paragraphs": [
+            "Reception staff check guests in, assign rooms and see live availability without maintaining a separate paper register. Orders placed in the restaurant, bar or through room service reach the kitchen as clear preparation tickets, and approved charges post to the correct guest folio or sales invoice.",
+            "Cashiers close tables and room charges from one till, with receipts and daily settlement reports that reconcile against payments and room occupancy."
+          ]
+        },
+        {
+          "h2": "Inventory, housekeeping and local reporting",
+          "paragraphs": [
+            "Stock levels update as items are sold or used in recipes, so managers can watch low-stock alerts, wastage and item movement. Housekeeping sees room status changes as guests check out, and supervisors can assign cleaning tasks before the next arrival.",
+            "Yes POS supports Ethiopian tax handling and local payment methods, and it can be connected with BelTech ERP, accounting and HR records for a single view of daily operations."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Yes POS only a cash register, or does it manage hotel operations too?",
+          "a": "It is both. Yes POS handles point-of-sale orders, kitchen tickets and cashier payments alongside front desk check-ins, room availability, guest charges and housekeeping status in the same system."
+        },
+        {
+          "q": "Can Yes POS work for restaurants and shops as well as hotels?",
+          "a": "Yes. The same POS, inventory and reporting tools can be used for restaurant service, retail counters and hotel room service, with pricing and tax rules configured for each operation."
+        },
+        {
+          "q": "Can Yes POS connect to BelTech ERP and accounting?",
+          "a": "Yes. Sales, payments and stock movements can be linked to BelTech ERP and accounting records, so finance teams do not have to retype daily POS settlements."
+        }
+      ],
+      "keywords": [
+        "Yes POS Ethiopia",
+        "hotel management software Ethiopia",
+        "restaurant POS Addis Ababa",
+        "hotel POS system Ethiopia",
+        "kitchen order management software",
+        "housekeeping software Ethiopia"
+      ],
+      "image": "https://api.beltechsolns.et/uploads/1795174334564-yes-pos_logo.jpg",
+      "lastmod": "2026-11-29",
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageAlt": "Yes POS hotel and retail point of sale"
     },
     "/blog/insight-erp-ethiopia": {
       "title": "How ERP Systems Transform Ethiopian Businesses | BelTech Solutions",

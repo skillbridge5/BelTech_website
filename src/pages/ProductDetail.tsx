@@ -26,6 +26,7 @@ import { resolveImageUrl } from "../lib/image";
 import { sanitizeBlogHtml, isHtmlContent } from "../lib/sanitizeHtml";
 import { applyPageSeo } from "../seo/applySeo";
 import { productSeoFromProduct } from "../seo/dynamic";
+import { resolvePageSeo } from "../seo/pages";
 import above_the_footer from "../assets/above_the_footer.jpg";
 import humanResource from "../assets/homepage/human-resource.svg";
 type ProductModule = {
@@ -83,6 +84,222 @@ const defaultModuleIcons: LucideIcon[] = [
   Calculator,
 ];
 
+const defaultClosing = (title: string): NonNullable<ProductPage["closing"]> => ({
+  title: `Ready to get started with ${title}?`,
+  body: "Talk to our engineering team for a full demonstration, architecture review, and deployment roadmap.",
+  options: [
+    {
+      title: "Cloud SaaS",
+      body: "Fully managed, secure cloud hosting with automatic updates, high availability, and 24/7 monitoring.",
+      icon: Shield,
+    },
+    {
+      title: "On-Premise Deployment",
+      body: "Deploy directly on your local servers for complete data residency and internal network compliance.",
+      icon: Building2,
+    },
+  ],
+});
+
+/**
+ * Curated detail content for the four published products. The API still owns
+ * the product list, but these records make each detail page useful even when a
+ * product has no rich text saved in the admin editor.
+ */
+const curatedProductDetails: Record<string, ProductPage> = {
+  "ethiopian-hrms": {
+    title: "BelTech Ethiopian HRMS",
+    kicker: "Payroll, tax and biometric attendance built for Ethiopia",
+    summary:
+      "Payroll, attendance and HR software built in Ethiopia for Ethiopian labour rules, running on Odoo and ready to connect to biometric devices.",
+    image: "/assets/homepage/payroll.jpg",
+    detail: `<h2>Payroll that follows Ethiopian rules</h2>
+      <p>The system calculates progressive income tax, 7% employee pension and 11% employer pension, overtime, severance and leave balances from approved attendance records. Statutory reports and payslips are generated from the same data, reducing reconciliation work at month end.</p>
+      <h2>Biometric attendance and self-service</h2>
+      <p>ZKTeco fingerprint and face recognition devices sync punches into shift schedules, overtime and payroll. Employees view payslips, request leave and track approvals through a web and mobile portal, while managers approve requests with a clear audit trail.</p>
+      <p>HRMS can be deployed in the cloud or on your own servers in Addis Ababa, and connects to the accounting and cost centres in your wider ERP system.</p>`,
+    modules: [
+      {
+        title: "Ethiopian payroll",
+        body: "Progressive income tax, pension contributions, overtime, severance and leave balances.",
+        icon: Calculator,
+      },
+      {
+        title: "Biometric attendance",
+        body: "ZKTeco fingerprint and face devices feed shifts, overtime and monthly payroll.",
+        icon: Fingerprint,
+      },
+      {
+        title: "Employee self-service",
+        body: "Payslips, leave requests and approval tracking on web and mobile.",
+        icon: Users,
+      },
+      {
+        title: "Statutory reporting",
+        body: "Payslips and HR reports generated from the same approved attendance data.",
+        icon: PieChart,
+      },
+    ],
+    flow: {
+      heading: "From punch to payslip",
+      intro: "One approved path from biometric attendance to a published payslip.",
+      steps: [
+        { title: "Capture attendance", body: "Fingerprint or face punches arrive from ZKTeco devices.", icon: Fingerprint },
+        { title: "Approve time and leave", body: "Managers review shifts, overtime and leave requests.", icon: CalendarCheck },
+        { title: "Calculate payroll", body: "Ethiopian tax, pension and deductions are applied automatically.", icon: Calculator },
+        { title: "Publish payslips", body: "Employees see final payslips in the self-service portal.", icon: Users },
+      ],
+    },
+    closing: defaultClosing("BelTech Ethiopian HRMS"),
+  },
+  carecentral: {
+    title: "CareCentral",
+    kicker: "Hospital and clinic management for Ethiopian providers",
+    summary:
+      "CareCentral brings patient records, outpatient and inpatient care, laboratory, pharmacy and billing into one healthcare ERP for Ethiopian hospitals and clinics.",
+    image: "/assets/homepage/care.jpg",
+    detail: `<h2>One record across every department</h2>
+      <p>Registration, triage, consultations, admissions, investigations, prescriptions and billing all reference the same patient record. Clinicians see relevant history, laboratory results and current medication, while administrators see bed occupancy, revenue and stock levels without reconciling separate registers.</p>
+      <h2>Built for local conditions</h2>
+      <p>CareCentral supports on-premise installation on hospital servers so clinical work continues during internet downtime and patient data stays within the organisation. Role-based access protects sensitive records, and reports can be configured for management and regulatory needs.</p>`,
+    modules: [
+      {
+        title: "OPD, IPD and EMR",
+        body: "Registration, triage, consultations, admissions and shared patient history.",
+        icon: Users,
+      },
+      {
+        title: "Laboratory",
+        body: "Investigations, results and reporting linked to the patient record.",
+        icon: Fingerprint,
+      },
+      {
+        title: "Pharmacy",
+        body: "Prescriptions, dispensing and stock movement in one place.",
+        icon: Boxes,
+      },
+      {
+        title: "Billing and reports",
+        body: "Unified invoices, revenue, occupancy and management reports.",
+        icon: PieChart,
+      },
+    ],
+    flow: {
+      heading: "The CareCentral patient flow",
+      intro: "From registration to billing without recalculating the same record.",
+      steps: [
+        { title: "Register patient", body: "Create one record for the whole visit.", icon: Users },
+        { title: "Consult and admit", body: "Clinicians record notes, orders and bed allocation.", icon: CalendarCheck },
+        { title: "Lab and pharmacy", body: "Results and medicines update the same file.", icon: Boxes },
+        { title: "Bill and report", body: "Charges, stock and revenue are reported together.", icon: PieChart },
+      ],
+    },
+    closing: defaultClosing("CareCentral"),
+  },
+  school360: {
+    title: "School360",
+    kicker: "School ERP for admissions, fees, exams and parents",
+    summary:
+      "School360 manages admissions, attendance, examinations, fees and parent communication in one school ERP built for Ethiopian schools.",
+    image: "/assets/homepage/school.jpg",
+    detail: `<h2>Administration in one place</h2>
+      <p>Admissions, student files, class allocation, biometric attendance, grading, report cards and fee collection are recorded in one system. Finance staff see outstanding fees by class and term, teachers record marks and attendance, and school leaders track enrolment and performance trends.</p>
+      <p>Parents use a web portal to check attendance, results, notices and fee receipts, reducing the volume of phone calls and paper notices.</p>`,
+    modules: [
+      {
+        title: "Admissions and student files",
+        body: "Applications, enrolment, class allocation and complete student records.",
+        icon: Users,
+      },
+      {
+        title: "Attendance and grading",
+        body: "Biometric attendance, mark entry and report card generation.",
+        icon: CalendarCheck,
+      },
+      {
+        title: "Fees and transport",
+        body: "Tuition, bus billing, receipts and outstanding balances by class and term.",
+        icon: Wallet,
+      },
+      {
+        title: "Parent portal",
+        body: "Attendance, results, notices and receipts available online.",
+        icon: LayoutDashboard,
+      },
+    ],
+    flow: {
+      heading: "The School360 academic flow",
+      intro: "One connected path from admission to report card and fee receipt.",
+      steps: [
+        { title: "Admit student", body: "Capture application, documents and class placement.", icon: Users },
+        { title: "Track attendance", body: "Daily attendance and teacher mark entry stay together.", icon: CalendarCheck },
+        { title: "Run exams", body: "Grades and report cards are produced from the same records.", icon: Target },
+        { title: "Collect fees", body: "Finance posts payments and issues receipts.", icon: Wallet },
+        { title: "Notify parents", body: "Results, notices and fee status reach the parent portal.", icon: LayoutDashboard },
+      ],
+    },
+    closing: defaultClosing("School360"),
+  },
+  "yes-pos": {
+    title: "Yes POS",
+    kicker: "Hotel, restaurant and retail point of sale for Ethiopia",
+    summary:
+      "A comprehensive hotel and room management system featuring integrated POS, kitchen workflows, cashier operations, front desk check-ins, room availability tracking, and housekeeping management.",
+    image: "https://api.beltechsolns.et/uploads/1795174334564-yes-pos_logo.jpg",
+    detail: `<h2>One system from front desk to cashier</h2>
+      <p>Reception staff check guests in, assign rooms and see live availability without a separate paper register. Orders placed in the restaurant, bar or through room service reach the kitchen as clear preparation tickets, and approved charges post to the correct guest folio or sales invoice.</p>
+      <p>Cashiers close tables and room charges from one till, with receipts and daily settlement reports that reconcile against payments and room occupancy.</p>
+      <h2>Inventory, housekeeping and local reporting</h2>
+      <p>Stock levels update as items are sold or used in recipes, so managers can watch low-stock alerts, wastage and item movement. Housekeeping sees room status changes as guests check out, and supervisors can assign cleaning tasks before the next arrival.</p>
+      <p>Yes POS supports Ethiopian tax handling and local payment methods, and it can be connected with BelTech ERP, accounting and HR records for a single view of daily operations.</p>`,
+    modules: [
+      {
+        title: "Front desk and rooms",
+        body: "Check-ins, room availability, guest folios and room status.",
+        icon: Building2,
+      },
+      {
+        title: "POS and ordering",
+        body: "Counter, restaurant, bar and room-service orders in one till.",
+        icon: Wallet,
+      },
+      {
+        title: "Kitchen workflow",
+        body: "Preparation tickets, status updates and plated-item tracking.",
+        icon: Clock,
+      },
+      {
+        title: "Payments and receipts",
+        body: "Cash, card and mobile payments with Ethiopian tax handling.",
+        icon: Shield,
+      },
+      {
+        title: "Inventory and recipes",
+        body: "Stock movement, low-stock alerts and ingredient usage.",
+        icon: Boxes,
+      },
+      {
+        title: "Housekeeping",
+        body: "Cleaning assignments and room readiness before the next guest.",
+        icon: CalendarCheck,
+      },
+    ],
+    flow: {
+      heading: "The Yes POS workflow",
+      intro: "From check-in or table order to settlement, stock update and room readiness.",
+      steps: [
+        { title: "Check in or open a table", body: "Assign a room or start a restaurant order.", icon: Building2 },
+        { title: "Take the order", body: "Add items from the POS or post a room-service charge.", icon: Wallet },
+        { title: "Prepare in the kitchen", body: "Tickets reach the kitchen and move through preparation status.", icon: Clock },
+        { title: "Settle payment", body: "Cashier closes the folio or table with a tax-compliant receipt.", icon: Shield },
+        { title: "Update rooms and stock", body: "Housekeeping gets the room; inventory records item usage.", icon: Boxes },
+        { title: "Review daily reports", body: "Sales, payments, occupancy and stock movement are ready to audit.", icon: PieChart },
+      ],
+    },
+    closing: defaultClosing("Yes POS"),
+  },
+};
+
 const ProductDetail = () => {
   const { slug } = useParams();
   const location = useLocation();
@@ -91,10 +308,111 @@ const ProductDetail = () => {
 
   useEffect(() => {
     let active = true;
+    const normalizedSlug = (slug || "").toLowerCase().trim();
+    const curated = curatedProductDetails[normalizedSlug];
+
+    const applySeo = (match?: Product) => {
+      const staticSeo = curated ? resolvePageSeo(location.pathname) : undefined;
+      if (staticSeo && !staticSeo.noindex) {
+        applyPageSeo(staticSeo, location.pathname);
+      } else if (match) {
+        applyPageSeo(productSeoFromProduct(match, location.pathname), location.pathname);
+      }
+    };
+
+    const resolveProductPage = (match?: Product): ProductPage | undefined => {
+      if (curated) {
+        return {
+          ...curated,
+          spotlight:
+            curated.spotlight ??
+            (curated.image
+              ? {
+                  kicker: curated.kicker,
+                  title: curated.title,
+                  body: curated.summary,
+                  image: curated.image,
+                  imageAlt: `${curated.title} product overview`,
+                }
+              : undefined),
+          closing: curated.closing ?? defaultClosing(curated.title),
+        };
+      }
+
+      if (!match) return undefined;
+
+      const parsedModules: ProductModule[] = (match.modules || "")
+        .split("\n")
+        .filter((line) => line.trim().length > 0)
+        .map((line, index) => {
+          const parts = line.split(/:(.+)/);
+          const title = parts[0]?.trim() || `Module ${index + 1}`;
+          const body = parts[1]?.trim() || parts[0]?.trim();
+          return { title, body, icon: defaultModuleIcons[index % defaultModuleIcons.length] };
+        });
+
+      const parsedFlow = (match.flow || "").trim()
+        ? {
+            heading: `The ${match.title} flow`,
+            intro: "One connected path through your core operational lifecycle.",
+            steps: (match.flow || "")
+              .split("\n")
+              .filter((line) => line.trim().length > 0)
+              .map((line, index) => {
+                const parts = line.split(/:(.+)/);
+                const title = parts[0]?.trim() || `Step ${index + 1}`;
+                const body = parts[1]?.trim() || parts[0]?.trim();
+                return { title, body, icon: defaultModuleIcons[index % defaultModuleIcons.length] };
+              }),
+          }
+        : parsedModules.length >= 3
+        ? {
+            heading: `The ${match.title} flow`,
+            intro: "One connected path through your core operational workflow.",
+            steps: parsedModules.slice(0, 5).map((module) => ({
+              title: module.title,
+              body: module.body,
+              icon: module.icon,
+            })),
+          }
+        : undefined;
+
+      const image = resolveImageUrl(match.imageUrl);
+      return {
+        title: match.title,
+        kicker: match.kicker || "Enterprise software engineered for high-performance operations",
+        summary: match.description || "",
+        detail: match.detail || "",
+        image,
+        modules: parsedModules,
+        flow: parsedFlow,
+        spotlight: {
+          kicker: match.kicker || "Product",
+          title: match.title,
+          body: match.description || "",
+          image,
+          imageAlt: match.title,
+        },
+        closing: defaultClosing(match.title),
+      };
+    };
+
+    if (!slug) {
+      if (active) setLoading(false);
+      return () => {
+        active = false;
+      };
+    }
+
+    if (curated) {
+      setProduct(resolveProductPage());
+      applySeo();
+      setLoading(false);
+    }
+
     getProducts()
       .then((items: Product[]) => {
-        if (!active || !Array.isArray(items) || !slug) return;
-        const normalizedSlug = slug.toLowerCase().trim();
+        if (!active || !Array.isArray(items)) return;
 
         // Find backend product matching slug, link, or id
         const match = items.find((p) => {
@@ -114,61 +432,12 @@ const ProductDetail = () => {
           );
         });
 
-        if (match) {
-          const parsedModules: ProductModule[] = (match.modules || "")
-            .split("\n")
-            .filter((l) => l.trim().length > 0)
-            .map((line, idx) => {
-              const parts = line.split(/:(.+)/);
-              const title = parts[0]?.trim() || `Module ${idx + 1}`;
-              const body = parts[1]?.trim() || parts[0]?.trim();
-              return { title, body, icon: defaultModuleIcons[idx % defaultModuleIcons.length] };
-            });
-
-          const parsedFlow = (match.flow || "").trim()
-            ? {
-                heading: `The ${match.title} flow`,
-                intro: "One connected path through your core operational lifecycle.",
-                steps: (match.flow || "")
-                  .split("\n")
-                  .filter((l) => l.trim().length > 0)
-                  .map((line, idx) => {
-                    const parts = line.split(/:(.+)/);
-                    const title = parts[0]?.trim() || `Step ${idx + 1}`;
-                    const body = parts[1]?.trim() || parts[0]?.trim();
-                    return { title, body, icon: defaultModuleIcons[idx % defaultModuleIcons.length] };
-                  }),
-              }
-            : parsedModules.length >= 3
-            ? {
-                heading: `The ${match.title} flow`,
-                intro: "One connected path through your core operational workflow.",
-                steps: parsedModules.slice(0, 5).map((m) => ({ title: m.title, body: m.body, icon: m.icon })),
-              }
-            : undefined;
-
-          const image = match.imageUrl ? resolveImageUrl(match.imageUrl) : "";
-          setProduct({
-            title: match.title,
-            kicker: match.kicker || "Enterprise software engineered for high-performance operations",
-            summary: match.description || "",
-            detail: match.detail || "",
-            image,
-            modules: parsedModules,
-            flow: parsedFlow,
-            spotlight: image ? { kicker: match.kicker || "Product", title: match.title, body: match.description || "", image, imageAlt: match.title } : undefined,
-            closing: {
-              title: `Ready to get started with ${match.title}?`,
-              body: "Talk to our engineering team for a full demonstration, architecture review, and deployment roadmap.",
-              options: [
-                { title: "Cloud SaaS", body: "Fully managed, secure cloud hosting with automatic updates, high availability, and 24/7 monitoring.", icon: Shield },
-                { title: "On-Premise Deployment", body: "Deploy directly on your local servers for complete data residency and internal network compliance.", icon: Building2 },
-              ],
-            },
-          });
-          applyPageSeo(productSeoFromProduct(match, location.pathname), location.pathname);
+        if (match || !curated) {
+          const page = resolveProductPage(match);
+          if (active) setProduct(page);
+          applySeo(match);
         }
-        setLoading(false);
+        if (active) setLoading(false);
       })
       .catch(() => {
         if (active) setLoading(false);

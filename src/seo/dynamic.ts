@@ -56,11 +56,9 @@ export function productSeoFromProduct(
   const id = product.id || product._id || slugFrom(product.title);
   const link = slugFrom(product.link || "");
   const path = requestedPath || `/products/${link || id}`;
-  const isYesPos = /yes-?pos/i.test(`${path} ${product.title} ${product.link}`);
 
   return {
     path,
-    noindex: isYesPos,
     title: `${product.title} | ${SITE_NAME}`,
     description: clip(
       product.description || product.kicker || `${product.title} from BelTech Solutions.`,

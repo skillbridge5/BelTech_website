@@ -49,6 +49,7 @@ export const STATIC_PAGE_SEO: Record<string, PageSeo> = Object.fromEntries(
 /** Legacy paths that should canonicalize to a primary URL. */
 export const CANONICAL_ALIASES: Record<string, string> = {
   "/Contact": "/contact",
+  "/yes-pos": "/products/yes-pos",
   "/Solutions": "/solutions",
   "/ERPDetail": "/projects/diligent-trade",
   "/CharityPlatform": "/projects/skillbridge",
@@ -103,21 +104,12 @@ export function resolvePageSeo(pathname: string): PageSeo {
     }
   }
 
-  if (lookup === "/yes-pos" || lookup === "/products/yes-pos") {
-    return {
-      path: lookup,
-      title: `Yes POS | ${SITE_NAME}`,
-      description: "This product page is not part of the BelTech Solutions website.",
-      noindex: true,
-    };
-  }
-
   if (lookup.startsWith("/products/")) {
     return {
       path: lookup,
       title: title("Products"),
       description:
-        "Explore BelTech software products for HR, healthcare, and schools built on Odoo.",
+        "Explore BelTech software products for HR, healthcare, schools, hospitality and point of sale built on Odoo.",
       type: "product",
     };
   }

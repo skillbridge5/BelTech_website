@@ -79,7 +79,8 @@ const productDetailPaths: Record<string, string> = {
   "Human Resource": "/products/ethiopian-hrms",
   CareCentral: "/products/carecentral",
   School360: "/products/school360",
-  "Yes POS": "/contact",
+  "Yes POS": "/products/yes-pos",
+  "Yes Pos": "/products/yes-pos",
 };
 
 const productHref = (product: Product) => {
@@ -101,7 +102,7 @@ const productHref = (product: Product) => {
       return link;
     }
     const path = link.startsWith("/") ? link : `/${link}`;
-    if (path === "/yes-pos") return "/contact";
+    if (path === "/yes-pos") return "/products/yes-pos";
     return path;
   }
   const title = product.title.replace(/CareCental/g, "CareCentral");
