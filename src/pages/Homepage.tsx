@@ -108,10 +108,27 @@ const productCardDescription = (product: Product) => {
 
 /** Curated card images keep all four products visually distinct in the grid. */
 const productCardImages: Record<string, string> = {
-  "/products/ethiopian-hrms": "/assets/homepage/payroll.jpg",
+  "/products/ethiopian-hrms": "/assets/homepage/human-resource.svg",
   "/products/carecentral": "/assets/homepage/care.jpg",
   "/products/school360": "/assets/homepage/school.jpg",
   "/products/yes-pos": "https://api.beltechsolns.et/uploads/1795174334564-yes-pos_logo.jpg",
+};
+
+const productCardOrder: Record<string, number> = {
+  "/products/ethiopian-hrms": 0,
+  "/products/yes-pos": 1,
+  "/products/carecentral": 2,
+  "/products/school360": 3,
+};
+
+const productCardOrderValue = (product: Product) => {
+  const link = (product.link || "").trim();
+  const title = (product.title || "").trim();
+  return (
+    productCardOrder[link] ??
+    productCardOrder[productDetailPaths[title] || ""] ??
+    Number.MAX_SAFE_INTEGER
+  );
 };
 
 const productCardImage = (product: Product) => {
@@ -669,6 +686,9 @@ const Homepage: React.FC = () => {
     defaultProducts as Product[]
   );
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const orderedProducts = [...products].sort(
+    (a, b) => productCardOrderValue(a) - productCardOrderValue(b)
+  );
 
   useEffect(() => {
     if (window.location.hash !== "#products") return;
@@ -1037,10 +1057,10 @@ const Homepage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {!productsReady && products.length === 0
-                ? Array.from({ length: 3 }).map((_, index) => (
+                ? Array.from({ length: 4 }).map((_, index) => (
                     <div key={index} className="h-96 animate-pulse rounded-2xl bg-white" />
                   ))
-                : products.map((product) => (
+                : orderedProducts.map((product) => (
                 <div key={product._id} className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col">
                   <div className="flex h-56 w-full items-center justify-center overflow-hidden bg-white">
                     {productCardImage(product) ? (
