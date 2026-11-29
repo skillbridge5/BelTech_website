@@ -83,16 +83,16 @@ const productDetailPaths: Record<string, string> = {
   "Yes Pos": "/products/yes-pos",
 };
 
-/** Keep the four product cards visually aligned: every description is 70 chars. */
+/** Keep the four product cards visually aligned: every description is 200 chars. */
 const productCardDescriptions: Record<string, string> = {
   "/products/ethiopian-hrms":
-    "Payroll, tax and biometric attendance built for Ethiopian enterprises.",
+    "Payroll, Ethiopian tax and pension calculations, biometric attendance, overtime, leave, and employee self-service built on Odoo for local businesses and deployable in the cloud or on your own servers.",
   "/products/carecentral":
-    "Hospital and clinic management with EMR, labs, pharmacy and invoicing.",
+    "Patient records, outpatient and inpatient care, laboratory, pharmacy, billing and management reports in one healthcare ERP for Ethiopian hospitals and clinics, with onsite hosting and access controls.",
   "/products/school360":
-    "Admissions, fees, exams, attendance, reports and parent notifications.",
+    "Admissions, students' files, attendance, exams, grading, report cards, fee collection, transport billing and parent notifications in one school ERP designed for Ethiopian schools and training centres.",
   "/products/yes-pos":
-    "Front desk, POS, kitchen, cashier, rooms and housekeeping in one tool.",
+    "Front desk check-in, room availability, restaurant and room-service ordering, kitchen tickets, cashier payments, inventory, housekeeping and daily reports in one system for Ethiopian hotels and shops.",
 };
 
 const productCardDescription = (product: Product) => {
