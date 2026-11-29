@@ -72,6 +72,7 @@ type ProductPage = {
   spotlight?: ProductPanel;
   companion?: ProductPanel;
   deepDiveCards?: DeepDiveCard[];
+  deepDiveIntro?: string;
   closing?: { title: string; body: string; options?: { title: string; body: string; icon: LucideIcon }[] };
   hideClosingSections?: boolean;
 };
@@ -141,6 +142,30 @@ const curatedProductDetails: Record<string, ProductPage> = {
       <h2>Biometric attendance and self-service</h2>
       <p>ZKTeco fingerprint and face recognition devices sync punches into shift schedules, overtime and payroll. Employees view payslips, request leave and track approvals through a web and mobile portal, while managers approve requests with a clear audit trail.</p>
       <p>HRMS can be deployed in the cloud or on your own servers in Addis Ababa, and connects to the accounting and cost centres in your wider ERP system.</p>`,
+    deepDiveIntro:
+      "A closer look at the payroll, attendance and self-service workflows behind Ethiopian HR operations.",
+    deepDiveCards: [
+      {
+        title: "Payroll engine",
+        body: "Progressive income tax, pension, overtime, severance and leave balances calculated from approved time data.",
+        icon: Calculator,
+      },
+      {
+        title: "Biometric time capture",
+        body: "ZKTeco fingerprint and face punches sync into shifts, overtime and monthly payroll without manual registers.",
+        icon: Fingerprint,
+      },
+      {
+        title: "Employee self-service",
+        body: "Payslips, leave requests and approval status available to staff on web and mobile.",
+        icon: Users,
+      },
+      {
+        title: "Deployment and integration",
+        body: "Cloud or local servers in Addis Ababa, connected to accounting and cost centres in your wider ERP.",
+        icon: Building2,
+      },
+    ],
     modules: [
       {
         title: "Ethiopian payroll",
@@ -161,6 +186,41 @@ const curatedProductDetails: Record<string, ProductPage> = {
         title: "Statutory reporting",
         body: "Payslips and HR reports generated from the same approved attendance data.",
         icon: PieChart,
+      },
+      {
+        title: "Leave management",
+        body: "Leave balances, requests and approvals tracked in one place.",
+        icon: CalendarCheck,
+      },
+      {
+        title: "Shift scheduling",
+        body: "Rosters, overtime rules and device punches aligned before payroll.",
+        icon: Clock,
+      },
+      {
+        title: "Pension and deductions",
+        body: "7% employee and 11% employer pension with statutory deductions.",
+        icon: Shield,
+      },
+      {
+        title: "Approval workflow",
+        body: "Managers review time and leave requests with a clear audit trail.",
+        icon: Target,
+      },
+      {
+        title: "Employee records",
+        body: "Contracts, documents and service history kept with payroll data.",
+        icon: Users,
+      },
+      {
+        title: "ERP and cost centres",
+        body: "Payroll postings connect to accounting and cost centres.",
+        icon: LayoutDashboard,
+      },
+      {
+        title: "Cloud or on-premise",
+        body: "Run in the cloud or on your own servers in Addis Ababa.",
+        icon: Building2,
       },
     ],
     flow: {
@@ -286,6 +346,8 @@ const curatedProductDetails: Record<string, ProductPage> = {
       imageFit: "contain",
       imageBackground: "#111827",
     },
+    deepDiveIntro:
+      "A closer look at the connected capabilities behind daily hotel, restaurant and retail work.",
     deepDiveCards: [
       {
         title: "Front desk and rooms",
@@ -735,7 +797,7 @@ const ProductDetail = () => {
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
                 {product.deepDiveCards?.length
-                  ? "A closer look at the connected capabilities behind daily hotel, restaurant and retail work."
+                  ? product.deepDiveIntro ?? "A closer look at the connected capabilities behind this product."
                   : "Explore comprehensive specifications, architecture workflows, and integration guides."}
               </p>
             </div>
