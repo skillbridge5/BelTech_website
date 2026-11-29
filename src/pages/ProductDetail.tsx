@@ -118,12 +118,30 @@ const curatedProductDetails: Record<string, ProductPage> = {
     kicker: "Payroll, tax and biometric attendance built for Ethiopia",
     summary:
       "Payroll, attendance and HR software built in Ethiopia for Ethiopian labour rules, running on Odoo and ready to connect to biometric devices.",
-    image: "/assets/homepage/payroll.jpg",
+    image: "/assets/homepage/human-resource.svg",
+    imageAlt: "Ethiopian HRMS icon",
     detail: `<h2>Payroll that follows Ethiopian rules</h2>
       <p>The system calculates progressive income tax, 7% employee pension and 11% employer pension, overtime, severance and leave balances from approved attendance records. Statutory reports and payslips are generated from the same data, reducing reconciliation work at month end.</p>
       <h2>Biometric attendance and self-service</h2>
       <p>ZKTeco fingerprint and face recognition devices sync punches into shift schedules, overtime and payroll. Employees view payslips, request leave and track approvals through a web and mobile portal, while managers approve requests with a clear audit trail.</p>
       <p>HRMS can be deployed in the cloud or on your own servers in Addis Ababa, and connects to the accounting and cost centres in your wider ERP system.</p>`,
+    spotlight: {
+      kicker: "Biometric attendance",
+      title: "Attendance machines connected to payroll",
+      body: "ZKTeco fingerprint and face devices send punches into shifts, overtime and approved time data for payroll.",
+      image: "/assets/homepage/attendance.jpg",
+      imageAlt: "Biometric attendance machine",
+    },
+    companion: {
+      kicker: "Odoo payroll",
+      title: "Payslips built for Ethiopian rules",
+      body: "Progressive tax, pension, overtime and leave balances are calculated in Odoo and published as statutory payslips.",
+      image: "/assets/homepage/odoo-payslip.png",
+      imageAlt: "Odoo payroll payslip",
+      flip: true,
+      imageFit: "contain",
+      imageBackground: "#ffffff",
+    },
     deepDiveIntro:
       "A closer look at the payroll, attendance and self-service workflows behind Ethiopian HR operations.",
     deepDiveCards: [
