@@ -73,6 +73,7 @@ type ProductPage = {
   companion?: ProductPanel;
   deepDiveCards?: DeepDiveCard[];
   closing?: { title: string; body: string; options?: { title: string; body: string; icon: LucideIcon }[] };
+  hideClosingSections?: boolean;
 };
 
 const tones = ["#0078B7", "#1493D4", "#0C6A8A", "#3D8EB5"];
@@ -351,7 +352,7 @@ const curatedProductDetails: Record<string, ProductPage> = {
         { title: "Review daily reports", body: "Sales, payments, occupancy and stock movement are ready to audit.", icon: PieChart },
       ],
     },
-    closing: defaultClosing("Yes POS"),
+    hideClosingSections: true,
   },
 };
 
@@ -768,7 +769,7 @@ const ProductDetail = () => {
         </section>
       )}
 
-      {product.closing ? (
+      {product.closing && !product.hideClosingSections ? (
         <section className="py-20">
           <div className="site-wide">
             <h2 className="text-center text-4xl font-bold tracking-tight text-gray-900 md:text-5xl">{product.closing.title}</h2>
@@ -792,32 +793,34 @@ const ProductDetail = () => {
         </section>
       ) : null}
 
-      <section
-        className="relative py-20 text-white"
-        style={{
-          backgroundImage: `url(${above_the_footer})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="absolute inset-0 bg-black/60" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0078B7] to-[#005C8A] opacity-50" />
-        <div className="site-shell relative z-10 text-center">
-          <h2 className="mb-4 text-3xl font-bold md:text-4xl">Let's discuss your project.</h2>
-          <p className="mx-auto mb-8 max-w-3xl text-xl font-normal">
-            Based in Addis Ababa, BelTech helps businesses put ERP, corporate training, automation, and custom software into daily operations.
-          </p>
-          <Button
-            size="lg"
-            className="bg-[#0078B7] px-8 py-3 text-lg text-white hover:bg-[#005C8A]"
-            asChild
-          >
-            <a href="/contact">
-            Contact the team
-            </a>
-          </Button>
-        </div>
-      </section>
+      {!product.hideClosingSections ? (
+        <section
+          className="relative py-20 text-white"
+          style={{
+            backgroundImage: `url(${above_the_footer})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
+          <div className="absolute inset-0 bg-black/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0078B7] to-[#005C8A] opacity-50" />
+          <div className="site-shell relative z-10 text-center">
+            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Let's discuss your project.</h2>
+            <p className="mx-auto mb-8 max-w-3xl text-xl font-normal">
+              Based in Addis Ababa, BelTech helps businesses put ERP, corporate training, automation, and custom software into daily operations.
+            </p>
+            <Button
+              size="lg"
+              className="bg-[#0078B7] px-8 py-3 text-lg text-white hover:bg-[#005C8A]"
+              asChild
+            >
+              <a href="/contact">
+              Contact the team
+              </a>
+            </Button>
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 };
