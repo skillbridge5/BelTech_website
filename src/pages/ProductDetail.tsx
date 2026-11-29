@@ -288,6 +288,30 @@ const curatedProductDetails: Record<string, ProductPage> = {
     detail: `<h2>Administration in one place</h2>
       <p>Admissions, student files, class allocation, biometric attendance, grading, report cards and fee collection are recorded in one system. Finance staff see outstanding fees by class and term, teachers record marks and attendance, and school leaders track enrolment and performance trends.</p>
       <p>Parents use a web portal to check attendance, results, notices and fee receipts, reducing the volume of phone calls and paper notices.</p>`,
+    deepDiveIntro:
+      "A closer look at the admissions, academic and fee workflows behind Ethiopian schools.",
+    deepDiveCards: [
+      {
+        title: "Admissions and records",
+        body: "Applications, enrolment, class placement and documents stay in one complete student file.",
+        icon: Users,
+      },
+      {
+        title: "Attendance and grading",
+        body: "Biometric attendance and teacher marks feed the same term report and report card.",
+        icon: CalendarCheck,
+      },
+      {
+        title: "Fees and receipts",
+        body: "Tuition, transport charges, outstanding balances and receipts are visible by class and term.",
+        icon: Wallet,
+      },
+      {
+        title: "Parent and leadership view",
+        body: "Parents see results and notices online while leaders track enrolment and performance trends.",
+        icon: LayoutDashboard,
+      },
+    ],
     modules: [
       {
         title: "Admissions and student files",
@@ -307,6 +331,41 @@ const curatedProductDetails: Record<string, ProductPage> = {
       {
         title: "Parent portal",
         body: "Attendance, results, notices and receipts available online.",
+        icon: LayoutDashboard,
+      },
+      {
+        title: "Class allocation",
+        body: "Students placed into the right class, section and academic term.",
+        icon: Users,
+      },
+      {
+        title: "Teacher mark entry",
+        body: "Subject marks captured by teachers and tied to term reports.",
+        icon: Target,
+      },
+      {
+        title: "Report cards",
+        body: "Report cards generated from stored marks and attendance records.",
+        icon: PieChart,
+      },
+      {
+        title: "Outstanding fees",
+        body: "Balances visible by class, student and term for finance teams.",
+        icon: Wallet,
+      },
+      {
+        title: "Fee receipts",
+        body: "Payments posted and receipts shared with parents online.",
+        icon: Shield,
+      },
+      {
+        title: "Student documents",
+        body: "Supporting documents kept with each student record.",
+        icon: Fingerprint,
+      },
+      {
+        title: "School notices",
+        body: "Announcements published directly to the parent portal.",
         icon: LayoutDashboard,
       },
     ],
