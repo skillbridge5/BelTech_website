@@ -83,6 +83,29 @@ const productDetailPaths: Record<string, string> = {
   "Yes Pos": "/products/yes-pos",
 };
 
+/** Keep the four product cards visually aligned: every description is 70 chars. */
+const productCardDescriptions: Record<string, string> = {
+  "/products/ethiopian-hrms":
+    "Payroll, tax and biometric attendance built for Ethiopian enterprises.",
+  "/products/carecentral":
+    "Hospital and clinic management with EMR, labs, pharmacy and invoicing.",
+  "/products/school360":
+    "Admissions, fees, exams, attendance, reports and parent notifications.",
+  "/products/yes-pos":
+    "Front desk, POS, kitchen, cashier, rooms and housekeeping in one tool.",
+};
+
+const productCardDescription = (product: Product) => {
+  const link = (product.link || "").trim();
+  const title = (product.title || "").trim();
+  return (
+    productCardDescriptions[link] ||
+    productCardDescriptions[productDetailPaths[title] || ""] ||
+    product.description ||
+    ""
+  );
+};
+
 const productHref = (product: Product) => {
   const link = (product.link || "").trim();
   if (link) {
@@ -1020,7 +1043,7 @@ const Homepage: React.FC = () => {
                   </div>
                   <div className="p-6 flex flex-col flex-1">
                     <h3 className="mb-3" style={{ fontFamily: 'Inter', fontSize: '21px', fontWeight: 800 }}>{product.title.replace(/CareCental/g, "CareCentral")}</h3>
-                    <p className="mb-6 flex-1" style={{ fontFamily: 'Inter', fontSize: '16px', fontWeight: 400 }}>{product.description}</p>
+                    <p className="mb-6 flex-1" style={{ fontFamily: 'Inter', fontSize: '16px', fontWeight: 400 }}>{productCardDescription(product)}</p>
                     {productHref(product).startsWith("http") ? (
                       <a
                         href={productHref(product)}
