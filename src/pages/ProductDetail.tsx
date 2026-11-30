@@ -853,6 +853,39 @@ const ProductDetail = () => {
         </section>
       ) : null}
 
+      {product.companion ? (
+        <section className="bg-white py-8">
+          <div className="site-wide space-y-8">
+            <div className="grid min-h-80 items-stretch overflow-hidden rounded-[2rem] bg-[#f3f8fb] lg:grid-cols-2">
+              <div
+                className="flex min-h-80 flex-col justify-center px-8 py-12 sm:min-h-96 lg:px-12 lg:py-16"
+              >
+                <p className="text-sm font-bold tracking-wide text-[#0078B7]">HR reporting</p>
+                <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tight text-gray-900 md:text-4xl lg:text-5xl">
+                  Payroll report preview
+                </h2>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-gray-600">
+                  Sample payslip and payroll summary produced from approved attendance and tax calculations.
+                </p>
+              </div>
+              <div className="relative min-h-80 bg-white sm:min-h-96 order-2 lg:order-2">
+                <img
+                  src={resolveImageUrl("/assets/homepage/payroll_report.png")}
+                  alt="Payroll report"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-contain sm:p-12"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = humanResource;
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {product.flow ? (
         <section className="bg-[#f3f8fb] py-20">
           <div className="site-wide">
