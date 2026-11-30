@@ -55,7 +55,7 @@ const Login = () => {
               <img
                 src={logo}
                 alt="BelTech Logo"
-                className="h-24 w-auto object-contain"
+                className="h-[4.5rem] w-auto object-contain"
               />
             </div>
             <h1 className="text-2xl font-bold text-center text-gray-900 mb-2">

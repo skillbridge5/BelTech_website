@@ -51,7 +51,7 @@ const Navbar = () => {
           <img
             src={logo}
             alt="BelTech Solutions"
-            className="h-[4.5rem] w-auto object-contain"
+            className="h-14 w-auto object-contain"
           />
         </Link>
 

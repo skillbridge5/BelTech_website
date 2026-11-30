@@ -87,7 +87,7 @@ const AdminLayout = () => {
       {/* Sidebar */}
       <aside className="w-64 bg-white border-r border-gray-200 flex flex-col fixed inset-y-0 left-0 z-40">
         <div className="p-4 border-b border-gray-200 flex items-center justify-center">
-          <img src={logo} alt="BelTech" className="h-20 w-auto object-contain" />
+          <img src={logo} alt="BelTech" className="h-[3.75rem] w-auto object-contain" />
         </div>
 
         <nav className="flex-1 p-4 space-y-1">
