@@ -856,15 +856,15 @@ const ProductDetail = () => {
       {product.companion ? (
         <section className="bg-white py-8">
           <div className="site-wide space-y-8">
-            <div className="grid min-h-[560px] items-stretch overflow-hidden rounded-[2rem] bg-[#f3f8fb] lg:grid-cols-2">
-              <div className="relative min-h-[560px] sm:min-h-[640px] bg-white">
+            <div className="grid min-h-[480px] items-stretch overflow-hidden rounded-[2rem] bg-[#f3f8fb] lg:grid-cols-2">
+              <div className="relative min-h-[480px] sm:min-h-[560px] bg-white">
                 <img
                   src={resolveImageUrl("/assets/homepage/payroll_report.png")}
                   alt="Payroll report"
                   width="1200"
                   height="800"
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-contain sm:p-6"
+                  className="absolute inset-0 h-full w-full object-contain sm:p-8"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = humanResource;
                   }}
