@@ -880,7 +880,7 @@ const ProductDetail = () => {
                   Payroll report preview
                 </h2>
                 <p className="mt-4 max-w-xl text-lg leading-relaxed text-gray-600">
-                  Sample payslip and payroll summary produced from approved attendance and tax calculations.
+                  Sample payslip and payroll report generated from approved attendance punches, Ethiopian tax bands, pension deductions and bank settlement.
                 </p>
               </div>
             </div>
