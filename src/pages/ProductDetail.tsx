@@ -131,6 +131,8 @@ const curatedProductDetails: Record<string, ProductPage> = {
       body: "ZKTeco fingerprint and face devices send punches into shifts, overtime and approved time data for payroll.",
       image: "/assets/homepage/attendance.jpg",
       imageAlt: "Biometric attendance machine",
+      imageFit: "contain",
+      imageBackground: "#ffffff",
     },
     companion: {
       kicker: "Odoo payroll",
@@ -817,9 +819,9 @@ const ProductDetail = () => {
         <section className="bg-white py-8">
           <div className="site-wide space-y-8">
             {[product.spotlight, product.companion].filter(Boolean).map((panel) => (
-              <div key={panel!.kicker} className="grid min-h-80 items-stretch overflow-hidden rounded-[2rem] bg-[#f3f8fb] sm:min-h-96 lg:grid-cols-2">
+              <div key={panel!.kicker} className="grid min-h-[480px] items-stretch overflow-hidden rounded-[2rem] bg-[#f3f8fb] sm:min-h-[560px] lg:grid-cols-2">
                 <div
-                  className={`relative min-h-80 bg-white sm:min-h-96 ${panel!.flip ? "order-2 lg:order-2" : ""}`}
+                  className={`relative min-h-[480px] bg-white sm:min-h-[560px] ${panel!.flip ? "order-2 lg:order-2" : ""}`}
                   style={panel!.imageBackground ? { backgroundColor: panel!.imageBackground } : undefined}
                 >
                   <img
@@ -830,7 +832,7 @@ const ProductDetail = () => {
                     loading="lazy"
                     className={`absolute inset-0 h-full w-full ${
                       panel!.imageFit === "contain"
-                        ? "bg-white p-8 object-contain sm:p-12"
+                        ? "bg-white p-8 object-contain sm:p-8"
                         : "object-cover"
                     }`}
                     style={{ objectPosition: panel!.objectPosition ?? "center" }}
