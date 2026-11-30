@@ -95,6 +95,11 @@ const productCardDescriptions: Record<string, string> = {
     "Front desk check-in, room availability, restaurant and room-service ordering, kitchen tickets, cashier payments, inventory, housekeeping and daily reports in one system for Ethiopian hotels and shops.",
 };
 
+const productCardTitle = (product: Product) =>
+  (product.title || "")
+    .replace(/CareCental/g, "CareCentral")
+    .replace(/Yes\s+Pos/gi, "Yes POS");
+
 const productCardDescription = (product: Product) => {
   const link = (product.link || "").trim();
   const title = (product.title || "").trim();
@@ -1079,7 +1084,7 @@ const Homepage: React.FC = () => {
                     )}
                   </div>
                   <div className="p-6 flex flex-col flex-1">
-                    <h3 className="mb-3" style={{ fontFamily: 'Inter', fontSize: '21px', fontWeight: 800 }}>{product.title.replace(/CareCental/g, "CareCentral")}</h3>
+                    <h3 className="mb-3" style={{ fontFamily: 'Inter', fontSize: '21px', fontWeight: 800 }}>{productCardTitle(product)}</h3>
                     <p className="mb-6 flex-1" style={{ fontFamily: 'Inter', fontSize: '16px', fontWeight: 400 }}>{productCardDescription(product)}</p>
                     {productHref(product).startsWith("http") ? (
                       <a
