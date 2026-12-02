@@ -33,6 +33,16 @@ const Navbar = () => {
     { name: "Retail & Multi-Branch", path: "/industries/retail-multi-branch" },
     { name: "Healthcare", path: "/industries/healthcare" },
     { name: "Construction & Engineering", path: "/industries/construction-engineering" },
+    { name: "Service Businesses & Accounting Firms", path: "/industries/services" },
+    { name: "Restaurants & Cafés", path: "/industries/restaurants" },
+    { name: "Schools, Colleges & Universities", path: "/industries/education" },
+    { name: "Hospitality & Hotels", path: "/industries/hospitality" },
+    { name: "Agriculture & Farming", path: "/industries/agriculture" },
+    { name: "Logistics & Transportation", path: "/industries/logistics" },
+    { name: "Real Estate & Property Management", path: "/industries/real-estate" },
+    { name: "Automotive & Spare Parts", path: "/industries/automotive" },
+    { name: "Food & Beverage Processing", path: "/industries/food-beverage" },
+    { name: "Non-profit & NGOs", path: "/industries/nonprofit" },
   ];
 
   const navLinks = [

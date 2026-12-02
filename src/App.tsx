@@ -25,6 +25,16 @@ const IndustryImportExport = lazy(() => import("./pages/IndustryImportExport"));
 const IndustryRetailMultiBranch = lazy(() => import("./pages/IndustryRetailMultiBranch"));
 const IndustryHealthcare = lazy(() => import("./pages/IndustryHealthcare"));
 const IndustryConstructionEngineering = lazy(() => import("./pages/IndustryConstructionEngineering"));
+const IndustryServices = lazy(() => import("./pages/IndustryServices"));
+const IndustryRestaurants = lazy(() => import("./pages/IndustryRestaurants"));
+const IndustryEducation = lazy(() => import("./pages/IndustryEducation"));
+const IndustryHospitality = lazy(() => import("./pages/IndustryHospitality"));
+const IndustryAgriculture = lazy(() => import("./pages/IndustryAgriculture"));
+const IndustryLogistics = lazy(() => import("./pages/IndustryLogistics"));
+const IndustryRealEstate = lazy(() => import("./pages/IndustryRealEstate"));
+const IndustryAutomotive = lazy(() => import("./pages/IndustryAutomotive"));
+const IndustryFoodBeverage = lazy(() => import("./pages/IndustryFoodBeverage"));
+const IndustryNonprofit = lazy(() => import("./pages/IndustryNonprofit"));
 const BlogDetail = lazy(() => import("./pages/BlogDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Login = lazy(() => import("./pages/admin/Login"));
@@ -89,6 +99,16 @@ export default function App() {
               <Route path="/industries/retail-multi-branch" element={<IndustryRetailMultiBranch />} />
               <Route path="/industries/healthcare" element={<IndustryHealthcare />} />
               <Route path="/industries/construction-engineering" element={<IndustryConstructionEngineering />} />
+              <Route path="/industries/services" element={<IndustryServices />} />
+              <Route path="/industries/restaurants" element={<IndustryRestaurants />} />
+              <Route path="/industries/education" element={<IndustryEducation />} />
+              <Route path="/industries/hospitality" element={<IndustryHospitality />} />
+              <Route path="/industries/agriculture" element={<IndustryAgriculture />} />
+              <Route path="/industries/logistics" element={<IndustryLogistics />} />
+              <Route path="/industries/real-estate" element={<IndustryRealEstate />} />
+              <Route path="/industries/automotive" element={<IndustryAutomotive />} />
+              <Route path="/industries/food-beverage" element={<IndustryFoodBeverage />} />
+              <Route path="/industries/nonprofit" element={<IndustryNonprofit />} />
               <Route path="/products/:slug" element={<ProductDetail />} />
               <Route path="*" element={<NotFound />} />
             </Route>

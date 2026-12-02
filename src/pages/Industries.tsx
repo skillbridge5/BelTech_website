@@ -1,5 +1,5 @@
 // @ts-ignore
-import { ShoppingCart, Factory, Truck, Building2, FileText, Hospital, UtensilsCrossed, CheckCircle, GraduationCap } from "lucide-react";
+import { ShoppingCart, Factory, Truck, Building2, FileText, Hospital, UtensilsCrossed, CheckCircle, GraduationCap, Bed, Sprout, Car, Activity, Heart, Store } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { motion } from "framer-motion";
 import above_the_footer from "./../assets/above_the_footer.jpg";
@@ -123,6 +123,111 @@ const industries = [
     image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop",
     gradient: "from-indigo-500 to-sky-500",
   },
+  {
+    id: "hospitality",
+    icon: Bed,
+    title: "Hospitality & Hotels",
+    lead: "Deliver seamless guest experiences.",
+    bullets: [
+      "Front desk check-in and room availability",
+      "Restaurant and room-service ordering",
+      "Housekeeping and daily reports",
+      "Integrated billing and accounting",
+    ],
+    quote: "One system for your whole property.",
+    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop",
+    gradient: "from-rose-500 to-orange-500",
+  },
+  {
+    id: "agriculture",
+    icon: Sprout,
+    title: "Agriculture & Farming",
+    lead: "Manage from farm to market.",
+    bullets: [
+      "Crop and livestock tracking",
+      "Harvest and yield management",
+      "Supply chain and market linkage",
+      "Inventory of inputs and equipment",
+    ],
+    quote: "Grow smarter with connected farm data.",
+    image: "https://images.unsplash.com/photo-1625246213171-7019931d3738?w=800&h=600&fit=crop",
+    gradient: "from-green-500 to-lime-500",
+  },
+  {
+    id: "logistics",
+    icon: Truck,
+    title: "Logistics & Transportation",
+    lead: "Move goods with full visibility.",
+    bullets: [
+      "Fleet and vehicle tracking",
+      "Route and delivery optimization",
+      "Freight and fuel cost control",
+      "Proof of delivery and documentation",
+    ],
+    quote: "Know where every shipment is, in real time.",
+    image: "https://images.unsplash.com/photo-1586464166184-dec6fe113c77?w=800&h=600&fit=crop",
+    gradient: "from-cyan-500 to-blue-500",
+  },
+  {
+    id: "real-estate",
+    icon: Store,
+    title: "Real Estate & Property Management",
+    lead: "Manage properties, leases, and collections.",
+    bullets: [
+      "Tenant and lease management",
+      "Rent collection and invoicing",
+      "Maintenance and vendor tracking",
+      "Property accounting and reporting",
+    ],
+    quote: "Every property, every lease, one platform.",
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop",
+    gradient: "from-indigo-500 to-purple-500",
+  },
+  {
+    id: "automotive",
+    icon: Car,
+    title: "Automotive & Spare Parts",
+    lead: "Run your workshop and parts store.",
+    bullets: [
+      "Workshop job cards and service tracking",
+      "Spare parts inventory and barcode",
+      "Supplier and purchase order management",
+      "Customer vehicle history",
+    ],
+    quote: "Keep the workshop and parts moving.",
+    image: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&h=600&fit=crop",
+    gradient: "from-gray-600 to-gray-800",
+  },
+  {
+    id: "food-beverage",
+    icon: Activity,
+    title: "Food & Beverage Processing",
+    lead: "Control quality from raw material to shelf.",
+    bullets: [
+      "Recipe and batch tracking",
+      "Ingredient expiry and quality control",
+      "Production and packaging workflow",
+      "Distribution and cold chain tracking",
+    ],
+    quote: "Safe, traceable, and compliant production.",
+    image: "https://images.unsplash.com/photo-1567620905732-2b1ec79ab660?w=800&h=600&fit=crop",
+    gradient: "from-red-500 to-orange-500",
+  },
+  {
+    id: "nonprofit",
+    icon: Heart,
+    title: "Non-profit & NGOs",
+    lead: "Focus on the mission, not the paperwork.",
+    bullets: [
+      "Donor and grant management",
+      "Program and project tracking",
+      "Fund accounting and reporting",
+      "Volunteer and beneficiary records",
+    ],
+    quote: "More impact, less admin.",
+    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop",
+    gradient: "from-rose-500 to-pink-500",
+  },
 ];
 
 const Industries = () => {
@@ -131,7 +236,7 @@ const Industries = () => {
       <PageIntro
         image={hero}
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
-        title="ERP for retail, manufacturing, healthcare, and more."
+        title="ERP for retail, manufacturing, healthcare, hospitality, and more."
       >
         BelTech implements Odoo and ERPNext, trains your team, and automates operations for industries across Ethiopia and Africa.
       </PageIntro>
