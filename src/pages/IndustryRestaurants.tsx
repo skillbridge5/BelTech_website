@@ -114,6 +114,95 @@ const IndustryRestaurants = () => {
         </div>
       </section>
 
+      <section className="py-20 bg-[#f7f8fa]">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Implementation process</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              From menu setup to kitchen go-live, BelTech delivers your restaurant ERP with minimal disruption.
+            </p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+            {[
+              { num: "01", title: "Discovery", desc: "Map your menu, kitchen workflows, and table management processes." },
+              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian birr costing and tax." },
+              { num: "03", title: "Configure", desc: "Set up POS, kitchen displays, and ingredient expiry tracking." },
+              { num: "04", title: "Deploy", desc: "Migrate recipes and supplier data to cloud or on-premise servers." },
+              { num: "05", title: "Train", desc: "Onsite training for waiters, chefs, and managers in Addis Ababa, EN & AM." },
+            ].map((step, index) => (
+              <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
+                <div className="flex items-start gap-3 mb-4">
+                  <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>
+                  <h4 className="text-sm font-bold text-gray-900">{step.title}</h4>
+                </div>
+                <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-white">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Why Ethiopian restaurants trust BelTech</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Local expertise, local currency, local support — built for Bole Road eateries and café chains.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3 text-center">
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ETB</div>
+              <p className="text-sm text-gray-600 font-medium">Recipe costing in Ethiopian birr</p>
+            </div>
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Food Safety</div>
+              <p className="text-sm text-gray-600 font-medium">Ethiopian food safety reporting support</p>
+            </div>
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Onsite</div>
+              <p className="text-sm text-gray-600 font-medium">Training in Addis Ababa, EN &amp; AM</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-[#f7f8fa]">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Frequently asked questions</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Answers to common questions about restaurant ERP in Ethiopia.
+            </p>
+          </div>
+          <div className="max-w-3xl mx-auto space-y-4">
+            {[
+              {
+                q: "Can BelTech implement POS for my restaurant?",
+                a: "Yes. We configure Odoo Point of Sale with kitchen display for Ethiopian restaurants and cafés.",
+              },
+              {
+                q: "Is ETB recipe costing supported?",
+                a: "Yes. Calculate dish costs and profit per plate in Ethiopian birr with ingredient tracking.",
+              },
+              {
+                q: "Do you provide onsite training?",
+                a: "Yes. Onsite training for waiters, chefs, and managers in Addis Ababa, in English and Amharic.",
+              },
+              {
+                q: "Can we manage multiple branches?",
+                a: "Yes. Run multiple restaurant locations from one Addis Ababa headquarters dashboard.",
+              },
+            ].map((faq) => (
+              <div key={faq.q} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+                <h4 className="text-sm font-bold text-gray-900 mb-2">{faq.q}</h4>
+                <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section
         className="relative py-16 text-white"
         style={{

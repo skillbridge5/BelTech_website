@@ -115,6 +115,95 @@ const IndustryRetailMultiBranch = () => {
         </div>
       </section>
 
+      <section className="py-20 bg-[#f7f8fa]">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Implementation process</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              From store setup to multi-branch go-live, BelTech delivers your retail ERP with minimal disruption.
+            </p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+            {[
+              { num: "01", title: "Discovery", desc: "Map your store layouts, POS workflows, and inventory sources." },
+              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian tax and Telebirr integration." },
+              { num: "03", title: "Configure", desc: "Set up multi-branch POS, barcode stock, and dashboards." },
+              { num: "04", title: "Deploy", desc: "Migrate product and customer data to cloud or on-premise servers." },
+              { num: "05", title: "Train", desc: "Onsite training for cashiers and store managers in Addis Ababa, EN & AM." },
+            ].map((step, index) => (
+              <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
+                <div className="flex items-start gap-3 mb-4">
+                  <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>
+                  <h4 className="text-sm font-bold text-gray-900">{step.title}</h4>
+                </div>
+                <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-white">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Why Ethiopian retailers trust BelTech</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Local expertise, local currency, local support — built for Piassa to Bole retail operations.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3 text-center">
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ETB</div>
+              <p className="text-sm text-gray-600 font-medium">Billing in Ethiopian birr</p>
+            </div>
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Mobile Money</div>
+              <p className="text-sm text-gray-600 font-medium">Telebirr &amp; M-Birr POS integration</p>
+            </div>
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Onsite</div>
+              <p className="text-sm text-gray-600 font-medium">Training in Addis Ababa, EN &amp; AM</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-[#f7f8fa]">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Frequently asked questions</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Answers to common questions about retail ERP in Ethiopia.
+            </p>
+          </div>
+          <div className="max-w-3xl mx-auto space-y-4">
+            {[
+              {
+                q: "Can BelTech implement multi-branch POS?",
+                a: "Yes. We configure Odoo Point of Sale for Ethiopian retailers with centralized reporting across all branches.",
+              },
+              {
+                q: "Is Telebirr supported?",
+                a: "Yes. POS integration with Telebirr, M-Birr, and cash payments in Ethiopian birr.",
+              },
+              {
+                q: "Do you provide onsite training?",
+                a: "Yes. Onsite training for cashiers, store managers, and accountants in Addis Ababa, in English and Amharic.",
+              },
+              {
+                q: "Can we consolidate branch reports?",
+                a: "Yes. Consolidate sales, stock, and profit reports from all branches into one headquarters dashboard.",
+              },
+            ].map((faq) => (
+              <div key={faq.q} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+                <h4 className="text-sm font-bold text-gray-900 mb-2">{faq.q}</h4>
+                <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section
         className="relative py-16 text-white"
         style={{
