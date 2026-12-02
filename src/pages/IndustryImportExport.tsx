@@ -34,6 +34,7 @@ const IndustryImportExport = () => {
         image={importexport}
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="Import, Export & Distribution ERP"
+        label="Import / Export"
       >
         Visibility from shipment to warehouse shelf. Manage landed costs, multi-currency vendors, and customs documentation — priced in Ethiopian birr.
       </PageIntro>

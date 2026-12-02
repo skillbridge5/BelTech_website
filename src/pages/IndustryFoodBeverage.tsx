@@ -33,6 +33,7 @@ const IndustryFoodBeverage = () => {
         image="https://images.unsplash.com/photo-1567620905732-2b1ec79ab660?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for food & beverage processing"
+        label="Food & Beverage"
       >
         Control quality from raw material to shelf. Track recipes, batches, expiry, production, and cold chain distribution in one system.
       </PageIntro>

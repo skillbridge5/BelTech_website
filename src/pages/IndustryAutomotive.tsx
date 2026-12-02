@@ -33,6 +33,7 @@ const IndustryAutomotive = () => {
         image="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for automotive & spare parts"
+        label="Automotive"
       >
         Run your workshop and parts store. Track service jobs, spare parts inventory, suppliers, and vehicle history in one system.
       </PageIntro>

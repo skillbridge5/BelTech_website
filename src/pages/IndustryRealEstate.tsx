@@ -33,6 +33,7 @@ const IndustryRealEstate = () => {
         image="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for real estate & property management"
+        label="Real Estate"
       >
         Manage properties, leases, and collections. Track tenants, rent, maintenance, and accounting in one system.
       </PageIntro>

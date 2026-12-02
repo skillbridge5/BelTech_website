@@ -33,6 +33,7 @@ const IndustryNonprofit = () => {
         image="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for non-profit & NGOs"
+        label="Non-profit"
       >
         Focus on the mission, not the paperwork. Manage donors, grants, programs, fund accounting, and beneficiaries in one system.
       </PageIntro>

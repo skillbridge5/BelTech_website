@@ -33,6 +33,7 @@ const IndustryRestaurants = () => {
         image="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for restaurants & cafés"
+        label="Restaurants"
       >
         Fast service. Zero wastage. Manage POS, kitchen orders, inventory, and table management in one system.
       </PageIntro>

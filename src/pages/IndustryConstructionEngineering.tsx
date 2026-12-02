@@ -33,6 +33,7 @@ const IndustryConstructionEngineering = () => {
         image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="Construction & Engineering ERP"
+        label="Construction"
       >
         Control project costs and eliminate leakage. Track materials, budgets, timesheets, and subcontractors in one connected system.
       </PageIntro>

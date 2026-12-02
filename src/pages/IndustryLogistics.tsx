@@ -33,6 +33,7 @@ const IndustryLogistics = () => {
         image="https://images.unsplash.com/photo-1586464166184-dec6fe113c77?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for logistics & transportation"
+        label="Logistics"
       >
         Move goods with full visibility. Track fleets, optimize routes, control freight costs, and manage deliveries in one system.
       </PageIntro>

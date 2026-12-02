@@ -34,6 +34,7 @@ const IndustryRetailMultiBranch = () => {
         image={market}
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="Retail & Multi-Branch ERP"
+        label="Retail"
       >
         Run your shop like a modern chain. Manage POS, inventory, and sales across multiple branches from one connected system.
       </PageIntro>

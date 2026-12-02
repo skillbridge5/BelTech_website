@@ -33,6 +33,7 @@ const IndustryAgriculture = () => {
         image="https://images.unsplash.com/photo-1625246213171-7019931d3738?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for agriculture & farming"
+        label="Agriculture"
       >
         Manage from farm to market. Track crops, livestock, harvests, and supply chains in one connected system.
       </PageIntro>

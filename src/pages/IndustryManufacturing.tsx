@@ -30,9 +30,10 @@ const IndustryManufacturing = () => {
   return (
     <div className="min-h-screen bg-white">
       <PageIntro
-        image="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&h=800&fit=crop"
+        image="https://images.unsplash.com/photo-1581092150261-408154793351?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="Manufacturing ERP for Ethiopian factories"
+        label="Manufacturing"
       >
         Turn production into a controlled, measurable process with Odoo and ERPNext — from bill of materials to finished goods, priced in Ethiopian birr.
       </PageIntro>

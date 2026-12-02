@@ -34,6 +34,7 @@ const IndustryHealthcare = () => {
         image={hos}
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="Healthcare ERP for hospitals & clinics"
+        label="Healthcare"
       >
         Less paper. More patient care. Manage patients, appointments, pharmacy stock, and billing in one system.
       </PageIntro>

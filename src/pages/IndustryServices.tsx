@@ -34,6 +34,7 @@ const IndustryServices = () => {
         image={acc}
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for professional services & accounting firms"
+        label="Services"
       >
         Get paid without chasing clients. Manage CRM, projects, invoicing, and subscriptions in one connected system.
       </PageIntro>

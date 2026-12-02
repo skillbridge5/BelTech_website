@@ -33,6 +33,7 @@ const IndustryEducation = () => {
         image="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for schools, colleges & universities"
+        label="Education"
       >
         Smart management. Seamless operations. Manage admissions, academics, fees, and administration on one platform.
       </PageIntro>

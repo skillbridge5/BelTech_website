@@ -33,6 +33,7 @@ const IndustryHospitality = () => {
         image="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for hospitality & hotels"
+        label="Hospitality"
       >
         Deliver seamless guest experiences. Manage front desk, housekeeping, restaurant orders, and billing in one system.
       </PageIntro>
