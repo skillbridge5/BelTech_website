@@ -24,18 +24,18 @@ const IndustryManufacturing = () => {
       </PageIntro>
 
       {/* Features Section */}
-      <section className="py-20 bg-[#f7f8fa]">
+      <section className="py-12 bg-[#f7f8fa]">
         <div className="site-wide">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
               Built for manufacturing operations
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-base text-gray-600 max-w-2xl mx-auto">
               Manage work orders, track batches, control quality, and see production costs in one connected system.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3">
             {bullets.map((bullet, index) => (
               <motion.div
                 key={index}
@@ -43,12 +43,12 @@ const IndustryManufacturing = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
+                className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
               >
-                <div className="w-10 h-10 rounded-full bg-[#0078B7]/10 flex items-center justify-center mb-4">
-                  <Factory className="w-5 h-5 text-[#0078B7]" />
+                <div className="w-8 h-8 rounded-full bg-[#0078B7]/10 flex items-center justify-center mb-3">
+                  <Factory className="w-4 h-4 text-[#0078B7]" />
                 </div>
-                <p className="text-gray-700 leading-relaxed">{bullet}</p>
+                <p className="text-sm text-gray-700 leading-relaxed">{bullet}</p>
               </motion.div>
             ))}
           </div>
@@ -56,10 +56,10 @@ const IndustryManufacturing = () => {
       </section>
 
       {/* Quote Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 bg-white">
         <div className="site-wide">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-2xl md:text-3xl text-gray-800 italic font-semibold mb-6 leading-relaxed">
+            <p className="text-xl md:text-2xl text-gray-800 italic font-semibold mb-4 leading-relaxed">
               "No more guesswork. Know your cost per product before you produce."
             </p>
           </div>
@@ -68,7 +68,7 @@ const IndustryManufacturing = () => {
 
       {/* CTA Section */}
       <section
-        className="relative py-12 text-white"
+        className="relative py-8 text-white"
         style={{
           backgroundImage: `url(${above_the_footer})`,
           backgroundSize: "cover",
@@ -78,15 +78,15 @@ const IndustryManufacturing = () => {
         <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.6)" }}></div>
         <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.5 }}></div>
         <div className="site-shell relative z-10 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Let's discuss your manufacturing project.</h2>
-          <p className="text-xl font-normal mb-8 max-w-3xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-3">Let's discuss your manufacturing project.</h2>
+          <p className="text-base font-normal mb-6 max-w-3xl mx-auto">
             BelTech implements Odoo and ERPNext for manufacturers across Ethiopia, with onsite training and local support.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-lg transition-all duration-200 hover:scale-105 bg-[#0078B7] text-white hover:bg-[#005C8A]" asChild>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Button size="lg" className="px-6 py-2.5 text-base transition-all duration-200 hover:scale-105 bg-[#0078B7] text-white hover:bg-[#005C8A]" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
-            <Button size="lg" className="px-8 py-3 text-lg transition-all duration-200 hover:scale-105 bg-[#0078B7] text-white hover:bg-[#005C8A]" asChild>
+            <Button size="lg" className="px-6 py-2.5 text-base transition-all duration-200 hover:scale-105 bg-[#0078B7] text-white hover:bg-[#005C8A]" asChild>
               <a href="/industries">View All Industries</a>
             </Button>
           </div>

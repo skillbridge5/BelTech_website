@@ -96,12 +96,12 @@ const Navbar = () => {
                   >
                     {link.name}
                   </Link>
-                  <div className="absolute top-full left-0 mt-2 w-56 rounded-xl border border-gray-100 bg-white shadow-lg py-2 z-30 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200">
+                  <div className="absolute top-full left-0 mt-1 w-60 rounded-xl border border-gray-100 bg-white shadow-lg py-1 z-30 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200">
                     {industriesSubmenu.map((item) => (
                       <Link
                         key={item.name}
                         to={item.path}
-                        className={`block px-4 py-2.5 text-sm transition-colors duration-200 ${
+                        className={`block px-3 py-1.5 text-xs transition-colors duration-200 ${
                           isSubmenuActive(item.path)
                             ? "bg-[#0078B7]/10 text-[#0078B7] font-medium"
                             : "text-gray-600 hover:bg-gray-50 hover:text-[#0078B7]"
@@ -175,7 +175,7 @@ const Navbar = () => {
                     <Link
                       key={item.name}
                       to={item.path}
-                      className={`block pl-12 pr-4 py-2 text-sm transition-colors duration-200 ${
+                      className={`block pl-10 pr-4 py-1.5 text-xs transition-colors duration-200 ${
                         isSubmenuActive(item.path)
                           ? "bg-[#0078B7]/10 text-[#0078B7] font-medium"
                           : "text-gray-600 hover:bg-gray-50 hover:text-[#0078B7]"
