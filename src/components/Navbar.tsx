@@ -96,7 +96,7 @@ const Navbar = () => {
                   >
                     {link.name}
                   </Link>
-                  <div className="absolute top-full left-0 mt-1 w-60 rounded-xl border border-gray-100 bg-white shadow-lg py-1 z-30 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200">
+                  <div className="absolute top-full left-0 mt-[-2px] w-60 rounded-xl border border-gray-100 bg-white shadow-lg py-1 z-30 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200">
                     {industriesSubmenu.map((item, index) => (
                       <Link
                         key={item.name}
