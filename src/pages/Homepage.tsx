@@ -734,7 +734,7 @@ const Homepage: React.FC = () => {
                 Transform Your Business Operations with Enterprise Technology.
               </h1>
               <p className="text-2xl md:text-3xl text-white/95 max-w-2xl mx-auto mb-4 font-semibold" style={{ fontFamily: 'Poppins', fontWeight: 600 }}>
-                BelTech Solutions helps businesses modernize operations through ERP implementation, business automation, and customized software solutions.
+                BelTech Solutions: ERP implementation, automation, and custom software.
               </p>
               <p className="text-[20px] text-white max-w-2xl mx-auto mb-0" style={{ fontFamily: 'Open Sans', fontWeight: 200 }}>
                 Odoo <span className="mx-2">|</span> ERPNext <span className="mx-2">|</span> Enterprise Software <span className="mx-2">|</span> Business Automation
