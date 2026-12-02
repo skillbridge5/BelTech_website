@@ -115,14 +115,105 @@ const IndustryImportExport = () => {
         </div>
       </section>
 
-      <section
-        className="relative py-16 text-white"
-        style={{
-          backgroundImage: `url(${above_the_footer})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
+      {/* Implementation Process */}
+      <section className="py-20 bg-[#f7f8fa]">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+              Implementation process
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              From customs documentation to warehouse go-live, BelTech delivers your import-export ERP with minimal disruption.
+            </p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+            {[
+              { num: "01", title: "Discovery", desc: "Map your import workflows, landed costs, and vendor relationships." },
+              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian Customs and ETB multi-currency." },
+              { num: "03", title: "Configure", desc: "Set up warehouse tracking, delivery routes, and expiry alerts." },
+              { num: "04", title: "Deploy", desc: "Migrate supplier data and go live on cloud or on-premise servers." },
+              { num: "05", title: "Train", desc: "Onsite training for your logistics team in Addis Ababa, English and Amharic." },
+            ].map((step, index) => (
+              <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
+                <div className="flex items-start gap-3 mb-4">
+                  <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>
+                  <h4 className="text-sm font-bold text-gray-900">{step.title}</h4>
+                </div>
+                <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Local Impact */}
+      <section className="py-20 bg-white">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+              Why Ethiopian importers trust BelTech
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Local expertise, local currency, local support — built for Djibouti port to Addis Ababa operations.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3 text-center">
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ETB + USD</div>
+              <p className="text-sm text-gray-600 font-medium">Multi-currency vendor accounts &amp; exchange rates</p>
+            </div>
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Customs-Ready</div>
+              <p className="text-sm text-gray-600 font-medium">Ethiopian Customs Commission documentation</p>
+            </div>
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Onsite</div>
+              <p className="text-sm text-gray-600 font-medium">Training in Addis Ababa, EN &amp; AM</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-[#f7f8fa]">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+              Frequently asked questions
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Answers to common questions about import-export ERP in Ethiopia.
+            </p>
+          </div>
+          <div className="max-w-3xl mx-auto space-y-4">
+            {[
+              {
+                q: "Can BelTech handle Djibouti port imports?",
+                a: "Yes. We track shipments from the Port of Djibouti through Ethiopian Customs clearance to your warehouse in Addis Ababa or regional hubs.",
+              },
+              {
+                q: "Is multi-currency supported?",
+                a: "Yes. Manage vendor accounts in birr, USD, and EUR with automatic exchange rate updates.",
+              },
+              {
+                q: "Do you provide onsite training?",
+                a: "Yes. Our team delivers onsite training for logistics, procurement, and finance staff in Addis Ababa, in English and Amharic.",
+              },
+              {
+                q: "Can we track expiry dates?",
+                a: "Yes. Batch tracking with automated expiry alerts for food, pharma, and chemical imports.",
+              },
+            ].map((faq) => (
+              <div key={faq.q} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+                <h4 className="text-sm font-bold text-gray-900 mb-2">{faq.q}</h4>
+                <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
         <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.7)" }}></div>
         <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.6 }}></div>
         <div className="site-shell relative z-10 text-center">

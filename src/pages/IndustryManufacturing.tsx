@@ -118,6 +118,104 @@ const IndustryManufacturing = () => {
         </div>
       </section>
 
+      {/* Implementation Process */}
+      <section className="py-20 bg-[#f7f8fa]">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+              Implementation process
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              From discovery to go-live, BelTech delivers your manufacturing ERP with minimal disruption.
+            </p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+            {[
+              { num: "01", title: "Discovery", desc: "Map your production workflows and BoM structure." },
+              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian tax and ES compliance." },
+              { num: "03", title: "Configure", desc: "Set up work orders, inventory, and quality checkpoints." },
+              { num: "04", title: "Deploy", desc: "Migrate data and go live on cloud or on-premise servers." },
+              { num: "05", title: "Train", desc: "Onsite training for your team in Addis Ababa, English and Amharic." },
+            ].map((step, index) => (
+              <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
+                <div className="flex items-start gap-3 mb-4">
+                  <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>
+                  <h4 className="text-sm font-bold text-gray-900">{step.title}</h4>
+                </div>
+                <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Local Impact */}
+      <section className="py-20 bg-white">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+              Why Ethiopian manufacturers trust BelTech
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Local expertise, local currency, local support — built for Addis Ababa's industrial zones.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3 text-center">
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ETB</div>
+              <p className="text-sm text-gray-600 font-medium">Pricing &amp; billing in Ethiopian birr</p>
+            </div>
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ES + FDA</div>
+              <p className="text-sm text-gray-600 font-medium">Ethiopian Standards &amp; regulatory compliance</p>
+            </div>
+            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
+              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Onsite</div>
+              <p className="text-sm text-gray-600 font-medium">Training in Addis Ababa, EN &amp; AM</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-[#f7f8fa]">
+        <div className="site-wide">
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+              Frequently asked questions
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Answers to common questions about manufacturing ERP in Ethiopia.
+            </p>
+          </div>
+          <div className="max-w-3xl mx-auto space-y-4">
+            {[
+              {
+                q: "Can BelTech implement Odoo for my Addis Ababa factory?",
+                a: "Yes. We configure Odoo Manufacturing (MRP), Inventory, and Accounting for Ethiopian manufacturers, with BoM, work orders, and quality control aligned to Ethiopian Standards.",
+              },
+              {
+                q: "Is the system priced in Ethiopian birr?",
+                a: "Yes. All ERPNext and Odoo modules are configured for ETB currency, Ethiopian VAT, and withholding tax rules.",
+              },
+              {
+                q: "Do you provide onsite training?",
+                a: "Yes. Our team delivers onsite, role-based training for production, finance, and HR staff in Addis Ababa, in English and Amharic.",
+              },
+              {
+                q: "Can we deploy on-premise?",
+                a: "Yes. BelTech supports both cloud SaaS hosting and on-premise local server deployments for Ethiopian businesses requiring data residency.",
+              },
+            ].map((faq) => (
+              <div key={faq.q} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+                <h4 className="text-sm font-bold text-gray-900 mb-2">{faq.q}</h4>
+                <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section
         className="relative py-16 text-white"
