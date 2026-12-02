@@ -1,5 +1,5 @@
 // @ts-ignore
-import { Car, CheckCircle, Tool, Truck, Users, DollarSign } from "lucide-react";
+import { Car, CheckCircle, Wrench, Truck, Users, DollarSign } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { motion } from "framer-motion";
 import above_the_footer from "./../assets/above_the_footer.jpg";
@@ -14,7 +14,7 @@ const IndustryAutomotive = () => {
 
   const features = [
     { icon: Car, title: "Workshop Job Cards", desc: "Track service jobs, repairs, and maintenance." },
-    { icon: Tool, title: "Spare Parts Inventory", desc: "Manage spare parts stock with barcode tracking." },
+    { icon: Wrench, title: "Spare Parts Inventory", desc: "Manage spare parts stock with barcode tracking." },
     { icon: Truck, title: "Supplier Purchasing", desc: "Purchase orders for Ethiopian auto parts suppliers." },
     { icon: Users, title: "Vehicle History", desc: "Customer vehicle service records and maintenance history." },
     { icon: DollarSign, title: "Workshop Costing", desc: "Service and repair costs in Ethiopian birr." },
@@ -129,7 +129,7 @@ const IndustryAutomotive = () => {
               { num: "03", title: "Configure", desc: "Set up job cards, barcode parts tracking, and vehicle history." },
               { num: "04", title: "Deploy", desc: "Migrate workshop and supplier data to cloud or on-premise servers." },
               { num: "05", title: "Train", desc: "Onsite training for mechanics and parts staff in Addis Ababa, EN & AM." },
-            ].map((step, index) => (
+            ].map((step) => (
               <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
                 <div className="flex items-start gap-3 mb-4">
                   <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>

@@ -129,7 +129,7 @@ const IndustryAgriculture = () => {
               { num: "03", title: "Configure", desc: "Set up crop tracking, harvest management, and market linkage." },
               { num: "04", title: "Deploy", desc: "Migrate farm and supplier data to cloud or on-premise servers." },
               { num: "05", title: "Train", desc: "Onsite training for farm managers in Addis Ababa, EN & AM." },
-            ].map((step, index) => (
+            ].map((step) => (
               <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
                 <div className="flex items-start gap-3 mb-4">
                   <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>

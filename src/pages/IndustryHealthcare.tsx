@@ -130,7 +130,7 @@ const IndustryHealthcare = () => {
               { num: "03", title: "Configure", desc: "Set up patient records, appointments, and expiry alerts." },
               { num: "04", title: "Deploy", desc: "Migrate patient and medicine data to cloud or on-premise servers." },
               { num: "05", title: "Train", desc: "Onsite training for doctors, nurses, and admin staff in Addis Ababa, EN & AM." },
-            ].map((step, index) => (
+            ].map((step) => (
               <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
                 <div className="flex items-start gap-3 mb-4">
                   <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>

@@ -133,7 +133,7 @@ const IndustryImportExport = () => {
               { num: "03", title: "Configure", desc: "Set up warehouse tracking, delivery routes, and expiry alerts." },
               { num: "04", title: "Deploy", desc: "Migrate supplier data and go live on cloud or on-premise servers." },
               { num: "05", title: "Train", desc: "Onsite training for your logistics team in Addis Ababa, English and Amharic." },
-            ].map((step, index) => (
+            ].map((step) => (
               <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
                 <div className="flex items-start gap-3 mb-4">
                   <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>
@@ -214,6 +214,14 @@ const IndustryImportExport = () => {
       </section>
 
       {/* CTA */}
+      <section
+        className="relative py-16 text-white"
+        style={{
+          backgroundImage: `url(${above_the_footer})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
         <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.7)" }}></div>
         <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.6 }}></div>
         <div className="site-shell relative z-10 text-center">
