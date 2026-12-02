@@ -733,7 +733,7 @@ const Homepage: React.FC = () => {
               <h1 className="text-3xl md:text-[52px] mb-6 leading-tight" style={{ fontFamily: 'Poppins', fontWeight: 600 }}>
                 Transform Your Business Operations with Enterprise Technology.
               </h1>
-              <p className="text-2xl md:text-3xl text-white/95 max-w-2xl mx-auto mb-4 font-semibold" style={{ fontFamily: 'Poppins', fontWeight: 600 }}>
+              <p className="text-2xl md:text-3xl text-white/95 max-w-2xl mx-auto mb-4" style={{ fontFamily: 'Poppins' }}>
                 BelTech Solutions: ERP implementation, automation, and custom software.
               </p>
               <p className="text-[20px] text-white max-w-2xl mx-auto mb-0" style={{ fontFamily: 'Open Sans', fontWeight: 200 }}>
