@@ -20,6 +20,11 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Industries = lazy(() => import("./pages/Industries"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const ProjectCaseDetail = lazy(() => import("./pages/ProjectCaseDetail"));
+const IndustryManufacturing = lazy(() => import("./pages/IndustryManufacturing"));
+const IndustryImportExport = lazy(() => import("./pages/IndustryImportExport"));
+const IndustryRetailMultiBranch = lazy(() => import("./pages/IndustryRetailMultiBranch"));
+const IndustryHealthcare = lazy(() => import("./pages/IndustryHealthcare"));
+const IndustryConstructionEngineering = lazy(() => import("./pages/IndustryConstructionEngineering"));
 const BlogDetail = lazy(() => import("./pages/BlogDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Login = lazy(() => import("./pages/admin/Login"));
@@ -79,6 +84,11 @@ export default function App() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/Contact" element={<Contact />} />
               <Route path="/industries" element={<Industries />} />
+              <Route path="/industries/manufacturing" element={<IndustryManufacturing />} />
+              <Route path="/industries/import-export-distribution" element={<IndustryImportExport />} />
+              <Route path="/industries/retail-multi-branch" element={<IndustryRetailMultiBranch />} />
+              <Route path="/industries/healthcare" element={<IndustryHealthcare />} />
+              <Route path="/industries/construction-engineering" element={<IndustryConstructionEngineering />} />
               <Route path="/products/:slug" element={<ProductDetail />} />
               <Route path="*" element={<NotFound />} />
             </Route>

@@ -14,7 +14,7 @@ const industries = [
   {
     id: "retail",
     icon: ShoppingCart,
-    title: "Retail & Supermarkets",
+    title: "Retail & Multi-Branch",
     lead: "Run your shop like a modern chain.",
     bullets: [
       "Multi-branch POS",
@@ -56,7 +56,7 @@ const industries = [
   {
     id: "construction",
     icon: Building2,
-    title: "Construction & Real Estate",
+    title: "Construction & Engineering",
     lead: "Control project costs and eliminate leakage.",
     bullets: [
       "Material usage tracking + supplier invoicing",
@@ -84,7 +84,7 @@ const industries = [
   {
     id: "health",
     icon: Hospital,
-    title: "Hospitals, Clinics & Pharmacies",
+    title: "Healthcare",
     lead: "Less paper. More patient care.",
     bullets: [
       "Patient management + appointment scheduling",

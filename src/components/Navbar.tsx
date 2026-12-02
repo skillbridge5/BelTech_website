@@ -27,12 +27,20 @@ const Navbar = () => {
     "/projects/eyoha-digitals",
   ];
 
+  const industriesSubmenu = [
+    { name: "Manufacturing", path: "/industries/manufacturing" },
+    { name: "Import, Export & Distribution", path: "/industries/import-export-distribution" },
+    { name: "Retail & Multi-Branch", path: "/industries/retail-multi-branch" },
+    { name: "Healthcare", path: "/industries/healthcare" },
+    { name: "Construction & Engineering", path: "/industries/construction-engineering" },
+  ];
+
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
     { name: "About", path: "/about" },
     { name: "Projects", path: "/solutions" },
-    { name: "Industries", path: "/industries" },
+    { name: "Industries", path: "/industries", hasSubmenu: true },
     { name: "Blog", path: "/blog" },
     { name: "Contact", path: "/contact" },
   ];
@@ -41,8 +49,13 @@ const Navbar = () => {
     if (linkPath === "/solutions") {
       return solutionsPaths.includes(pathname);
     }
+    if (linkPath === "/industries") {
+      return pathname === "/industries" || pathname.startsWith("/industries/");
+    }
     return pathname === linkPath;
   };
+
+  const isSubmenuActive = (subPath: string) => pathname === subPath;
 
   return (
     <nav className="fixed top-0 z-50 w-full border-b border-gray-200/80 bg-white/95 backdrop-blur-md">
@@ -56,19 +69,55 @@ const Navbar = () => {
         </Link>
 
         <div className="hidden items-center gap-8 md:flex lg:gap-10">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className={`relative py-1 text-[15px] font-medium transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:bg-[#0078B7] after:transition-transform after:duration-200 ${
-                isActiveLink(link.path)
-                  ? "text-[#0078B7] after:scale-x-100"
-                  : "text-gray-700 after:scale-x-0 hover:text-[#0078B7] hover:after:scale-x-100"
-              }`}
-            >
-              {link.name}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            if (link.hasSubmenu) {
+              return (
+                <div
+                  key={link.name}
+                  className="relative group"
+                >
+                  <Link
+                    to={link.path}
+                    className={`relative py-1 text-[15px] font-medium transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:bg-[#0078B7] after:transition-transform after:duration-200 ${
+                      isActiveLink(link.path)
+                        ? "text-[#0078B7] after:scale-x-100"
+                        : "text-gray-700 after:scale-x-0 hover:text-[#0078B7] hover:after:scale-x-100"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                  <div className="absolute top-full left-0 mt-2 w-56 rounded-xl border border-gray-100 bg-white shadow-lg py-2 z-30 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200">
+                    {industriesSubmenu.map((item) => (
+                      <Link
+                        key={item.name}
+                        to={item.path}
+                        className={`block px-4 py-2.5 text-sm transition-colors duration-200 ${
+                          isSubmenuActive(item.path)
+                            ? "bg-[#0078B7]/10 text-[#0078B7] font-medium"
+                            : "text-gray-600 hover:bg-gray-50 hover:text-[#0078B7]"
+                        }`}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
+            return (
+              <Link
+                key={link.name}
+                to={link.path}
+                className={`relative py-1 text-[15px] font-medium transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:bg-[#0078B7] after:transition-transform after:duration-200 ${
+                  isActiveLink(link.path)
+                    ? "text-[#0078B7] after:scale-x-100"
+                    : "text-gray-700 after:scale-x-0 hover:text-[#0078B7] hover:after:scale-x-100"
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
 
           <Button
             data-analytics-cta="nav_get_demo"
@@ -97,20 +146,52 @@ const Navbar = () => {
       {isMenuOpen && (
         <div className="border-t border-gray-100 bg-white shadow-lg md:hidden">
           <div className="space-y-2 px-6 py-5">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                className={`block border-l-2 px-4 py-2.5 text-[15px] font-medium transition-colors duration-200 ${
-                  isActiveLink(link.path)
-                    ? "border-[#0078B7] text-[#0078B7]"
-                    : "border-transparent text-gray-700 hover:border-[#0078B7] hover:text-[#0078B7]"
-                }`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.flatMap((link) => {
+              if (link.hasSubmenu) {
+                return [
+                  <Link
+                    key={link.name}
+                    to={link.path}
+                    className={`block border-l-2 px-4 py-2.5 text-[15px] font-medium transition-colors duration-200 ${
+                      isActiveLink(link.path)
+                        ? "border-[#0078B7] text-[#0078B7]"
+                        : "border-transparent text-gray-700 hover:border-[#0078B7] hover:text-[#0078B7]"
+                    }`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {link.name}
+                  </Link>,
+                  ...industriesSubmenu.map((item) => (
+                    <Link
+                      key={item.name}
+                      to={item.path}
+                      className={`block pl-12 pr-4 py-2 text-sm transition-colors duration-200 ${
+                        isSubmenuActive(item.path)
+                          ? "bg-[#0078B7]/10 text-[#0078B7] font-medium"
+                          : "text-gray-600 hover:bg-gray-50 hover:text-[#0078B7]"
+                      }`}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {item.name}
+                    </Link>
+                  )),
+                ];
+              }
+              return (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  className={`block border-l-2 px-4 py-2.5 text-[15px] font-medium transition-colors duration-200 ${
+                    isActiveLink(link.path)
+                      ? "border-[#0078B7] text-[#0078B7]"
+                      : "border-transparent text-gray-700 hover:border-[#0078B7] hover:text-[#0078B7]"
+                  }`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
 
             <Button
               data-analytics-cta="nav_get_demo_mobile"
