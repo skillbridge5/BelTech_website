@@ -264,7 +264,7 @@ const IndustryManufacturing = () => {
             BelTech implements Odoo and ERPNext for manufacturers across Ethiopia.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-base bg-brand text-white font-semibold hover:bg-brandDark transition-all" asChild>
+            <Button size="lg" className="px-8 py-3 text-base bg-brand text-white font-semibold border border-white/30 hover:bg-brandDark transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
             <Button size="lg" className="px-8 py-3 text-base border border-white/50 text-white hover:bg-white/10 transition-all" asChild>
