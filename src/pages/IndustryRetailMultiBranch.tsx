@@ -7,7 +7,7 @@ import market from "./../assets/in/market.jpg";
 import PageIntro from "../components/PageIntro";
 
 const IndustryRetailMultiBranch = () => {
-  const accent = "text-[#f59e0b] bg-orange-50 border-orange-200";
+  const accent = "text-brand bg-brand/5 border-brand/20";
 
   const stats = [
     { value: "50+", label: "Branches supported" },
@@ -54,7 +54,7 @@ const IndustryRetailMultiBranch = () => {
             <div className="grid gap-6 md:grid-cols-3 border-t border-gray-200 pt-12">
               {stats.map((stat) => (
                 <div key={stat.value} className="pt-8 text-center border-r border-gray-200 last:border-0 md:last:border-r-0">
-                  <div className="text-4xl font-bold text-[#f59e0b] mb-1">{stat.value}</div>
+                  <div className="text-4xl font-bold text-brand mb-1">{stat.value}</div>
                   <div className="text-sm text-gray-500">{stat.label}</div>
                 </div>
               ))}
@@ -73,7 +73,7 @@ const IndustryRetailMultiBranch = () => {
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-md">
-                <span className="text-xs font-bold text-[#f59e0b] uppercase tracking-wider mb-1 block">
+                <span className="text-xs font-bold text-brand uppercase tracking-wider mb-1 block">
                   Store Operations
                 </span>
                 <h3 className="text-lg font-bold text-gray-900">Multi-branch retail management</h3>
@@ -94,7 +94,7 @@ const IndustryRetailMultiBranch = () => {
                   "Customer loyalty programs",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <CheckCircle className="w-4 h-4 text-[#f59e0b] shrink-0 mt-0.5" />
+                    <CheckCircle className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                     <span className="text-sm text-gray-600">{item}</span>
                   </div>
                 ))}
@@ -120,7 +120,7 @@ const IndustryRetailMultiBranch = () => {
                 transition={{ duration: 0.4 }}
                 className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}
               >
-                <span className="text-2xl font-bold text-[#f59e0b] mb-3 block">{item.num}</span>
+                <span className="text-2xl font-bold text-brand mb-3 block">{item.num}</span>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{item.title}</h4>
                 <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
               </motion.div>
@@ -138,7 +138,7 @@ const IndustryRetailMultiBranch = () => {
           <div className="grid gap-5 md:grid-cols-3">
             {tiers.map((tier) => (
               <div key={tier.title} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}>
-                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-[#f59e0b] bg-orange-50 rounded mb-3 uppercase tracking-wider">
+                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-brand bg-brand/5 rounded mb-3 uppercase tracking-wider">
                   {tier.label}
                 </span>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{tier.title}</h4>
@@ -165,7 +165,7 @@ const IndustryRetailMultiBranch = () => {
             ].map((step) => (
               <div key={step.num} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm flex flex-col ${accent}`}>
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="text-2xl font-bold text-[#f59e0b]">{step.num}</span>
+                  <span className="text-2xl font-bold text-brand">{step.num}</span>
                   <h4 className="text-sm font-bold text-gray-900">{step.title}</h4>
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
@@ -183,15 +183,15 @@ const IndustryRetailMultiBranch = () => {
           </div>
           <div className="grid gap-6 md:grid-cols-3 text-center">
             <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
-              <div className="text-3xl md:text-4xl font-bold text-[#f59e0b] mb-2">ETB</div>
+              <div className="text-3xl md:text-4xl font-bold text-brand mb-2">ETB</div>
               <p className="text-sm text-gray-600 font-medium">Billing in Ethiopian birr</p>
             </div>
             <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
-              <div className="text-3xl md:text-4xl font-bold text-[#f59e0b] mb-2">Mobile Money</div>
+              <div className="text-3xl md:text-4xl font-bold text-brand mb-2">Mobile Money</div>
               <p className="text-sm text-gray-600 font-medium">Telebirr &amp; M-Birr POS integration</p>
             </div>
             <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
-              <div className="text-3xl md:text-4xl font-bold text-[#f59e0b] mb-2">Onsite</div>
+              <div className="text-3xl md:text-4xl font-bold text-brand mb-2">Onsite</div>
               <p className="text-sm text-gray-600 font-medium">Training in Addis Ababa, EN &amp; AM</p>
             </div>
           </div>
@@ -208,7 +208,7 @@ const IndustryRetailMultiBranch = () => {
       >
         <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(245, 158, 11, 0.9)" }}></div>
         <div className="site-shell relative z-10 text-center">
-          <span className="inline-block px-3 py-1 text-xs font-bold text-orange-200 bg-orange-500/20 rounded-full mb-4 uppercase tracking-wider border border-orange-500/30">
+          <span className="inline-block px-3 py-1 text-xs font-bold text-orange-200 bg-brand/50/20 rounded-full mb-4 uppercase tracking-wider border border-orange-500/30">
             Get started
           </span>
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Let&rsquo;s build your retail system.</h2>
@@ -216,7 +216,7 @@ const IndustryRetailMultiBranch = () => {
             BelTech implements Odoo and ERPNext for retailers across Ethiopia.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#f59e0b] font-semibold hover:bg-gray-100 transition-all" asChild>
+            <Button size="lg" className="px-8 py-3 text-base bg-white text-brand font-semibold hover:bg-gray-100 transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
             <Button size="lg" className="px-8 py-3 text-base border border-white/20 text-white hover:bg-white/10 transition-all" asChild>
