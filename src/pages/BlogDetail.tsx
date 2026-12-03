@@ -25,10 +25,15 @@ const BlogDetail = () => {
   const [insight, setInsight] = useState<Insight | null>(null);
   const [related, setRelated] = useState<Insight[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
     if (!id) return;
+
+    setLoading(true);
+    setError(false);
 
     const normalized = id.toLowerCase().trim();
     const matches = (item: Insight) => {
@@ -64,6 +69,7 @@ const BlogDetail = () => {
           setLoading(false);
           return;
         }
+        // Try list fallback
         return loadInsights(true).then((items) => {
           if (!active) return;
           const match =
@@ -77,15 +83,40 @@ const BlogDetail = () => {
           setLoading(false);
         });
       })
-      .catch(() => {
+      .catch((err) => {
         if (!active) return;
-        setLoading(false);
+        console.error("BlogDetail: loadInsight failed, trying list fallback", err);
+        // Try list fallback on error
+        loadInsights(true)
+          .then((items) => {
+            if (!active) return;
+            const match =
+              (Array.isArray(items) ? items.find(matches) : undefined) ||
+              defaultInsights.find(matches);
+            if (match) {
+              setInsight(match);
+              applyPageSeo(blogSeoFromInsight(match, location.pathname), location.pathname);
+              setRelatedFrom(match, items);
+              setLoading(false);
+            } else {
+              setLoading(false);
+            }
+          })
+          .catch(() => {
+            if (!active) return;
+            setLoading(false);
+            setError(true);
+          });
       });
 
     return () => {
       active = false;
     };
-  }, [id, location.pathname]);
+  }, [id, location.pathname, attempt]);
+
+  const handleRetry = () => {
+    setAttempt((prev) => prev + 1);
+  };
 
   const handleShare = () => {
     if (navigator.clipboard) {
@@ -102,6 +133,34 @@ const BlogDetail = () => {
         <div className="text-center">
           <div className="h-8 w-8 border-3 border-gray-300 border-t-[#0078B7] rounded-full animate-spin mx-auto mb-4" />
           <p className="text-gray-500 font-medium">Loading article...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-white px-4 pb-20 pt-32 text-gray-800">
+        <div className="site-shell text-center">
+          <h1 className="text-3xl font-bold text-gray-900 mb-4">We could not load this article</h1>
+          <p className="text-gray-600 mb-6 max-w-md mx-auto">
+            There was a problem loading the article. Please try again.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+            <button
+              onClick={handleRetry}
+              className="px-4 py-2 bg-[#0078B7] text-white rounded-lg hover:bg-[#005C8A] transition-colors font-semibold"
+            >
+              Try again
+            </button>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 font-semibold text-[#0078B7] hover:underline"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to all articles
+            </Link>
+          </div>
         </div>
       </div>
     );
