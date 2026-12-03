@@ -44,7 +44,7 @@ const IndustryRetailMultiBranch = () => {
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
               <span className="inline-block px-3 py-1 text-xs font-semibold text-[#f59e0b] bg-orange-50 rounded-full mb-4">
-                Piassa · Bole · Adama · Multi-branch
+                2nd floor, cool building, lamberet
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                 Built for Ethiopian retail & chains
