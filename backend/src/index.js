@@ -18,7 +18,19 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 4000;
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    'https://beltechisolns.et',
+    'https://www.beltechisolns.et',
+    'https://beltechsolns.et',
+    'https://www.beltechsolns.et',
+    'http://localhost:5173',
+    'http://localhost:3000'
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Accept']
+}));
 app.use(express.json({ limit: "10mb" }));
 
 // Published content changes in the admin and must not be served from a stale cache.
