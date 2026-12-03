@@ -23,10 +23,10 @@ const IndustryImportExport = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white">
       <PageIntro
         image={importexport}
-        overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
+        overlayClassName="bg-gradient-to-b from-brand/40 via-brand/20 to-brand/50"
         title="Import, Export & Distribution ERP"
         label="Import / Export"
       >

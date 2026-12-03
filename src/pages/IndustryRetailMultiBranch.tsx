@@ -32,7 +32,7 @@ const IndustryRetailMultiBranch = () => {
     <div className="min-h-screen bg-white">
       <PageIntro
         image={market}
-        overlayClassName="bg-gradient-to-b from-black/50 via-black/40 to-black/60"
+        overlayClassName="bg-gradient-to-b from-brand/40 via-brand/20 to-brand/50"
         title="Retail & Multi-Branch ERP"
         label="Retail"
       >

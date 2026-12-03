@@ -25,7 +25,7 @@ const IndustryEducation = () => {
     <div className="min-h-screen bg-white">
       <PageIntro
         image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600&h=800&fit=crop"
-        overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
+        overlayClassName="bg-gradient-to-b from-brand/40 via-brand/20 to-brand/50"
         title="ERP for schools, colleges & universities"
         label="Education"
       >
