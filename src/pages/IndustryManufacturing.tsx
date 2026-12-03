@@ -8,8 +8,8 @@ import PageIntro from "../components/PageIntro";
 const IndustryManufacturing = () => {
   const accent = "text-brand bg-brand/5 border-brand/20";
 
-  const heroImage = "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&h=800&fit=crop";
-  const factoryImage = "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1000&h=600&fit=crop";
+  const heroImage = "https://images.unsplash.com/photo-1581092150261-408154793351?w=1600&h=800&fit=crop";
+  const factoryImage = "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1000&h=600&fit=crop";
 
   const capabilities = [
     { icon: Factory, title: "Bill of Materials", desc: "Multi-level BoM with version control and phantom assemblies." },
