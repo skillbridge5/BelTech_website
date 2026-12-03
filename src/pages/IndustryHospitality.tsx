@@ -52,7 +52,7 @@ const IndustryHospitality = () => {
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
               <img
-                src="https://images.unsplash.com/photo-1559339352?w=1000&h=600&fit=crop"
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000&h=600&fit=crop"
                 alt="Hospitality operations"
                 className="w-full h-full object-cover"
               />
