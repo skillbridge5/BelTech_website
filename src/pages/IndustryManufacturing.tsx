@@ -3,10 +3,11 @@ import { Factory, CheckCircle, Truck, Building2, DollarSign, Clock, Users, BarCh
 import { Button } from "../components/ui/button";
 import { motion } from "framer-motion";
 import above_the_footer from "./../assets/above_the_footer.jpg";
+import manufacturingHero from "./../assets/homepage/operations-scene.jpg";
 import PageIntro from "../components/PageIntro";
 
 const IndustryManufacturing = () => {
-  const accent = "text-[#0f172a] bg-slate-50 border-slate-200";
+  const accent = "text-brand bg-brand/5 border-brand/20";
 
   const capabilities = [
     { icon: Factory, title: "Bill of Materials", desc: "Multi-level BoM with version control and phantom assemblies." },
@@ -32,8 +33,8 @@ const IndustryManufacturing = () => {
   return (
     <div className="min-h-screen bg-white">
       <PageIntro
-        image="https://images.unsplash.com/photo-1581092150261-408154793351?w=1600&h=800&fit=crop"
-        overlayClassName="bg-gradient-to-b from-black/60 via-black/40 to-black/70"
+        image={manufacturingHero}
+        overlayClassName="bg-gradient-to-b from-brand/70 via-brand/50 to-brand/80"
         title="Manufacturing ERP for Ethiopian factories"
         label="Manufacturing"
       >
@@ -45,7 +46,7 @@ const IndustryManufacturing = () => {
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-gray-700 bg-gray-100 rounded-full mb-4">
+              <span className="inline-block px-3 py-1 text-xs font-semibold text-brand bg-brand/10 rounded-full mb-4">
                 Industrial zones · Addis Ababa · Oromia
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
@@ -59,8 +60,8 @@ const IndustryManufacturing = () => {
             <div className="grid gap-6 md:grid-cols-3 border-t border-gray-200 pt-12">
               {capabilities.slice(0, 3).map((cap) => (
                 <div key={cap.title} className="pt-8 text-center border-r border-gray-200 last:border-0 md:last:border-r-0">
-                  <div className="w-14 h-14 rounded-xl bg-[#0f172a]/10 flex items-center justify-center mx-auto mb-4">
-                    <cap.icon className="w-6 h-6 text-[#0f172a]" />
+                  <div className="w-14 h-14 rounded-xl bg-brand/10 flex items-center justify-center mx-auto mb-4">
+                    <cap.icon className="w-6 h-6 text-brand" />
                   </div>
                   <h4 className="text-sm font-bold text-gray-900 mb-1">{cap.title}</h4>
                   <p className="text-sm text-gray-500">{cap.desc}</p>
@@ -77,19 +78,19 @@ const IndustryManufacturing = () => {
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
               <img
-                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1000&h=600&fit=crop"
-                alt="Factory floor"
+                src={manufacturingHero}
+                alt="Factory floor operations"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-md">
-                <span className="text-xs font-bold text-[#0f172a] uppercase tracking-wider mb-1 block">
+                <span className="text-xs font-bold text-brand uppercase tracking-wider mb-1 block">
                   Production Floor
                 </span>
                 <h3 className="text-lg font-bold text-gray-900">Complete shop-floor visibility</h3>
               </div>
             </div>
             <div>
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#0f172a] bg-gray-100 rounded-full mb-4">
+              <span className="inline-block px-3 py-1 text-xs font-semibold text-brand bg-brand/10 rounded-full mb-4">
                 Operations
               </span>
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
@@ -106,7 +107,7 @@ const IndustryManufacturing = () => {
                   "Production costing in ETB",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <CheckCircle className="w-4 h-4 text-[#0f172a] shrink-0 mt-0.5" />
+                    <CheckCircle className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                     <span className="text-sm text-gray-600">{item}</span>
                   </div>
                 ))}
@@ -133,8 +134,8 @@ const IndustryManufacturing = () => {
                 transition={{ duration: 0.4 }}
                 className={`p-6 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}
               >
-                <div className="w-10 h-10 rounded-xl bg-[#0f172a]/10 flex items-center justify-center mb-4">
-                  <feature.icon className="w-5 h-5 text-[#0f172a]" />
+                <div className="w-10 h-10 rounded-xl bg-brand/10 flex items-center justify-center mb-4">
+                  <feature.icon className="w-5 h-5 text-brand" />
                 </div>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{feature.title}</h4>
                 <p className="text-sm text-gray-600 leading-relaxed">{feature.desc}</p>
@@ -161,7 +162,7 @@ const IndustryManufacturing = () => {
                 transition={{ duration: 0.4 }}
                 className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}
               >
-                <span className="text-2xl font-bold text-[#0f172a] mb-3 block">{item.num}</span>
+                <span className="text-2xl font-bold text-brand mb-3 block">{item.num}</span>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{item.title}</h4>
                 <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
               </motion.div>
@@ -180,7 +181,7 @@ const IndustryManufacturing = () => {
           <div className="grid gap-5 md:grid-cols-3">
             {tiers.map((tier) => (
               <div key={tier.title} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}>
-                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-[#0f172a] bg-gray-100 rounded mb-3 uppercase tracking-wider">
+                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-brand bg-brand/10 rounded mb-3 uppercase tracking-wider">
                   {tier.label}
                 </span>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{tier.title}</h4>
@@ -208,7 +209,7 @@ const IndustryManufacturing = () => {
             ].map((step) => (
               <div key={step.num} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm flex flex-col ${accent}`}>
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="text-2xl font-bold text-[#0f172a]">{step.num}</span>
+                  <span className="text-2xl font-bold text-brand">{step.num}</span>
                   <h4 className="text-sm font-bold text-gray-900">{step.title}</h4>
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
@@ -227,15 +228,15 @@ const IndustryManufacturing = () => {
           </div>
           <div className="grid gap-6 md:grid-cols-3 text-center">
             <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
-              <div className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-2">ETB</div>
+              <div className="text-3xl md:text-4xl font-bold text-brand mb-2">ETB</div>
               <p className="text-sm text-gray-600 font-medium">Production costing in birr</p>
             </div>
             <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
-              <div className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-2">Compliance</div>
+              <div className="text-3xl md:text-4xl font-bold text-brand mb-2">Compliance</div>
               <p className="text-sm text-gray-600 font-medium">ES &amp; FDA quality checks</p>
             </div>
             <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
-              <div className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-2">Onsite</div>
+              <div className="text-3xl md:text-4xl font-bold text-brand mb-2">Onsite</div>
               <p className="text-sm text-gray-600 font-medium">Training EN &amp; AM</p>
             </div>
           </div>
@@ -251,9 +252,9 @@ const IndustryManufacturing = () => {
           backgroundPosition: "center",
         }}
       >
-        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(15, 23, 42, 0.9)" }}></div>
+        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 120, 183, 0.9)" }}></div>
         <div className="site-shell relative z-10 text-center">
-          <span className="inline-block px-3 py-1 text-xs font-bold text-slate-200 bg-white/10 rounded-full mb-4 uppercase tracking-wider border border-white/20">
+          <span className="inline-block px-3 py-1 text-xs font-bold text-brand-100 bg-white/10 rounded-full mb-4 uppercase tracking-wider border border-white/20">
             Get started
           </span>
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Let&rsquo;s build your factory system.</h2>
@@ -261,7 +262,7 @@ const IndustryManufacturing = () => {
             BelTech implements Odoo and ERPNext for manufacturers across Ethiopia.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#0f172a] font-semibold hover:bg-gray-100 transition-all" asChild>
+            <Button size="lg" className="px-8 py-3 text-base bg-white text-brand font-semibold hover:bg-gray-100 transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
             <Button size="lg" className="px-8 py-3 text-base border border-white/20 text-white hover:bg-white/10 transition-all" asChild>
