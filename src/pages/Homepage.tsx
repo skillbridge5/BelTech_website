@@ -793,7 +793,7 @@ const Homepage: React.FC = () => {
                 className="px-8 py-3 text-base font-medium transition-all duration-200 hover:scale-105 border-white text-white hover:bg-white/10"
                   asChild
                 >
-                  <a href="/projects">
+                  <a href="/industries">
                     Explore Our Projects
                   </a>
               </Button>
@@ -997,7 +997,7 @@ const Homepage: React.FC = () => {
                 className="px-8 py-3 text-base font-medium border border-white/20 text-white hover:bg-white/10 transition-all"
                 asChild
               >
-                <a href="/projects">Explore Our Projects</a>
+                <a href="/industries">Explore Our Projects</a>
               </Button>
             </div>
           </div>
