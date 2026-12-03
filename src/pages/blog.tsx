@@ -74,9 +74,10 @@ const defaultInsights: InsightType[] = [];
 
 
 const Blog = () => {
-  const { items: insights, ready } = usePublishedList(
+  const { items: insights, ready, failed, retry } = usePublishedList(
     () => loadInsights(),
-    defaultInsights
+    defaultInsights,
+    { cacheKey: "insights", idOnly: true, retries: 2 }
   );
 
   return (
@@ -110,6 +111,16 @@ const Blog = () => {
               {Array.from({ length: 3 }).map((_, index) => (
                 <div key={index} className="h-80 animate-pulse rounded-lg bg-gray-100" />
               ))}
+            </div>
+          ) : failed ? (
+            <div className="text-center py-12">
+              <p className="text-gray-600 mb-4">We could not load the articles right now.</p>
+              <button
+                onClick={retry}
+                className="px-4 py-2 bg-[#0078B7] text-white rounded-lg hover:bg-[#005C8A] transition-colors font-semibold"
+              >
+                Try again
+              </button>
             </div>
           ) : insights.length === 0 ? (
             <p className="text-center text-gray-500 py-12">No posts yet.</p>
