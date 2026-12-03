@@ -183,27 +183,25 @@ const IndustryHospitality = () => {
       </section>
 
       <section
-        className="relative py-24 text-white overflow-hidden"
+        className="relative py-20 text-white"
         style={{
           backgroundImage: `url(${above_the_footer})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(190, 24, 93, 0.9)" }}></div>
+        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.6)" }}></div>
+        <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.5 }}></div>
         <div className="site-shell relative z-10 text-center">
-          <span className="inline-block px-3 py-1 text-xs font-bold text-rose-200 bg-brand/50/20 rounded-full mb-4 uppercase tracking-wider border border-rose-500/30">
-            Get started
-          </span>
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Let&rsquo;s build your hospitality system.</h2>
           <p className="text-base text-white/90 max-w-2xl mx-auto mb-8">
             BelTech implements Odoo and ERPNext for hotels across Ethiopia.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-base bg-white text-brand font-semibold border border-white/30 hover:bg-gray-100 transition-all" asChild>
+            <Button size="lg" variant="ghost" className="px-8 py-3 text-base bg-[#0078B7] text-white hover:bg-[#005C8A] transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
-            <Button size="lg" className="px-8 py-3 text-base border border-white/50 text-white hover:bg-white/10 transition-all" asChild>
+            <Button size="lg" variant="ghost" className="px-8 py-3 text-base bg-[#0078B7] text-white hover:bg-[#005C8A] transition-all" asChild>
               <a href="/industries">View All Industries</a>
             </Button>
           </div>
