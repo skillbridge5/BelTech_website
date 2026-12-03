@@ -37,9 +37,6 @@ const IndustryHealthcare = () => {
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#0ea5e9] bg-cyan-50 rounded-full mb-4">
-                Bole Sub-City, Cameroon St., Addis Ababa, Ethiopia
-              </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                 Built for Ethiopian healthcare
               </h2>
@@ -68,9 +65,6 @@ const IndustryHealthcare = () => {
               </div>
             </div>
             <div>
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#0ea5e9] bg-cyan-50 rounded-full mb-4">
-                Healthcare operations
-              </span>
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
                 Less paper. More patient care.
               </h2>

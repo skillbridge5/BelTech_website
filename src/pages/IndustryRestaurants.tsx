@@ -42,9 +42,6 @@ const IndustryRestaurants = () => {
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#f97316] bg-orange-50 rounded-full mb-4">
-                Bole Sub-City, Cameroon St., Addis Ababa, Ethiopia
-              </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                 Built for Ethiopian restaurants
               </h2>
@@ -82,9 +79,6 @@ const IndustryRestaurants = () => {
               </div>
             </div>
             <div>
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#f97316] bg-orange-50 rounded-full mb-4">
-                Restaurant operations
-              </span>
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
                 POS, kitchen, inventory — one system
               </h2>

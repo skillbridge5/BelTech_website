@@ -36,9 +36,6 @@ const IndustryAgriculture = () => {
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#15803d] bg-green-50 rounded-full mb-4">
-                Bole Sub-City, Cameroon St., Addis Ababa, Ethiopia
-              </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                 Built for Ethiopian agriculture
               </h2>
@@ -67,9 +64,6 @@ const IndustryAgriculture = () => {
               </div>
             </div>
             <div>
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#15803d] bg-green-50 rounded-full mb-4">
-                Agriculture operations
-              </span>
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
                 Manage from farm to market
               </h2>

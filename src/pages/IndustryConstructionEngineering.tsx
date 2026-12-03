@@ -36,9 +36,6 @@ const IndustryConstructionEngineering = () => {
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#b45309] bg-amber-50 rounded-full mb-4">
-                Bole Sub-City, Cameroon St., Addis Ababa, Ethiopia
-              </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                 Built for Ethiopian construction
               </h2>
@@ -67,9 +64,6 @@ const IndustryConstructionEngineering = () => {
               </div>
             </div>
             <div>
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#b45309] bg-amber-50 rounded-full mb-4">
-                Construction operations
-              </span>
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
                 Control project costs, eliminate leakage
               </h2>
