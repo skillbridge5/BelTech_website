@@ -725,7 +725,7 @@ const Homepage: React.FC = () => {
               <div className="mb-6 relative w-full max-w-3xl mx-auto flex justify-center md:justify-start">
                 <div className="relative inline-flex items-center text-left -translate-x-6 md:-translate-x-25">
                   <div className="hidden md:block h-0.5 w-16 bg-[#0078B7] mr-6"></div>
-                  <span className="inline-block text-xs font-bold text-[#0078B7] uppercase tracking-wider">
+                  <span className="inline-block text-sm font-medium text-[#0078B7]">
                     BELTECH SOLUTIONS
                   </span>
                 </div>
@@ -733,24 +733,25 @@ const Homepage: React.FC = () => {
               <h1 className="text-3xl md:text-[52px] mb-6 leading-tight" style={{ fontFamily: 'Poppins', fontWeight: 600 }}>
                 Transform Your Business Operations with Enterprise Technology.
               </h1>
-              <p className="text-xl md:text-2xl text-white/95 max-w-2xl mx-auto mb-6" style={{ fontFamily: 'Poppins' }}>
+              <p className="text-2xl md:text-3xl text-white/95 max-w-2xl mx-auto mb-4" style={{ fontFamily: 'Poppins' }}>
                 BelTech Solutions: ERP implementation, automation, and custom software.
               </p>
-              <p className="text-[16px] text-white max-w-2xl mx-auto mb-10" style={{ fontFamily: 'Open Sans', fontWeight: 200 }}>
+              <p className="text-[20px] text-white max-w-2xl mx-auto mb-0" style={{ fontFamily: 'Open Sans', fontWeight: 200 }}>
                 Odoo <span className="mx-2">|</span> ERPNext <span className="mx-2">|</span> Enterprise Software <span className="mx-2">|</span> Business Automation
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
 
               <Button
                 size="lg"
                 data-analytics-cta="hero_free_consultation"
-                className="px-8 py-3 text-base font-medium transition-all duration-200 hover:scale-105 bg-[#0078B7] text-white hover:bg-[#005C8A]"
-                  asChild
-                >
-                  <a href="/contact">
-                    Request a Consultation
-                  </a>
+                className="w-full sm:w-auto text-white px-8 py-3 transition-all duration-200 hover:scale-105 bg-[#0078B7]"
+                style={{ fontFamily: 'Inter', fontSize: '18px', fontWeight: 200 }}
+                asChild
+              >
+                <a href="/contact">
+                Request a Consultation
+                </a>
               </Button>
 
               <TooltipProvider>
@@ -760,7 +761,8 @@ const Homepage: React.FC = () => {
                       <Button
                         size="lg"
                         variant="outline"
-                        className="px-8 py-3 text-base font-medium transition-all duration-200 hover:scale-105 border-white text-white hover:bg-white/10"
+                        className="w-full sm:w-auto border-white text-white px-8 py-3 transition-all duration-200 hover:scale-105 bg-transparent"
+                        style={{ fontFamily: "Inter", fontSize: "18px", fontWeight: 200 }}
                         onClick={() =>
                           window.open("https://beltech-erp.blsglob.com/", "_blank")
                         }
@@ -786,16 +788,18 @@ const Homepage: React.FC = () => {
                 </Tooltip>
               </TooltipProvider>
 
+
               <Button
                 size="lg"
                 variant="outline"
                 data-analytics-cta="hero_book_demo"
-                className="px-8 py-3 text-base font-medium transition-all duration-200 hover:scale-105 border-white text-white hover:bg-white/10"
-                  asChild
-                >
-                  <a href="/solutions">
-                    Explore Our Projects
-                  </a>
+                className="w-full sm:w-auto border-white text-white px-8 py-3 transition-all duration-200 hover:scale-105 bg-transparent"
+                style={{ fontFamily: 'Inter', fontSize: '18px', fontWeight: 200 }}
+                asChild
+              >
+                <a href="/solutions">
+                Explore Our Projects
+                </a>
               </Button>
 
             </div>
@@ -814,193 +818,6 @@ const Homepage: React.FC = () => {
               <ArrowDown className="w-8 h-8 text-[#0078B7]" />
             </button>
           </div> */}
-        </section>
-
-        {/* Outcome Framework */}
-        <section className="py-24 bg-[#f7f8fa]">
-          <div className="site-wide">
-            <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-bold text-[#0078B7] bg-blue-50 rounded-full mb-4 uppercase tracking-wider">
-                Outcome Framework
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Complex programs, delivered as operating outcomes.
-              </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                BelTech aligns engineering, training, and handover around one question: what must work in the real environment after launch?
-              </p>
-            </div>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              {[
-                { num: "01", title: "Discover", desc: "Map your procurement, sales, warehousing, finance and payroll processes." },
-                { num: "02", title: "Design", desc: "Configure Odoo or ERPNext around your workflows instead of forcing teams to adapt." },
-                { num: "03", title: "Deploy", desc: "Go live on cloud SaaS or on-premise servers with full data residency." },
-                { num: "04", title: "Train", desc: "Role-based training for finance, inventory, sales and HR teams in English and Amharic." },
-              ].map((item) => (
-                <div key={item.num} className="px-4">
-                  <div className="flex items-start gap-3 mb-4">
-                    <span className="text-2xl font-bold text-[#0078B7]">{item.num}</span>
-                    <h3 className="text-lg font-bold text-gray-900">{item.title}</h3>
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Deliver with Confidence */}
-        <section className="py-24 bg-white">
-          <div className="site-wide">
-            <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-bold text-[#0078B7] bg-blue-50 rounded-full mb-4 uppercase tracking-wider">
-                Delivery Model
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Deliver with confidence.
-              </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                From project discovery to secure handover, BelTech brings together engineering, procurement, cloud operations, data visibility, and capacity building.
-              </p>
-            </div>
-            <div className="grid gap-8 md:grid-cols-3">
-              {[
-                {
-                  title: "ERP Implementation",
-                  desc: "Odoo and ERPNext shaped around finance, sales, HR, and operations.",
-                  items: ["Odoo and ERPNext setup", "Finance, sales, inventory, and HR", "A system matched to how you work"],
-                },
-                {
-                  title: "Business Automation",
-                  desc: "Workflows that cut repeated manual work and keep data moving between tools.",
-                  items: ["Connected daily workflows", "Fewer repeated manual steps", "Live data between systems"],
-                },
-                {
-                  title: "Custom Software",
-                  desc: "Web and mobile tools built for a specific process when a standard package does not cover the work.",
-                  items: ["Web and mobile applications", "Tools for one clear process", "Built around the team using them"],
-                },
-              ].map((item) => (
-                <div key={item.title} className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100 shadow-sm hover:border-[#0078B7]/30 transition-colors">
-                  <h4 className="text-sm font-bold text-gray-900 mb-2">{item.title}</h4>
-                  <p className="text-sm text-gray-600 leading-relaxed mb-4">{item.desc}</p>
-                  <ul className="space-y-2">
-                    {item.items.map((it) => (
-                      <li key={it} className="flex items-start gap-2 text-xs text-gray-600">
-                        <CheckCircle className="mt-0.5 h-3 w-3 shrink-0 text-[#0078B7]" />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Solutions for Institutions */}
-        <section className="py-24 bg-[#f7f8fa]">
-          <div className="site-wide">
-            <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-bold text-[#0078B7] bg-blue-50 rounded-full mb-4 uppercase tracking-wider">
-                Solutions
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Solutions for Ethiopian businesses.
-              </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Real programs for real operating environments — from retail chains to hospitals, schools to NGOs.
-              </p>
-            </div>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              {[
-                { label: "ERP Implementation", title: "Odoo & ERPNext", desc: "Finance, sales, inventory, HR — one connected system." },
-                { label: "Automation", title: "Business Process", desc: "Connected workflows that cut repeated manual work." },
-                { label: "Software", title: "Custom Development", desc: "Web and mobile tools built for your specific process." },
-                { label: "Training", title: "Corporate ERP Training", desc: "Role-based sessions in English and Amharic." },
-              ].map((item) => (
-                <div key={item.title} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:border-[#0078B7]/30 transition-colors group">
-                  <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-[#0078B7] bg-blue-50 rounded mb-3 uppercase tracking-wider">
-                    {item.label}
-                  </span>
-                  <h4 className="text-sm font-bold text-gray-900 mb-2 group-hover:text-[#0078B7] transition-colors">{item.title}</h4>
-                  <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Program Focus */}
-        <section className="py-24 bg-white">
-          <div className="site-wide">
-            <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-bold text-[#0078B7] bg-blue-50 rounded-full mb-4 uppercase tracking-wider">
-                Program Focus
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                From sector need to operating capability.
-              </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Every engagement starts with the operating environment: users, workflows, field constraints, and the people who will own the system.
-              </p>
-            </div>
-            <div className="grid gap-8 md:grid-cols-3">
-              {[
-                { title: "Ethiopian operations", desc: "Configured for Ethiopian tax, ETB currency, and local compliance." },
-                { title: "Local training", desc: "Onsite role-based training in English and Amharic." },
-                { title: "Long-term support", desc: "SLA-backed local technical support after go-live." },
-              ].map((item) => (
-                <div key={item.title} className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100 shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-[#0078B7]/10 flex items-center justify-center mb-5">
-                    <CheckCircle className="w-5 h-5 text-[#0078B7]" />
-                  </div>
-                  <h4 className="text-sm font-bold text-gray-900 mb-2">{item.title}</h4>
-                  <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Start Here CTA */}
-        <section
-          className="relative py-24 text-white"
-          style={{
-            backgroundImage: `url(${above_the_footer})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.7)" }}></div>
-          <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.6 }}></div>
-          <div className="site-shell relative z-10 text-center">
-            <span className="inline-block px-3 py-1 text-xs font-bold text-[#0078B7]/20 bg-blue-50/20 rounded-full mb-4 uppercase tracking-wider border border-white/20">
-              Start Here
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Solve your technology challenges.
-            </h2>
-            <p className="text-lg text-white/90 max-w-2xl mx-auto mb-8">
-              Speak with BelTech Systems about software, infrastructure, data, and field-ready technology programs.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="px-8 py-3 text-base font-medium bg-white text-[#0078B7] hover:bg-[#f7f8fa] transition-all"
-                asChild
-              >
-                <a href="/contact">Request a Consultation</a>
-              </Button>
-              <Button
-                size="lg"
-                className="px-8 py-3 text-base font-medium border border-white/20 text-white hover:bg-white/10 transition-all"
-                asChild
-              >
-                <a href="/solutions">Explore Our Projects</a>
-              </Button>
-            </div>
-          </div>
         </section>
 
         <SolutionsSection />
