@@ -1,5 +1,5 @@
 // @ts-ignore
-import { Factory, CheckCircle, Truck, Building2, DollarSign, Clock, Users, BarChart3, Shield, Cog, Package, Zap, Award, Star, ArrowRight } from "lucide-react";
+import { Factory, CheckCircle, Truck, Building2, DollarSign, Clock, Users, BarChart3, Shield, Cog, Package, Zap } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { motion } from "framer-motion";
 import above_the_footer from "./../assets/above_the_footer.jpg";
@@ -29,34 +29,6 @@ const IndustryManufacturing = () => {
     { num: "03", title: "Compliance built-in", desc: "ES and FDA quality checks with automatic documentation." },
   ];
 
-  const testimonials = [
-    {
-      quote: "BelTech reduced our production planning time by 60%. We now see real-time costs per batch in ETB.",
-      author: "T. Kebede",
-      role: "Plant Manager, Addis Manufacturing",
-      metric: "60% faster planning",
-    },
-    {
-      quote: "Quality compliance is now automated. ES audits that took weeks take hours with Odoo Quality.",
-      author: "M. Tesfaye",
-      role: "Quality Director, Hawassa Textiles",
-      metric: "Audit prep: weeks → hours",
-    },
-    {
-      quote: "Inventory accuracy hit 99.8% after go-live. No more stockouts on critical raw materials.",
-      author: "S. Alemayehu",
-      role: "Operations Head, Dire Dawa Foods",
-      metric: "99.8% inventory accuracy",
-    },
-  ];
-
-  const stats = [
-    { label: "Factories live", value: "40+" },
-    { label: "Avg. cost reduction", value: "18%" },
-    { label: "Implementation weeks", value: "12–16" },
-    { label: "Onsite training days", value: "5" },
-  ];
-
   return (
     <div className="min-h-screen bg-white">
       <PageIntro
@@ -67,27 +39,6 @@ const IndustryManufacturing = () => {
       >
         Turn production into a controlled, measurable process with Odoo and ERPNext — from bill of materials to finished goods, priced in Ethiopian birr.
       </PageIntro>
-
-      {/* Trust stats bar */}
-      <section className="py-12 bg-brand/5 border-b border-brand/10">
-        <div className="site-wide">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className={i < 3 ? "border-r border-brand/20" : ""}
-              >
-                <div className="text-3xl md:text-4xl font-bold text-brand mb-1">{stat.value}</div>
-                <div className="text-sm text-gray-600">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Intro section */}
       <section className="py-24 bg-white">
@@ -233,9 +184,6 @@ const IndustryManufacturing = () => {
                 transition={{ delay: idx * 0.1, duration: 0.4 }}
                 className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ${accent} relative overflow-hidden`}
               >
-                <div className="absolute top-4 right-4 opacity-10">
-                  <ArrowRight className="w-16 h-16 text-brand" />
-                </div>
                 <span className="text-2xl font-bold text-brand mb-3 block relative z-10">{item.num}</span>
                 <h4 className="text-sm font-bold text-gray-900 mb-2 relative z-10">{item.title}</h4>
                 <p className="text-sm text-gray-600 leading-relaxed relative z-10">{item.desc}</p>
@@ -267,51 +215,6 @@ const IndustryManufacturing = () => {
                 </span>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{tier.title}</h4>
                 <p className="text-sm text-gray-600 leading-relaxed">{tier.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-24 bg-white border-y border-gray-200">
-        <div className="site-wide">
-          <div className="text-center mb-16">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">What manufacturers say</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">Real results from Ethiopian factories</p>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {testimonials.map((t, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, duration: 0.4 }}
-                className="p-7 rounded-2xl border border-gray-200 bg-gray-50/50 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-              >
-                <div className="flex items-center gap-1 mb-4">
-                  <Star className="w-4 h-4 text-amber-500 fill-current" />
-                  <Star className="w-4 h-4 text-amber-500 fill-current" />
-                  <Star className="w-4 h-4 text-amber-500 fill-current" />
-                  <Star className="w-4 h-4 text-amber-500 fill-current" />
-                  <Star className="w-4 h-4 text-amber-500 fill-current" />
-                </div>
-                <p className="text-gray-700 leading-relaxed mb-5 italic">&ldquo;{t.quote}&rdquo;</p>
-                <div className="pt-4 border-t border-gray-200">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-9 h-9 rounded-full bg-brand/10 flex items-center justify-center">
-                      <Award className="w-4 h-4 text-brand" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-gray-900">{t.author}</div>
-                      <div className="text-xs text-gray-500">{t.role}</div>
-                    </div>
-                  </div>
-                  <div className="text-xs font-medium text-brand bg-brand/10 px-3 py-1 rounded-full inline-block">
-                    {t.metric}
-                  </div>
-                </div>
               </motion.div>
             ))}
           </div>
@@ -426,7 +329,7 @@ const IndustryManufacturing = () => {
             <Button size="lg" variant="ghost" className="px-8 py-3 text-base bg-[#0078B7] text-white hover:bg-[#005C8A] transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
-            <Button size="lg" variant="ghost" className="px-8 py-3 text-base bg-transparent border-2 border-white/30 text-white hover:bg-white/10 hover:border-white/50 transition-all" asChild>
+            <Button size="lg" variant="ghost" className="px-8 py-3 text-base bg-[#0078B7] text-white hover:bg-[#005C8A] transition-all" asChild>
               <a href="/industries">View All Industries</a>
             </Button>
           </motion.div>
