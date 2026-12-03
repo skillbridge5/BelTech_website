@@ -67,7 +67,7 @@ const IndustryRestaurants = () => {
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
               <img
-                src="https://images.unsplash.com/photo-1559339352-12d024dd7543?w=1000&h=600&fit=crop"
+                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1000&h=600&fit=crop"
                 alt="Restaurant operations"
                 className="w-full h-full object-cover"
               />

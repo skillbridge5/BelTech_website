@@ -52,7 +52,7 @@ const IndustryFoodBeverage = () => {
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
               <img
-                src="https://images.unsplash.com/photo-1556742044-5c56d8b4b0b6?w=1000&h=600&fit=crop"
+                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1000&h=600&fit=crop"
                 alt="Food processing operations"
                 className="w-full h-full object-cover"
               />
