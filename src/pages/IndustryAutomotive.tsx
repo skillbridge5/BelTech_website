@@ -8,12 +8,6 @@ import PageIntro from "../components/PageIntro";
 const IndustryAutomotive = () => {
   const accent = "text-[#b45309] bg-amber-50 border-amber-200";
 
-  const stats = [
-    { value: "50+", label: "Vehicles tracked" },
-    { value: "0", label: "Parts stockouts" },
-    { value: "99%", label: "Job card accuracy" },
-  ];
-
   const outcomes = [
     { num: "01", title: "Workshop job cards", desc: "Track service jobs and vehicle repairs." },
     { num: "02", title: "Spare parts inventory", desc: "Barcode tracking for auto parts stores." },
@@ -43,7 +37,7 @@ const IndustryAutomotive = () => {
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
               <span className="inline-block px-3 py-1 text-xs font-semibold text-[#b45309] bg-amber-50 rounded-full mb-4">
-                2nd floor, cool building, lamberet
+                Bole Sub-City, Cameroon St., Addis Ababa, Ethiopia
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                 Built for Ethiopian automotive
@@ -52,20 +46,11 @@ const IndustryAutomotive = () => {
                 From Addis Ababa garages to regional spare parts stores, BelTech implements Odoo and ERPNext for Ethiopian automotive businesses.
               </p>
             </div>
-
-            <div className="grid gap-6 md:grid-cols-3 border-t border-gray-200 pt-12">
-              {stats.map((stat) => (
-                <div key={stat.value} className="pt-8 text-center border-r border-gray-200 last:border-0 md:last:border-r-0">
-                  <div className="text-4xl font-bold text-[#b45309] mb-1">{stat.value}</div>
-                  <div className="text-sm text-gray-500">{stat.label}</div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-[#f7f8fa]">
+      <section className="py-24 bg-white">
         <div className="site-wide">
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
@@ -112,8 +97,8 @@ const IndustryAutomotive = () => {
       <section className="py-24 bg-white">
         <div className="site-wide">
           <div className="text-center mb-16">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Operational outcomes</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">Measurable results for your workshop</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Measurable outcomes</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">Results workshops see after implementation</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {outcomes.map((item) => (
@@ -134,7 +119,7 @@ const IndustryAutomotive = () => {
         </div>
       </section>
 
-      <section className="py-24 bg-gray-100">
+      <section className="py-24 bg-gray-50">
         <div className="site-wide">
           <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">ERP modules for automotive</h2>
@@ -180,7 +165,7 @@ const IndustryAutomotive = () => {
         </div>
       </section>
 
-      <section className="py-24 bg-[#f7f8fa]">
+      <section className="py-24 bg-gray-50">
         <div className="site-wide">
           <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Why Ethiopian automotive businesses trust BelTech</h2>
@@ -221,10 +206,10 @@ const IndustryAutomotive = () => {
             BelTech implements Odoo and ERPNext for automotive businesses across Ethiopia.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#b45309] font-semibold hover:bg-gray-100 transition-all" asChild>
+            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#b45309] font-semibold border border-white/30 hover:bg-gray-100 transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
-            <Button size="lg" className="px-8 py-3 text-base border border-white/20 text-white hover:bg-white/10 transition-all" asChild>
+            <Button size="lg" className="px-8 py-3 text-base border border-white/50 text-white hover:bg-white/10 transition-all" asChild>
               <a href="/industries">View All Industries</a>
             </Button>
           </div>
