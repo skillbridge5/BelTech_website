@@ -3,11 +3,13 @@ import { Factory, CheckCircle, Truck, Building2, DollarSign, Clock, Users, BarCh
 import { Button } from "../components/ui/button";
 import { motion } from "framer-motion";
 import above_the_footer from "./../assets/above_the_footer.jpg";
-import manufacturingHero from "./../assets/homepage/operations-scene.jpg";
 import PageIntro from "../components/PageIntro";
 
 const IndustryManufacturing = () => {
   const accent = "text-brand bg-brand/5 border-brand/20";
+
+  const heroImage = "https://images.unsplash.com/photo-1581092150261-408154793351?w=1600&h=800&fit=crop";
+  const factoryImage = "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1000&h=600&fit=crop";
 
   const capabilities = [
     { icon: Factory, title: "Bill of Materials", desc: "Multi-level BoM with version control and phantom assemblies." },
@@ -33,7 +35,7 @@ const IndustryManufacturing = () => {
   return (
     <div className="min-h-screen bg-white">
       <PageIntro
-        image={manufacturingHero}
+        image={heroImage}
         overlayClassName="bg-gradient-to-b from-brand/70 via-brand/50 to-brand/80"
         title="Manufacturing ERP for Ethiopian factories"
         label="Manufacturing"
@@ -78,7 +80,7 @@ const IndustryManufacturing = () => {
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
               <img
-                src={manufacturingHero}
+                src={factoryImage}
                 alt="Factory floor operations"
                 className="w-full h-full object-cover"
               />
