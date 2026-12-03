@@ -80,7 +80,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm text-white/80">
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7ec8ea]" />
-                <span>Bole Sub-City, Cameroon St., Addis Ababa, Ethiopia</span>
+                <span>2nd floor, Cool building, Lamberet, Addis Ababa, Ethiopia</span>
               </li>
               <li className="flex items-start gap-2">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#7ec8ea]" />
@@ -117,7 +117,7 @@ const Footer = () => {
 
         <div className="mt-12 border-t border-white/10 pt-6">
           <p className="text-sm text-white/60">
-            © {new Date().getFullYear()} BelTech Solutions. All rights reserved. | Addis Ababa, Ethiopia
+            © {new Date().getFullYear()} BelTech Solutions. All rights reserved. | 2nd floor, Cool building, Lamberet, Addis Ababa, Ethiopia
           </p>
         </div>
       </div>

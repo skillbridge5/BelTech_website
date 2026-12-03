@@ -36,9 +36,6 @@ const IndustryAutomotive = () => {
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#b45309] bg-amber-50 rounded-full mb-4">
-                2nd floor, Cool building, Lamberet
-              </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                 Built for Ethiopian automotive
               </h2>
