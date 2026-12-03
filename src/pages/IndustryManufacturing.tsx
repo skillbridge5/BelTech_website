@@ -1,5 +1,5 @@
 // @ts-ignore
-import { Factory, CheckCircle, Truck, Building2, DollarSign, Clock, Users, BarChart3 } from "lucide-react";
+import { Factory, CheckCircle, Truck, Building2, DollarSign, Clock, Users, BarChart3, Shield, Cog, Package, Zap } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { motion } from "framer-motion";
 import above_the_footer from "./../assets/above_the_footer.jpg";
@@ -8,30 +8,29 @@ import PageIntro from "../components/PageIntro";
 const IndustryManufacturing = () => {
   const accent = "text-[#0f172a] bg-slate-50 border-slate-200";
 
-  const stats = [
-    { value: "30%", label: "Cost reduction" },
-    { value: "24/7", label: "Production tracking" },
-    { value: "99%", label: "Inventory accuracy" },
-  ];
-
-
-  const features = [
-    { icon: Factory, title: "Bill of Materials", desc: "Raw materials and assembly steps." },
-    { icon: Truck, title: "Work Orders", desc: "Raw material intake to finished goods." },
-    { icon: Building2, title: "Quality Control", desc: "ES and FDA-aligned inspection." },
-    { icon: DollarSign, title: "Costing in ETB", desc: "Product costing in Ethiopian birr." },
-    { icon: Clock, title: "Batch Tracking", desc: "Batch traceability for compliance." },
-    { icon: CheckCircle, title: "Inventory Planning", desc: "Link stock to sales orders." },
+  const capabilities = [
+    { icon: Factory, title: "Bill of Materials", desc: "Multi-level BoM with version control and phantom assemblies." },
+    { icon: Cog, title: "Work Orders", desc: "From raw material intake to finished goods with real-time tracking." },
+    { icon: Shield, title: "Quality Control", desc: "ES and FDA-aligned inspection at every checkpoint." },
+    { icon: DollarSign, title: "Costing in ETB", desc: "Product costing in Ethiopian birr with full cost rollup." },
+    { icon: Package, title: "Batch Tracking", desc: "Lot and serial traceability for compliance and recalls." },
+    { icon: Zap, title: "Production Planning", desc: "MRP-driven schedules linked to inventory and sales orders." },
   ];
 
   const tiers = [
-    { label: "Factory-ready", title: "Odoo Manufacturing (MRP)", desc: "Shop-floor control." },
-    { label: "Inventory-synced", title: "Odoo Inventory", desc: "Raw material tracking." },
-    { label: "Compliance-ready", title: "Odoo Quality", desc: "ES-aligned quality checks." },
+    { label: "Factory-ready", title: "Odoo Manufacturing (MRP)", desc: "Shop-floor control with work centers and routing." },
+    { label: "Inventory-synced", title: "Odoo Inventory", desc: "Raw material tracking with putaway rules and cycles." },
+    { label: "Compliance-ready", title: "Odoo Quality", desc: "ES-aligned quality checks with alerts and certificates." },
+  ];
+
+  const outcomes = [
+    { num: "01", title: "End-to-end traceability", desc: "From raw material lot to finished product shipment." },
+    { num: "02", title: "Real-time cost control", desc: "Know your cost per unit before production starts." },
+    { num: "03", title: "Compliance built-in", desc: "ES and FDA quality checks with automatic documentation." },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white">
       <PageIntro
         image="https://images.unsplash.com/photo-1581092150261-408154793351?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/60 via-black/40 to-black/70"
@@ -41,8 +40,8 @@ const IndustryManufacturing = () => {
         Turn production into a controlled, measurable process with Odoo and ERPNext — from bill of materials to finished goods, priced in Ethiopian birr.
       </PageIntro>
 
-      {/* Stats hero */}
-      <section className="py-20 bg-white border-b border-gray-200">
+      {/* Intro section */}
+      <section className="py-24 bg-white border-b border-gray-200">
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
@@ -58,10 +57,13 @@ const IndustryManufacturing = () => {
             </div>
 
             <div className="grid gap-6 md:grid-cols-3 border-t border-gray-200 pt-12">
-              {stats.map((stat) => (
-                <div key={stat.value} className="pt-8 text-center border-r border-gray-200 last:border-0 md:last:border-r-0">
-                  <div className="text-4xl font-bold text-[#0f172a] mb-1">{stat.value}</div>
-                  <div className="text-sm text-gray-500">{stat.label}</div>
+              {capabilities.slice(0, 3).map((cap) => (
+                <div key={cap.title} className="pt-8 text-center border-r border-gray-200 last:border-0 md:last:border-r-0">
+                  <div className="w-14 h-14 rounded-xl bg-[#0f172a]/10 flex items-center justify-center mx-auto mb-4">
+                    <cap.icon className="w-6 h-6 text-[#0f172a]" />
+                  </div>
+                  <h4 className="text-sm font-bold text-gray-900 mb-1">{cap.title}</h4>
+                  <p className="text-sm text-gray-500">{cap.desc}</p>
                 </div>
               ))}
             </div>
@@ -114,15 +116,15 @@ const IndustryManufacturing = () => {
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-24 bg-gray-100">
+      {/* Capabilities */}
+      <section className="py-24 bg-gray-50">
         <div className="site-wide">
           <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Operational capabilities</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian manufacturers</p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
-            {features.map((feature) => (
+            {capabilities.map((feature) => (
               <motion.div
                 key={feature.title}
                 initial={{ opacity: 0, y: 20 }}
@@ -142,8 +144,34 @@ const IndustryManufacturing = () => {
         </div>
       </section>
 
-      {/* Modules */}
+      {/* Outcomes */}
       <section className="py-24 bg-white">
+        <div className="site-wide">
+          <div className="text-center mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Measurable outcomes</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">Results manufacturers see after implementation</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {outcomes.map((item) => (
+              <motion.div
+                key={item.num}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4 }}
+                className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}
+              >
+                <span className="text-2xl font-bold text-[#0f172a] mb-3 block">{item.num}</span>
+                <h4 className="text-sm font-bold text-gray-900 mb-2">{item.title}</h4>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Modules */}
+      <section className="py-24 bg-gray-50">
         <div className="site-wide">
           <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">ERP modules for manufacturing</h2>
@@ -164,7 +192,7 @@ const IndustryManufacturing = () => {
       </section>
 
       {/* Implementation */}
-      <section className="py-24 bg-gray-100">
+      <section className="py-24 bg-white">
         <div className="site-wide">
           <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Implementation process</h2>
@@ -186,6 +214,30 @@ const IndustryManufacturing = () => {
                 <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why BelTech */}
+      <section className="py-24 bg-gray-50">
+        <div className="site-wide">
+          <div className="text-center mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Why Ethiopian manufacturers trust BelTech</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">Local expertise, local currency, local support</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3 text-center">
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-2">ETB</div>
+              <p className="text-sm text-gray-600 font-medium">Production costing in birr</p>
+            </div>
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-2">Compliance</div>
+              <p className="text-sm text-gray-600 font-medium">ES &amp; FDA quality checks</p>
+            </div>
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-[#0f172a] mb-2">Onsite</div>
+              <p className="text-sm text-gray-600 font-medium">Training EN &amp; AM</p>
+            </div>
           </div>
         </div>
       </section>
