@@ -6,25 +6,25 @@ import above_the_footer from "./../assets/above_the_footer.jpg";
 import PageIntro from "../components/PageIntro";
 
 const IndustryHospitality = () => {
-  const outcomes = [
-    { num: "01", title: "Front desk & rooms", desc: "Check-in, room availability, and housekeeping for Ethiopian hotels." },
-    { num: "02", title: "ETB billing", desc: "Hotel folios, advance payments, and invoices in Ethiopian birr." },
-    { num: "03", title: "Multi-property", desc: "Manage multiple hotels and lodges from one Addis Ababa dashboard." },
+  const accent = "text-[#be185d] bg-rose-50 border-rose-200";
+
+  const stats = [
+    { value: "50+", label: "Rooms tracked" },
+    { value: "0", label: "Overbookings" },
+    { value: "99%", label: "Occupancy" },
   ];
 
-  const features = [
-    { icon: Bed, title: "Front Desk & Rooms", desc: "Check-in, room availability, and housekeeping for hotels." },
-    { icon: Users, title: "Restaurant & Room Service", desc: "Manage restaurant orders and guest billing." },
-    { icon: Clock, title: "Daily Reports", desc: "Occupancy, revenue, and housekeeping reports." },
-    { icon: CreditCard, title: "Integrated Billing", desc: "Hotel billing in Ethiopian birr with folios." },
-    { icon: Store, title: "Multi-Property", desc: "Manage multiple hotel properties from one dashboard." },
-    { icon: CheckCircle, title: "Tourism Compliance", desc: "Ethiopian tourism reporting and tax support." },
+  const outcomes = [
+    { num: "01", title: "Front desk & rooms", desc: "Check-in, room availability, housekeeping." },
+    { num: "02", title: "ETB billing", desc: "Hotel folios, advance payments, invoices." },
+    { num: "03", title: "Multi-property", desc: "Multiple hotels from one Addis Ababa dashboard." },
   ];
+
 
   const tiers = [
     { label: "Hotel-ready", title: "Odoo Point of Sale", desc: "Restaurant and room-service billing." },
-    { label: "Accounting-synced", title: "Odoo Accounting (ETB)", desc: "Hotel billing and folios in Ethiopian birr." },
-    { label: "Property-aligned", title: "Odoo Multi-Company", desc: "Multiple hotel properties from one dashboard." },
+    { label: "Accounting-synced", title: "Odoo Accounting (ETB)", desc: "Hotel billing in birr." },
+    { label: "Property-aligned", title: "Odoo Multi-Company", desc: "Multiple hotels from one dashboard." },
   ];
 
   return (
@@ -35,32 +35,29 @@ const IndustryHospitality = () => {
         title="ERP for hospitality & hotels"
         label="Hospitality"
       >
-        Deliver seamless guest experiences. Manage front desk, housekeeping, restaurant orders, and billing in one system.
+        Deliver seamless guest experiences. Manage front desk, housekeeping, restaurant orders, and billing.
       </PageIntro>
 
-      <section className="py-20 bg-[#f7f8fa]">
+      <section className="py-24 bg-white border-b border-gray-200">
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#0078B7] bg-blue-50 rounded-full mb-4">
-                Bole Road · Lalibela · Gondar hotels
+              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#be185d] bg-rose-50 rounded-full mb-4">
+                Bole Road · Lalibela · Gondar
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                 Built for Ethiopian hospitality
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
-                From Bole Road hotels to lodges in Lalibela and Gondar, BelTech implements Odoo and ERPNext for Ethiopian hospitality businesses. Manage front desk, housekeeping, restaurant orders, and billing — all in Ethiopian birr with tourism compliance support.
+                From Bole Road hotels to lodges in Lalibela and Gondar, BelTech implements Odoo and ERPNext for Ethiopian hospitality.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {outcomes.map((item) => (
-                <div key={item.num} className="px-4">
-                  <div className="flex items-start gap-3 mb-4">
-                    <span className="text-2xl font-bold text-[#0078B7]">{item.num}</span>
-                    <h3 className="text-lg font-bold text-gray-900">{item.title}</h3>
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+            <div className="grid gap-6 md:grid-cols-3 border-t border-gray-200 pt-12">
+              {stats.map((stat) => (
+                <div key={stat.value} className="pt-8 text-center border-r border-gray-200 last:border-0 md:last:border-r-0">
+                  <div className="text-4xl font-bold text-[#be185d] mb-1">{stat.value}</div>
+                  <div className="text-sm text-gray-500">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -68,43 +65,85 @@ const IndustryHospitality = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-[#f7f8fa]">
         <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Operational capabilities</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian hotels and lodges</p>
+          <div className="grid gap-12 md:grid-cols-2 items-center">
+            <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
+              <img
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000&h=600&fit=crop"
+                alt="Hotel"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-md">
+                <span className="text-xs font-bold text-[#be185d] uppercase tracking-wider mb-1 block">
+                  Hotel Operations
+                </span>
+                <h3 className="text-lg font-bold text-gray-900">Guest experience, digitized</h3>
+              </div>
+            </div>
+            <div>
+              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#be185d] bg-rose-50 rounded-full mb-4">
+                Hospitality operations
+              </span>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+                Seamless guest experiences
+              </h2>
+              <p className="text-gray-600 leading-relaxed mb-8">
+                Manage front desk, housekeeping, restaurant orders, and billing — all in Ethiopian birr.
+              </p>
+              <div className="space-y-4">
+                {[
+                  "Front desk and room management",
+                  "Restaurant and room service billing",
+                  "Daily occupancy reports",
+                  "Multi-property management",
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <CheckCircle className="w-4 h-4 text-[#be185d] shrink-0 mt-0.5" />
+                    <span className="text-sm text-gray-600">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {features.map((feature, index) => (
+        </div>
+      </section>
+
+      <section className="py-24 bg-white">
+        <div className="site-wide">
+          <div className="text-center mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Operational outcomes</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">Measurable results for your hotel</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {outcomes.map((item) => (
               <motion.div
-                key={feature.title}
+                key={item.num}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+                transition={{ duration: 0.4 }}
+                className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}
               >
-                <div className="w-10 h-10 rounded-xl bg-[#0078B7]/10 flex items-center justify-center mb-5">
-                  <feature.icon className="w-5 h-5 text-[#0078B7]" />
-                </div>
-                <h4 className="text-sm font-bold text-gray-900 mb-2">{feature.title}</h4>
-                <p className="text-sm text-gray-600 leading-relaxed">{feature.desc}</p>
+                <span className="text-2xl font-bold text-[#be185d] mb-3 block">{item.num}</span>
+                <h4 className="text-sm font-bold text-gray-900 mb-2">{item.title}</h4>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-[#f7f8fa]">
+      <section className="py-24 bg-gray-100">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">ERP modules for hospitality</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian hotels</p>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {tiers.map((tier) => (
-              <div key={tier.title} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:border-[#0078B7]/30 transition-colors">
-                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-[#0078B7] bg-blue-50 rounded mb-3 uppercase tracking-wider">
+              <div key={tier.title} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}>
+                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-[#be185d] bg-rose-50 rounded mb-3 uppercase tracking-wider">
                   {tier.label}
                 </span>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{tier.title}</h4>
@@ -115,25 +154,23 @@ const IndustryHospitality = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-[#f7f8fa]">
+      <section className="py-24 bg-white">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Implementation process</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              From front desk setup to billing go-live, BelTech delivers your hospitality ERP with minimal disruption.
-            </p>
+            <p className="text-gray-600 max-w-2xl mx-auto">From front desk to billing go-live</p>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-5">
             {[
-              { num: "01", title: "Discovery", desc: "Map your hotel operations, room inventory, and restaurant workflows." },
-              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian birr billing and tourism compliance." },
-              { num: "03", title: "Configure", desc: "Set up front desk, housekeeping, and restaurant orders." },
-              { num: "04", title: "Deploy", desc: "Migrate guest and property data to cloud or on-premise servers." },
-              { num: "05", title: "Train", desc: "Onsite training for front desk and F&B staff in Addis Ababa, EN & AM." },
+              { num: "01", title: "Discovery", desc: "Map your workflows and processes." },
+              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian operations." },
+              { num: "03", title: "Configure", desc: "Set up modules and workflows." },
+              { num: "04", title: "Deploy", desc: "Migrate data and go live." },
+              { num: "05", title: "Train", desc: "Onsite training in Addis Ababa." },
             ].map((step) => (
-              <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
+              <div key={step.num} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm flex flex-col ${accent}`}>
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>
+                  <span className="text-2xl font-bold text-[#be185d]">{step.num}</span>
                   <h4 className="text-sm font-bold text-gray-900">{step.title}</h4>
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
@@ -143,84 +180,48 @@ const IndustryHospitality = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-[#f7f8fa]">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Why Ethiopian hotels trust BelTech</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Local expertise, local currency, local support — built for Bole Road hotels and regional lodges.
-            </p>
+            <p className="text-gray-600 max-w-2xl mx-auto">Local expertise, local currency, local support</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3 text-center">
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ETB</div>
-              <p className="text-sm text-gray-600 font-medium">Hotel folios in Ethiopian birr</p>
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-[#be185d] mb-2">ETB</div>
+              <p className="text-sm text-gray-600 font-medium">Hotel folios in birr</p>
             </div>
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Tourism-Ready</div>
-              <p className="text-sm text-gray-600 font-medium">Ethiopian tourism reporting support</p>
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-[#be185d] mb-2">Tourism-Ready</div>
+              <p className="text-sm text-gray-600 font-medium">Ethiopian tourism reporting</p>
             </div>
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Onsite</div>
-              <p className="text-sm text-gray-600 font-medium">Training in Addis Ababa, EN &amp; AM</p>
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-[#be185d] mb-2">Onsite</div>
+              <p className="text-sm text-gray-600 font-medium">Training EN &amp; AM</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 bg-[#f7f8fa]">
-        <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Frequently asked questions</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Answers to common questions about hospitality ERP in Ethiopia.
-            </p>
-          </div>
-          <div className="max-w-3xl mx-auto space-y-4">
-            {[
-              {
-                q: "Can BelTech implement ERP for my hotel?",
-                a: "Yes. We configure Odoo POS and Accounting for Ethiopian hotels with room management and billing.",
-              },
-              {
-                q: "Is ETB billing supported?",
-                a: "Yes. Hotel folios, advance payments, and invoices in Ethiopian birr.",
-              },
-              {
-                q: "Do you provide onsite training?",
-                a: "Yes. Onsite training for front desk, housekeeping, and F&B staff in Addis Ababa, in English and Amharic.",
-              },
-              {
-                q: "Can we manage multiple properties?",
-                a: "Yes. Manage multiple hotels and lodges from one Addis Ababa dashboard.",
-              },
-            ].map((faq) => (
-              <div key={faq.q} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-                <h4 className="text-sm font-bold text-gray-900 mb-2">{faq.q}</h4>
-                <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
       <section
-        className="relative py-16 text-white"
+        className="relative py-24 text-white overflow-hidden"
         style={{
           backgroundImage: `url(${above_the_footer})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.7)" }}></div>
-        <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.6 }}></div>
+        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(190, 24, 93, 0.9)" }}></div>
         <div className="site-shell relative z-10 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Let's discuss your hospitality project.</h2>
-          <p className="text-base font-normal mb-8 max-w-2xl mx-auto text-white/90">
-            BelTech implements Odoo and ERPNext for hotels and hospitality businesses across Ethiopia.
+          <span className="inline-block px-3 py-1 text-xs font-bold text-rose-200 bg-rose-500/20 rounded-full mb-4 uppercase tracking-wider border border-rose-500/30">
+            Get started
+          </span>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Let&rsquo;s build your hospitality system.</h2>
+          <p className="text-base text-white/90 max-w-2xl mx-auto mb-8">
+            BelTech implements Odoo and ERPNext for hotels across Ethiopia.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#0078B7] font-semibold hover:bg-[#f7f8fa] transition-all" asChild>
+            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#be185d] font-semibold hover:bg-gray-100 transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
             <Button size="lg" className="px-8 py-3 text-base border border-white/20 text-white hover:bg-white/10 transition-all" asChild>

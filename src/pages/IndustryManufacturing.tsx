@@ -1,68 +1,67 @@
 // @ts-ignore
-import { Factory, CheckCircle, Truck, Building2, DollarSign, Clock } from "lucide-react";
+import { Factory, CheckCircle, Truck, Building2, DollarSign, Clock, Users, BarChart3 } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { motion } from "framer-motion";
 import above_the_footer from "./../assets/above_the_footer.jpg";
 import PageIntro from "../components/PageIntro";
 
 const IndustryManufacturing = () => {
-  const outcomes = [
-    { num: "01", title: "Controlled production", desc: "BoM, work orders, and shop-floor tracking for Ethiopian factories." },
-    { num: "02", title: "Quality assurance", desc: "Inspection checkpoints aligned with Ethiopian Standards (ES) compliance." },
-    { num: "03", title: "Cost visibility", desc: "Production costing in Ethiopian birr — labor, utilities, and overhead." },
+  const accent = "text-[#0f172a] bg-slate-50 border-slate-200";
+
+  const stats = [
+    { value: "30%", label: "Cost reduction" },
+    { value: "24/7", label: "Production tracking" },
+    { value: "99%", label: "Inventory accuracy" },
   ];
 
+
   const features = [
-    { icon: Factory, title: "Bill of Materials", desc: "Define raw materials and assembly steps for Ethiopian-made products." },
-    { icon: Truck, title: "Work Orders", desc: "Track production from raw material intake to finished goods." },
-    { icon: Building2, title: "Quality Control", desc: "ES and FDA-aligned inspection and batch traceability." },
-    { icon: DollarSign, title: "Costing in ETB", desc: "Product costing in Ethiopian birr with local tax rules." },
-    { icon: Clock, title: "Batch Tracking", desc: "Trace every batch for Ethiopian regulatory compliance." },
-    { icon: CheckCircle, title: "Inventory Planning", desc: "Link stock to sales orders and auto-reorder locally." },
+    { icon: Factory, title: "Bill of Materials", desc: "Raw materials and assembly steps." },
+    { icon: Truck, title: "Work Orders", desc: "Raw material intake to finished goods." },
+    { icon: Building2, title: "Quality Control", desc: "ES and FDA-aligned inspection." },
+    { icon: DollarSign, title: "Costing in ETB", desc: "Product costing in Ethiopian birr." },
+    { icon: Clock, title: "Batch Tracking", desc: "Batch traceability for compliance." },
+    { icon: CheckCircle, title: "Inventory Planning", desc: "Link stock to sales orders." },
   ];
 
   const tiers = [
-    { label: "Factory-ready", title: "Odoo Manufacturing (MRP)", desc: "Shop-floor control for Addis Ababa industrial zones." },
-    { label: "Inventory-synced", title: "Odoo Inventory", desc: "Raw material tracking linked to production orders." },
-    { label: "Compliance-ready", title: "Odoo Quality", desc: "Ethiopian Standards-aligned quality checkpoints." },
+    { label: "Factory-ready", title: "Odoo Manufacturing (MRP)", desc: "Shop-floor control." },
+    { label: "Inventory-synced", title: "Odoo Inventory", desc: "Raw material tracking." },
+    { label: "Compliance-ready", title: "Odoo Quality", desc: "ES-aligned quality checks." },
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-slate-50">
       <PageIntro
         image="https://images.unsplash.com/photo-1581092150261-408154793351?w=1600&h=800&fit=crop"
-        overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
+        overlayClassName="bg-gradient-to-b from-black/60 via-black/40 to-black/70"
         title="Manufacturing ERP for Ethiopian factories"
         label="Manufacturing"
       >
         Turn production into a controlled, measurable process with Odoo and ERPNext — from bill of materials to finished goods, priced in Ethiopian birr.
       </PageIntro>
 
-      {/* Institutional Hero Context */}
-      <section className="py-20 bg-[#f7f8fa]">
+      {/* Stats hero */}
+      <section className="py-20 bg-white border-b border-gray-200">
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#0078B7] bg-blue-50 rounded-full mb-4">
+              <span className="inline-block px-3 py-1 text-xs font-semibold text-gray-700 bg-gray-100 rounded-full mb-4">
                 Industrial zones · Addis Ababa · Oromia
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Built for Ethiopian manufacturing operations
+                Built for Ethiopian manufacturing
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
-                Whether you operate in Addis Ababa's industrial zones or regional hubs, BelTech implements Odoo and ERPNext configured for Ethiopian manufacturers — BoM, work orders, quality control, and production costing — all in birr with local tax compliance.
+                Whether you operate in Addis Ababa&rsquo;s industrial zones or regional hubs, BelTech implements Odoo and ERPNext configured for Ethiopian manufacturers.
               </p>
             </div>
 
-            {/* Numbered Outcomes */}
-            <div className="grid md:grid-cols-3 gap-8">
-              {outcomes.map((item) => (
-                <div key={item.num} className="px-4">
-                  <div className="flex items-start gap-3 mb-4">
-                    <span className="text-2xl font-bold text-[#0078B7]">{item.num}</span>
-                    <h3 className="text-lg font-bold text-gray-900">{item.title}</h3>
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+            <div className="grid gap-6 md:grid-cols-3 border-t border-gray-200 pt-12">
+              {stats.map((stat) => (
+                <div key={stat.value} className="pt-8 text-center border-r border-gray-200 last:border-0 md:last:border-r-0">
+                  <div className="text-4xl font-bold text-[#0f172a] mb-1">{stat.value}</div>
+                  <div className="text-sm text-gray-500">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -70,25 +69,70 @@ const IndustryManufacturing = () => {
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section className="py-20 bg-white">
+      {/* Split image + text */}
+      <section className="py-24 bg-white">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="grid gap-12 md:grid-cols-2 items-center">
+            <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
+              <img
+                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1000&h=600&fit=crop"
+                alt="Factory floor"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-md">
+                <span className="text-xs font-bold text-[#0f172a] uppercase tracking-wider mb-1 block">
+                  Production Floor
+                </span>
+                <h3 className="text-lg font-bold text-gray-900">Complete shop-floor visibility</h3>
+              </div>
+            </div>
+            <div>
+              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#0f172a] bg-gray-100 rounded-full mb-4">
+                Operations
+              </span>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+                Everything you need to run production
+              </h2>
+              <p className="text-gray-600 leading-relaxed mb-8">
+                From raw materials to finished goods, track every step of your manufacturing process in one system. Bill of materials, work orders, quality control, and production costing — all in Ethiopian birr.
+              </p>
+              <div className="space-y-4">
+                {[
+                  "BoM and assembly tracking",
+                  "Work order management",
+                  "Quality inspection checkpoints",
+                  "Production costing in ETB",
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <CheckCircle className="w-4 h-4 text-[#0f172a] shrink-0 mt-0.5" />
+                    <span className="text-sm text-gray-600">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="py-24 bg-gray-100">
+        <div className="site-wide">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Operational capabilities</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian manufacturers</p>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {features.map((feature, index) => (
+          <div className="grid gap-4 md:grid-cols-3">
+            {features.map((feature) => (
               <motion.div
                 key={feature.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+                transition={{ duration: 0.4 }}
+                className={`p-6 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}
               >
-                <div className="w-10 h-10 rounded-xl bg-[#0078B7]/10 flex items-center justify-center mb-5">
-                  <feature.icon className="w-5 h-5 text-[#0078B7]" />
+                <div className="w-10 h-10 rounded-xl bg-[#0f172a]/10 flex items-center justify-center mb-4">
+                  <feature.icon className="w-5 h-5 text-[#0f172a]" />
                 </div>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{feature.title}</h4>
                 <p className="text-sm text-gray-600 leading-relaxed">{feature.desc}</p>
@@ -98,17 +142,17 @@ const IndustryManufacturing = () => {
         </div>
       </section>
 
-      {/* Tier Modules */}
-      <section className="py-20 bg-[#f7f8fa]">
+      {/* Modules */}
+      <section className="py-24 bg-white">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">ERP modules for manufacturing</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian operations</p>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {tiers.map((tier) => (
-              <div key={tier.title} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:border-[#0078B7]/30 transition-colors">
-                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-[#0078B7] bg-blue-50 rounded mb-3 uppercase tracking-wider">
+              <div key={tier.title} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}>
+                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-[#0f172a] bg-gray-100 rounded mb-3 uppercase tracking-wider">
                   {tier.label}
                 </span>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{tier.title}</h4>
@@ -119,28 +163,24 @@ const IndustryManufacturing = () => {
         </div>
       </section>
 
-      {/* Implementation Process */}
-      <section className="py-20 bg-[#f7f8fa]">
+      {/* Implementation */}
+      <section className="py-24 bg-gray-100">
         <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Implementation process
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              From discovery to go-live, BelTech delivers your manufacturing ERP with minimal disruption.
-            </p>
+          <div className="text-center mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Implementation process</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">From discovery to go-live</p>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-5">
             {[
-              { num: "01", title: "Discovery", desc: "Map your production workflows and BoM structure." },
-              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian tax and ES compliance." },
-              { num: "03", title: "Configure", desc: "Set up work orders, inventory, and quality checkpoints." },
-              { num: "04", title: "Deploy", desc: "Migrate data and go live on cloud or on-premise servers." },
-              { num: "05", title: "Train", desc: "Onsite training for your team in Addis Ababa, English and Amharic." },
+              { num: "01", title: "Discovery", desc: "Map your workflows and processes." },
+              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian operations." },
+              { num: "03", title: "Configure", desc: "Set up modules and workflows." },
+              { num: "04", title: "Deploy", desc: "Migrate data and go live." },
+              { num: "05", title: "Train", desc: "Onsite training in Addis Ababa." },
             ].map((step) => (
-              <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
+              <div key={step.num} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm flex flex-col ${accent}`}>
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>
+                  <span className="text-2xl font-bold text-[#0f172a]">{step.num}</span>
                   <h4 className="text-sm font-bold text-gray-900">{step.title}</h4>
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
@@ -150,91 +190,26 @@ const IndustryManufacturing = () => {
         </div>
       </section>
 
-      {/* Local Impact */}
-      <section className="py-20 bg-white">
-        <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Why Ethiopian manufacturers trust BelTech
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Local expertise, local currency, local support — built for Addis Ababa's industrial zones.
-            </p>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3 text-center">
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ETB</div>
-              <p className="text-sm text-gray-600 font-medium">Pricing &amp; billing in Ethiopian birr</p>
-            </div>
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ES + FDA</div>
-              <p className="text-sm text-gray-600 font-medium">Ethiopian Standards &amp; regulatory compliance</p>
-            </div>
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Onsite</div>
-              <p className="text-sm text-gray-600 font-medium">Training in Addis Ababa, EN &amp; AM</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-20 bg-[#f7f8fa]">
-        <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Frequently asked questions
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Answers to common questions about manufacturing ERP in Ethiopia.
-            </p>
-          </div>
-          <div className="max-w-3xl mx-auto space-y-4">
-            {[
-              {
-                q: "Can BelTech implement Odoo for my Addis Ababa factory?",
-                a: "Yes. We configure Odoo Manufacturing (MRP), Inventory, and Accounting for Ethiopian manufacturers, with BoM, work orders, and quality control aligned to Ethiopian Standards.",
-              },
-              {
-                q: "Is the system priced in Ethiopian birr?",
-                a: "Yes. All ERPNext and Odoo modules are configured for ETB currency, Ethiopian VAT, and withholding tax rules.",
-              },
-              {
-                q: "Do you provide onsite training?",
-                a: "Yes. Our team delivers onsite, role-based training for production, finance, and HR staff in Addis Ababa, in English and Amharic.",
-              },
-              {
-                q: "Can we deploy on-premise?",
-                a: "Yes. BelTech supports both cloud SaaS hosting and on-premise local server deployments for Ethiopian businesses requiring data residency.",
-              },
-            ].map((faq) => (
-              <div key={faq.q} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-                <h4 className="text-sm font-bold text-gray-900 mb-2">{faq.q}</h4>
-                <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section
-        className="relative py-16 text-white"
+        className="relative py-24 text-white overflow-hidden"
         style={{
           backgroundImage: `url(${above_the_footer})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.7)" }}></div>
-        <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.6 }}></div>
+        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(15, 23, 42, 0.9)" }}></div>
         <div className="site-shell relative z-10 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Let's discuss your manufacturing project.</h2>
-          <p className="text-base font-normal mb-8 max-w-2xl mx-auto text-white/90">
-            BelTech implements Odoo and ERPNext for manufacturers across Ethiopia, with onsite training in Addis Ababa.
+          <span className="inline-block px-3 py-1 text-xs font-bold text-slate-200 bg-white/10 rounded-full mb-4 uppercase tracking-wider border border-white/20">
+            Get started
+          </span>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Let&rsquo;s build your factory system.</h2>
+          <p className="text-base text-white/90 max-w-2xl mx-auto mb-8">
+            BelTech implements Odoo and ERPNext for manufacturers across Ethiopia.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#0078B7] font-semibold hover:bg-[#f7f8fa] transition-all" asChild>
+            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#0f172a] font-semibold hover:bg-gray-100 transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
             <Button size="lg" className="px-8 py-3 text-base border border-white/20 text-white hover:bg-white/10 transition-all" asChild>

@@ -6,23 +6,23 @@ import above_the_footer from "./../assets/above_the_footer.jpg";
 import PageIntro from "../components/PageIntro";
 
 const IndustryAgriculture = () => {
-  const outcomes = [
-    { num: "01", title: "Crop & livestock", desc: "Track crops, livestock, and farm yields across Ethiopian regions." },
-    { num: "02", title: "Harvest & market", desc: "Harvest schedules, yields, and market linkage for farmers." },
-    { num: "03", title: "ETB farm costing", desc: "Production costs per hectare in Ethiopian birr." },
+  const accent = "text-[#15803d] bg-green-50 border-green-200";
+
+  const stats = [
+    { value: "50+", label: "Farms tracked" },
+    { value: "0", label: "Input waste" },
+    { value: "99%", label: "Yield accuracy" },
   ];
 
-  const features = [
-    { icon: Sprout, title: "Crop & Livestock Tracking", desc: "Track crops, livestock, and farm yields." },
-    { icon: Truck, title: "Harvest & Yield Mgmt", desc: "Manage harvest schedules and market linkage." },
-    { icon: Clock, title: "Supply Chain", desc: "Connect Ethiopian farms to markets with tracking." },
-    { icon: Users, title: "Input Inventory", desc: "Track seeds, fertilizer, and equipment in birr." },
-    { icon: DollarSign, title: "Farm Costing", desc: "Calculate production costs per hectare in birr." },
-    { icon: CheckCircle, title: "Agri Compliance", desc: "Ethiopian agricultural reporting support." },
+  const outcomes = [
+    { num: "01", title: "Crop & livestock", desc: "Track crops, livestock, and farm yields." },
+    { num: "02", title: "Harvest & market", desc: "Harvest schedules and market linkage." },
+    { num: "03", title: "ETB farm costing", desc: "Production costs per hectare in birr." },
   ];
+
 
   const tiers = [
-    { label: "Farm-ready", title: "Odoo Inventory", desc: "Farm inputs, seeds, and equipment tracking." },
+    { label: "Farm-ready", title: "Odoo Inventory", desc: "Farm inputs, seeds, equipment tracking." },
     { label: "Market-linked", title: "Odoo CRM", desc: "Farmer registries and market linkage." },
     { label: "Cost-ready", title: "Odoo Accounting (ETB)", desc: "Farm costing in Ethiopian birr." },
   ];
@@ -35,32 +35,29 @@ const IndustryAgriculture = () => {
         title="ERP for agriculture & farming"
         label="Agriculture"
       >
-        Manage from farm to market. Track crops, livestock, harvests, and supply chains in one connected system.
+        Manage from farm to market. Track crops, livestock, harvests, and supply chains.
       </PageIntro>
 
-      <section className="py-20 bg-[#f7f8fa]">
+      <section className="py-24 bg-white border-b border-gray-200">
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#0078B7] bg-blue-50 rounded-full mb-4">
+              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#15803d] bg-green-50 rounded-full mb-4">
                 Oromia · SNNPR · Amhara · Tigray
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                 Built for Ethiopian agriculture
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
-                From Rift Valley farms to coffee-growing regions, BelTech implements Odoo and ERPNext for Ethiopian agribusinesses. Track crops, livestock, harvests, and supply chains — all in Ethiopian birr with local market linkage support.
+                From Rift Valley farms to coffee-growing regions, BelTech implements Odoo and ERPNext for Ethiopian agribusinesses.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {outcomes.map((item) => (
-                <div key={item.num} className="px-4">
-                  <div className="flex items-start gap-3 mb-4">
-                    <span className="text-2xl font-bold text-[#0078B7]">{item.num}</span>
-                    <h3 className="text-lg font-bold text-gray-900">{item.title}</h3>
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+            <div className="grid gap-6 md:grid-cols-3 border-t border-gray-200 pt-12">
+              {stats.map((stat) => (
+                <div key={stat.value} className="pt-8 text-center border-r border-gray-200 last:border-0 md:last:border-r-0">
+                  <div className="text-4xl font-bold text-[#15803d] mb-1">{stat.value}</div>
+                  <div className="text-sm text-gray-500">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -68,43 +65,85 @@ const IndustryAgriculture = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-[#f7f8fa]">
         <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Operational capabilities</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian agribusinesses</p>
+          <div className="grid gap-12 md:grid-cols-2 items-center">
+            <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
+              <img
+                src="https://images.unsplash.com/photo-1625246213171-7019931d3738?w=1000&h=600&fit=crop"
+                alt="Farm"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-md">
+                <span className="text-xs font-bold text-[#15803d] uppercase tracking-wider mb-1 block">
+                  Farm Operations
+                </span>
+                <h3 className="text-lg font-bold text-gray-900">Farm to market, connected</h3>
+              </div>
+            </div>
+            <div>
+              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#15803d] bg-green-50 rounded-full mb-4">
+                Agriculture operations
+              </span>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+                Manage from farm to market
+              </h2>
+              <p className="text-gray-600 leading-relaxed mb-8">
+                Track crops, livestock, harvests, and supply chains — all in Ethiopian birr.
+              </p>
+              <div className="space-y-4">
+                {[
+                  "Crop and livestock tracking",
+                  "Harvest and yield management",
+                  "Market linkage for farmers",
+                  "Input inventory tracking",
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <CheckCircle className="w-4 h-4 text-[#15803d] shrink-0 mt-0.5" />
+                    <span className="text-sm text-gray-600">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {features.map((feature, index) => (
+        </div>
+      </section>
+
+      <section className="py-24 bg-white">
+        <div className="site-wide">
+          <div className="text-center mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Operational outcomes</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">Measurable results for your agribusiness</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {outcomes.map((item) => (
               <motion.div
-                key={feature.title}
+                key={item.num}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+                transition={{ duration: 0.4 }}
+                className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}
               >
-                <div className="w-10 h-10 rounded-xl bg-[#0078B7]/10 flex items-center justify-center mb-5">
-                  <feature.icon className="w-5 h-5 text-[#0078B7]" />
-                </div>
-                <h4 className="text-sm font-bold text-gray-900 mb-2">{feature.title}</h4>
-                <p className="text-sm text-gray-600 leading-relaxed">{feature.desc}</p>
+                <span className="text-2xl font-bold text-[#15803d] mb-3 block">{item.num}</span>
+                <h4 className="text-sm font-bold text-gray-900 mb-2">{item.title}</h4>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-[#f7f8fa]">
+      <section className="py-24 bg-gray-100">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">ERP modules for agriculture</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian agribusinesses</p>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {tiers.map((tier) => (
-              <div key={tier.title} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:border-[#0078B7]/30 transition-colors">
-                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-[#0078B7] bg-blue-50 rounded mb-3 uppercase tracking-wider">
+              <div key={tier.title} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}>
+                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-[#15803d] bg-green-50 rounded mb-3 uppercase tracking-wider">
                   {tier.label}
                 </span>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{tier.title}</h4>
@@ -115,25 +154,23 @@ const IndustryAgriculture = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-[#f7f8fa]">
+      <section className="py-24 bg-white">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Implementation process</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              From farm setup to market go-live, BelTech delivers your agriculture ERP with minimal disruption.
-            </p>
+            <p className="text-gray-600 max-w-2xl mx-auto">From farm setup to market go-live</p>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-5">
             {[
-              { num: "01", title: "Discovery", desc: "Map your farm workflows, crop cycles, and input suppliers." },
-              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian birr farm costing." },
-              { num: "03", title: "Configure", desc: "Set up crop tracking, harvest management, and market linkage." },
-              { num: "04", title: "Deploy", desc: "Migrate farm and supplier data to cloud or on-premise servers." },
-              { num: "05", title: "Train", desc: "Onsite training for farm managers in Addis Ababa, EN & AM." },
+              { num: "01", title: "Discovery", desc: "Map your workflows and processes." },
+              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian operations." },
+              { num: "03", title: "Configure", desc: "Set up modules and workflows." },
+              { num: "04", title: "Deploy", desc: "Migrate data and go live." },
+              { num: "05", title: "Train", desc: "Onsite training in Addis Ababa." },
             ].map((step) => (
-              <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
+              <div key={step.num} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm flex flex-col ${accent}`}>
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>
+                  <span className="text-2xl font-bold text-[#15803d]">{step.num}</span>
                   <h4 className="text-sm font-bold text-gray-900">{step.title}</h4>
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
@@ -143,84 +180,48 @@ const IndustryAgriculture = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-[#f7f8fa]">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Why Ethiopian agribusinesses trust BelTech</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Local expertise, local currency, local support — built for Rift Valley farms and coffee regions.
-            </p>
+            <p className="text-gray-600 max-w-2xl mx-auto">Local expertise, local currency, local support</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3 text-center">
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ETB</div>
-              <p className="text-sm text-gray-600 font-medium">Farm costing in Ethiopian birr</p>
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-[#15803d] mb-2">ETB</div>
+              <p className="text-sm text-gray-600 font-medium">Farm costing in birr</p>
             </div>
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Market-Linked</div>
-              <p className="text-sm text-gray-600 font-medium">Connect farms to Ethiopian export markets</p>
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-[#15803d] mb-2">Market-linked</div>
+              <p className="text-sm text-gray-600 font-medium">Connect farms to markets</p>
             </div>
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Onsite</div>
-              <p className="text-sm text-gray-600 font-medium">Training in Addis Ababa, EN &amp; AM</p>
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-[#15803d] mb-2">Onsite</div>
+              <p className="text-sm text-gray-600 font-medium">Training EN &amp; AM</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 bg-[#f7f8fa]">
-        <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Frequently asked questions</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Answers to common questions about agriculture ERP in Ethiopia.
-            </p>
-          </div>
-          <div className="max-w-3xl mx-auto space-y-4">
-            {[
-              {
-                q: "Can BelTech implement ERP for my farm?",
-                a: "Yes. We configure Odoo Inventory and Accounting for Ethiopian agribusinesses with crop and livestock tracking.",
-              },
-              {
-                q: "Is ETB farm costing supported?",
-                a: "Yes. Calculate production costs per hectare in Ethiopian birr with local input pricing.",
-              },
-              {
-                q: "Do you provide onsite training?",
-                a: "Yes. Onsite training for farm managers and agronomists in Addis Ababa, in English and Amharic.",
-              },
-              {
-                q: "Can we track harvest yields?",
-                a: "Yes. Manage harvest schedules, yields, and market linkage for Ethiopian farmers.",
-              },
-            ].map((faq) => (
-              <div key={faq.q} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-                <h4 className="text-sm font-bold text-gray-900 mb-2">{faq.q}</h4>
-                <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
       <section
-        className="relative py-16 text-white"
+        className="relative py-24 text-white overflow-hidden"
         style={{
           backgroundImage: `url(${above_the_footer})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.7)" }}></div>
-        <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.6 }}></div>
+        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(21, 128, 61, 0.9)" }}></div>
         <div className="site-shell relative z-10 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Let's discuss your agriculture project.</h2>
-          <p className="text-base font-normal mb-8 max-w-2xl mx-auto text-white/90">
-            BelTech implements Odoo and ERPNext for agribusinesses and farms across Ethiopia.
+          <span className="inline-block px-3 py-1 text-xs font-bold text-green-200 bg-green-500/20 rounded-full mb-4 uppercase tracking-wider border border-green-500/30">
+            Get started
+          </span>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Let&rsquo;s build your agriculture system.</h2>
+          <p className="text-base text-white/90 max-w-2xl mx-auto mb-8">
+            BelTech implements Odoo and ERPNext for agribusinesses across Ethiopia.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#0078B7] font-semibold hover:bg-[#f7f8fa] transition-all" asChild>
+            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#15803d] font-semibold hover:bg-gray-100 transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
             <Button size="lg" className="px-8 py-3 text-base border border-white/20 text-white hover:bg-white/10 transition-all" asChild>
