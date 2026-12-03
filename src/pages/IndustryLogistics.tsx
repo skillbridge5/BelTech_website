@@ -30,7 +30,7 @@ const IndustryLogistics = () => {
   return (
     <div className="min-h-screen bg-white">
       <PageIntro
-        image="https://images.unsplash.com/photo-1586464166184-dec6fe113c77?w=1600&h=800&fit=crop"
+        image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for logistics & transportation"
         label="Logistics"
@@ -68,7 +68,7 @@ const IndustryLogistics = () => {
             <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
               <img
                 src="https://images.unsplash.com/photo-1586464166184-dec6fe113c77?w=1000&h=600&fit=crop"
-                alt="Logistics truck"
+                alt="Logistics operations"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-md">

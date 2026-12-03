@@ -68,8 +68,8 @@ const IndustryRetailMultiBranch = () => {
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
               <img
-                src="https://images.unsplash.com/photo-1556742044-3c52d6e88367?w=1000&h=600&fit=crop"
-                alt="Retail store"
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000&h=600&fit=crop"
+                alt="Retail operations"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-md">

@@ -24,7 +24,7 @@ const IndustryEducation = () => {
   return (
     <div className="min-h-screen bg-white">
       <PageIntro
-        image="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1600&h=800&fit=crop"
+        image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600&h=800&fit=crop"
         overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
         title="ERP for schools, colleges & universities"
         label="Education"
@@ -52,8 +52,8 @@ const IndustryEducation = () => {
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
               <img
-                src="https://images.unsplash.com/photo-1523050844457-690583695e89?w=1000&h=600&fit=crop"
-                alt="School"
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&h=600&fit=crop"
+                alt="Education operations"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-md">

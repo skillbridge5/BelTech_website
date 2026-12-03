@@ -54,7 +54,7 @@ const IndustryHealthcare = () => {
             <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
               <img
                 src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000&h=600&fit=crop"
-                alt="Hospital"
+                alt="Healthcare operations"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-md">

@@ -68,8 +68,8 @@ const IndustryServices = () => {
           <div className="grid gap-12 md:grid-cols-2 items-center">
             <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
               <img
-                src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1000&h=600&fit=crop"
-                alt="Office"
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000&h=600&fit=crop"
+                alt="Services operations"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-md">
