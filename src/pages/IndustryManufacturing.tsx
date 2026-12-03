@@ -267,7 +267,7 @@ const IndustryManufacturing = () => {
             <Button size="lg" className="px-8 py-3 text-base bg-white text-brand font-semibold hover:bg-gray-100 transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
-            <Button size="lg" className="px-8 py-3 text-base border border-white/20 text-white hover:bg-white/10 transition-all" asChild>
+            <Button size="lg" className="px-8 py-3 text-base border border-white/50 text-white hover:bg-white/10 transition-all" asChild>
               <a href="/industries">View All Industries</a>
             </Button>
           </div>
