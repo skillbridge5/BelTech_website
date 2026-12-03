@@ -76,13 +76,13 @@ const IndustryImportExport = () => {
             <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian import-export operations</p>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
-            {features.map((feature, index) => (
+            {features.map((feature) => (
               <motion.div
                 key={feature.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
+                transition={{ duration: 0.4 }}
                 className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="w-10 h-10 rounded-xl bg-[#0078B7]/10 flex items-center justify-center mb-5">
@@ -116,13 +116,10 @@ const IndustryImportExport = () => {
         </div>
       </section>
 
-      {/* Implementation Process */}
       <section className="py-20 bg-[#f7f8fa]">
         <div className="site-wide">
           <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Implementation process
-            </h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Implementation process</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
               From customs documentation to warehouse go-live, BelTech delivers your import-export ERP with minimal disruption.
             </p>
@@ -147,13 +144,10 @@ const IndustryImportExport = () => {
         </div>
       </section>
 
-      {/* Local Impact */}
       <section className="py-20 bg-white">
         <div className="site-wide">
           <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Why Ethiopian importers trust BelTech
-            </h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Why Ethiopian importers trust BelTech</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
               Local expertise, local currency, local support — built for Djibouti port to Addis Ababa operations.
             </p>
@@ -175,13 +169,10 @@ const IndustryImportExport = () => {
         </div>
       </section>
 
-      {/* FAQ */}
       <section className="py-20 bg-[#f7f8fa]">
         <div className="site-wide">
           <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Frequently asked questions
-            </h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Frequently asked questions</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
               Answers to common questions about import-export ERP in Ethiopia.
             </p>
@@ -214,7 +205,6 @@ const IndustryImportExport = () => {
         </div>
       </section>
 
-      {/* CTA */}
       <section
         className="relative py-16 text-white"
         style={{
@@ -223,7 +213,7 @@ const IndustryImportExport = () => {
           backgroundPosition: "center",
         }}
       >
-        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.7)" }}></div>
+        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.65)" }}></div>
         <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.6 }}></div>
         <div className="site-shell relative z-10 text-center">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">Let's discuss your distribution project.</h2>
@@ -231,10 +221,18 @@ const IndustryImportExport = () => {
             BelTech implements Odoo and ERPNext for importers, exporters, and distributors across Ethiopia.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#0078B7] font-semibold hover:bg-[#f7f8fa] transition-all" asChild>
+            <Button
+              size="lg"
+              className="px-8 py-3 text-base bg-white text-[#0078B7] font-semibold hover:bg-[#f7f8fa] transition-all"
+              asChild
+            >
               <a href="/contact">Request a Consultation</a>
             </Button>
-            <Button size="lg" className="px-8 py-3 text-base border border-white/20 text-white hover:bg-white/10 transition-all" asChild>
+            <Button
+              size="lg"
+              className="px-8 py-3 text-base border border-white/20 text-white hover:bg-white/10 transition-all"
+              asChild
+            >
               <a href="/industries">View All Industries</a>
             </Button>
           </div>
