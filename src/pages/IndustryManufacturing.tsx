@@ -36,7 +36,7 @@ const IndustryManufacturing = () => {
     <div className="min-h-screen bg-white">
       <PageIntro
         image={heroImage}
-        overlayClassName="bg-gradient-to-b from-brand/70 via-brand/50 to-brand/80"
+        overlayClassName="bg-gradient-to-b from-brand/40 via-brand/20 to-brand/50"
         title="Manufacturing ERP for Ethiopian factories"
         label="Manufacturing"
       >
