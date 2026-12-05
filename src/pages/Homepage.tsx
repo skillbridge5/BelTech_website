@@ -726,18 +726,18 @@ const Homepage: React.FC = () => {
                 <div className="relative inline-flex items-center text-left -translate-x-6 md:-translate-x-25">
                   <div className="hidden md:block h-0.5 w-16 bg-[#0078B7] mr-6"></div>
                   <span className="inline-block text-sm font-medium text-[#0078B7]">
-                    BELTECH SOLUTIONS
+                    DIGITAL TRANSFORMATION EXPERTS
                   </span>
                 </div>
               </div>
               <h1 className="text-3xl md:text-[52px] mb-6 leading-tight" style={{ fontFamily: 'Poppins', fontWeight: 600 }}>
-                Transform Your Business Operations with Enterprise Technology.
+                ERP software and implementation in Addis Ababa, Ethiopia
               </h1>
-              <p className="text-2xl md:text-3xl text-white/95 max-w-2xl mx-auto mb-4" style={{ fontFamily: 'Poppins' }}>
-                BelTech Solutions: ERP implementation, automation, and custom software.
+              <p className="text-2xl md:text-3xl text-white/95 max-w-2xl mx-auto mb-4 font-semibold" style={{ fontFamily: 'Poppins', fontWeight: 600 }}>
+                Streamline. Automate. Scale.
               </p>
               <p className="text-[20px] text-white max-w-2xl mx-auto mb-0" style={{ fontFamily: 'Open Sans', fontWeight: 200 }}>
-                Odoo <span className="mx-2">|</span> ERPNext <span className="mx-2">|</span> Enterprise Software <span className="mx-2">|</span> Business Automation
+                ERP implementer in Addis Ababa — Odoo, ERPNext, corporate training, automation, and custom software for African businesses.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
@@ -750,7 +750,7 @@ const Homepage: React.FC = () => {
                 asChild
               >
                 <a href="/contact">
-                Request a Consultation
+                Get a Free Consultation
                 </a>
               </Button>
 
@@ -797,8 +797,8 @@ const Homepage: React.FC = () => {
                 style={{ fontFamily: 'Inter', fontSize: '18px', fontWeight: 200 }}
                 asChild
               >
-                <a href="/solutions">
-                Explore Our Projects
+                <a href="/contact">
+                Book a Demo
                 </a>
               </Button>
 
