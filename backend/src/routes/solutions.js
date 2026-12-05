@@ -6,7 +6,7 @@ import {
   createSolution,
   updateSolution,
   deleteSolution,
-} from "../db/repository.js";
+} from "../db/repository-postgres.js";
 
 const router = Router();
 
