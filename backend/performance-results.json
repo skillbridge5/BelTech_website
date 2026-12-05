@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-05T16:48:36.130Z",
+  "tests": {
+    "selectAll": {
+      "success": true,
+      "duration": 2756,
+      "size": 533291,
+      "rows": 1
+    },
+    "selectOptimized": {
+      "success": true,
+      "duration": 163,
+      "size": 548,
+      "rows": 1
+    },
+    "httpEndpoint": {
+      "success": true,
+      "duration": 12,
+      "size": 725,
+      "rows": 0
+    },
+    "selectDetail": {
+      "success": true,
+      "duration": 2257,
+      "size": 533291,
+      "rows": 1
+    },
+    "queryPlan": {
+      "usesIndex": false,
+      "plan": "Sort"
+    }
+  }
+}
