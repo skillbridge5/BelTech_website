@@ -6,7 +6,7 @@ import {
   createTestimonial,
   updateTestimonial,
   deleteTestimonial,
-} from "../db/repository.js";
+} from "../db/repository-postgres.js";
 
 const router = Router();
 

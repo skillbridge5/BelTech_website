@@ -3,9 +3,187 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { randomUUID } from "crypto";
+import os from "os";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STORE_PATH = path.join(__dirname, "../../data/content-store.json");
+
+// ===== INSIGHTS STORE PATH =====
+let INSIGHTS_STORE_PATH = null;
+let insightsStoreInitialized = false;
+
+function initInsightsStorePath() {
+  if (insightsStoreInitialized) return INSIGHTS_STORE_PATH;
+  insightsStoreInitialized = true;
+
+  const candidates = [
+    process.env.INSIGHTS_STORE_PATH,
+    path.join(os.homedir(), "beltech-data", "insights-store.json"),
+    path.join(__dirname, "../../data/insights-store.json"),
+  ];
+
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    try {
+      const dir = path.dirname(candidate);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      // Test write
+      fs.writeFileSync(candidate, JSON.stringify({ insights: [] }, null, 2), { flag: "a+" });
+      INSIGHTS_STORE_PATH = candidate;
+      console.log(`[Insights] Using store: ${candidate}`);
+      return candidate;
+    } catch (err) {
+      // Try next candidate
+    }
+  }
+
+  // Fallback: in-memory or error
+  throw new Error("[Insights] Could not initialize any writable insights store path");
+}
+
+function readInsightsStore() {
+  const storePath = initInsightsStorePath();
+  try {
+    if (!fs.existsSync(storePath)) return [];
+    const raw = fs.readFileSync(storePath, "utf8");
+    if (!raw.trim()) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed.insights) ? parsed.insights : [];
+  } catch (err) {
+    console.error("[Insights] Failed to read insights store, attempting recovery:", err.message);
+    // Try backup
+    const bakPath = storePath + ".bak";
+    if (fs.existsSync(bakPath)) {
+      try {
+        const bakRaw = fs.readFileSync(bakPath, "utf8");
+        const bakParsed = JSON.parse(bakRaw);
+        const recovered = Array.isArray(bakParsed.insights) ? bakParsed.insights : [];
+        console.log(`[Insights] Recovered ${recovered.length} insights from backup`);
+        // Restore from backup
+        writeInsightsStore(recovered);
+        return recovered;
+      } catch (bakErr) {
+        console.error("[Insights] Backup also corrupted:", bakErr.message);
+      }
+    }
+    // Quarantine corrupt file
+    const corruptPath = `${storePath}.corrupt-${Date.now()}`;
+    try {
+      fs.copyFileSync(storePath, corruptPath);
+      console.log(`[Insights] Corrupt file saved to ${corruptPath}`);
+    } catch {}
+    return [];
+  }
+}
+
+function writeInsightsStore(insights) {
+  const storePath = initInsightsStorePath();
+  const dir = path.dirname(storePath);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+
+  // Backup current healthy file
+  if (fs.existsSync(storePath)) {
+    try {
+      const current = fs.readFileSync(storePath, "utf8");
+      if (current.trim()) {
+        JSON.parse(current); // Validate
+        fs.writeFileSync(storePath + ".bak", current);
+      }
+    } catch {}
+  }
+
+  // Atomic write
+  const content = JSON.stringify({ insights: Array.isArray(insights) ? insights : [] }, null, 2);
+  const tmpPath = storePath + ".tmp";
+  fs.writeFileSync(tmpPath, content);
+  fs.renameSync(tmpPath, storePath);
+}
+
+let insightsSupabaseCooldown = { until: 0 };
+let pendingSyncLock = false;
+
+async function isInsightsSupabaseAvailable() {
+  if (!hasConfiguredSupabaseKey()) return false;
+  if (Date.now() < insightsSupabaseCooldown.until) return false;
+  try {
+    const { error } = await supabase.from("insights").select("id").limit(1);
+    if (!error || !isMissingOrAuthError(error)) return true;
+    console.error("[Insights] Supabase unavailable, cooling down for 15s:", error?.message);
+    insightsSupabaseCooldown.until = Date.now() + 15000;
+    return false;
+  } catch (err) {
+    console.error("[Insights] Supabase check failed:", err.message);
+    insightsSupabaseCooldown.until = Date.now() + 15000;
+    return false;
+  }
+}
+
+async function syncPendingInsights() {
+  if (pendingSyncLock) return;
+  if (!await isInsightsSupabaseAvailable()) return;
+  pendingSyncLock = true;
+
+  try {
+    const local = readInsightsStore();
+    const pending = local.filter((item) => item._pending);
+    if (pending.length === 0) {
+      pendingSyncLock = false;
+      return;
+    }
+
+    console.log(`[Insights] Syncing ${pending.length} pending insight(s) to Supabase`);
+    for (const item of pending) {
+      try {
+        const payload = {
+          title: item.title || "",
+          description: item.description || "",
+          detail: item.detail || "",
+          date: item.date || new Date().toISOString(),
+          image_url: item.image_url || "",
+        };
+
+        // Check if exists remotely
+        const { data: existing } = await supabase
+          .from("insights")
+          .select("id")
+          .eq("id", item.id)
+          .maybeSingle();
+
+        let synced = null;
+        if (existing) {
+          const { data, error } = await supabase
+            .from("insights")
+            .update(payload)
+            .eq("id", item.id)
+            .select()
+            .single();
+          if (!error && data) synced = data;
+        } else {
+          const { data, error } = await supabase
+            .from("insights")
+            .insert({ ...payload, id: item.id })
+            .select()
+            .single();
+          if (!error && data) synced = data;
+        }
+
+        if (synced) {
+          // Update local with remote data and clear flag
+          const idx = local.findIndex((x) => x.id === item.id);
+          if (idx >= 0) {
+            local[idx] = { ...synced, _pending: undefined };
+          }
+        }
+      } catch (err) {
+        console.error(`[Insights] Failed to sync pending insight ${item.id}:`, err.message);
+      }
+    }
+
+    writeInsightsStore(local);
+  } finally {
+    pendingSyncLock = false;
+  }
+}
 
 function isMissingOrAuthError(error) {
   const msg = String(error?.message || error || "").toLowerCase();
@@ -604,13 +782,82 @@ export async function deleteSolution(id) {
 // ======================== INSIGHTS ========================
 
 export async function getInsights() {
-  const remote = await readRemoteTable("insights", [{ column: "date", ascending: false }]);
-  const merged = mergeContent(remote, readStore().insights);
+  let remote = [];
+  let remoteSuccess = false;
+
+  if (await isInsightsSupabaseAvailable()) {
+    try {
+      const { data, error } = await supabase
+        .from("insights")
+        .select("*")
+        .order("date", { ascending: false });
+
+      if (!error && Array.isArray(data)) {
+        remote = data;
+        remoteSuccess = true;
+        // Trigger pending sync
+        void syncPendingInsights();
+      } else if (error) {
+        console.error("[Insights] Supabase read error:", error.message);
+        // Retry once
+        const { data: retryData, error: retryError } = await supabase
+          .from("insights")
+          .select("*")
+          .order("date", { ascending: false });
+        if (!retryError && Array.isArray(retryData)) {
+          remote = retryData;
+          remoteSuccess = true;
+          void syncPendingInsights();
+        } else {
+          insightsSupabaseCooldown.until = Date.now() + 15000;
+        }
+      }
+    } catch (err) {
+      console.error("[Insights] Supabase query exception:", err.message);
+      insightsSupabaseCooldown.until = Date.now() + 15000;
+    }
+  }
+
+  const local = readInsightsStore();
+  const legacy = readStore().insights || [];
+
+  // Merge by id only, remote wins unless _pending
+  const byId = new Map();
+
+  for (const row of legacy) {
+    if (row?.id) byId.set(row.id, row);
+  }
+  for (const row of local) {
+    if (!row?.id) continue;
+    if (row._pending) {
+      byId.set(row.id, row); // Pending always wins
+    } else if (!byId.has(row.id)) {
+      byId.set(row.id, row);
+    }
+  }
+  for (const row of remote) {
+    if (!row?.id) continue;
+    const existing = byId.get(row.id);
+    if (!existing || !existing._pending) {
+      byId.set(row.id, row); // Remote wins if not pending
+    }
+  }
+
+  const merged = Array.from(byId.values());
+
+  // Save to mirror only if changed
+  const currentLocal = readInsightsStore();
+  const currentSig = JSON.stringify(currentLocal.map((x) => ({ id: x.id, title: x.title, _pending: x._pending })));
+  const mergedSig = JSON.stringify(merged.map((x) => ({ id: x.id, title: x.title, _pending: x._pending })));
+  if (currentSig !== mergedSig) {
+    writeInsightsStore(merged);
+  }
+
   return sortByDate(merged).map(mapInsight);
 }
 
 export async function getInsightById(id) {
-  if (await isSupabaseAvailable()) {
+  if (await isInsightsSupabaseAvailable()) {
     try {
       const { data, error } = await supabase
         .from("insights")
@@ -618,14 +865,19 @@ export async function getInsightById(id) {
         .eq("id", id)
         .maybeSingle();
       if (!error && data) return mapInsight(data);
-    } catch {
-      supabaseCheck.available = false;
+      if (error) console.error("[Insights] getInsightById Supabase error:", error.message);
+    } catch (err) {
+      console.error("[Insights] getInsightById exception:", err.message);
     }
   }
 
-  const store = readStore();
-  const row = store.insights.find((i) => i.id === id);
-  return row ? mapInsight(row) : null;
+  const local = readInsightsStore();
+  const row = local.find((i) => i.id === id);
+  if (row) return mapInsight(row);
+
+  const legacy = readStore().insights || [];
+  const legacyRow = legacy.find((i) => i.id === id);
+  return legacyRow ? mapInsight(legacyRow) : null;
 }
 
 export async function createInsight(payload) {
@@ -640,7 +892,9 @@ export async function createInsight(payload) {
   };
 
   let createdInsight = null;
-  if (await isSupabaseAvailable()) {
+  const hasKey = hasConfiguredSupabaseKey();
+
+  if (hasKey && (await isInsightsSupabaseAvailable())) {
     try {
       const { data, error } = await supabase
         .from("insights")
@@ -655,24 +909,36 @@ export async function createInsight(payload) {
         .single();
       if (!error && data) {
         createdInsight = mapInsight({ ...row, ...data });
+      } else if (error) {
+        console.error("[Insights] createInsight Supabase error:", error.message);
       }
-    } catch {
-      supabaseCheck.available = false;
+    } catch (err) {
+      console.error("[Insights] createInsight exception:", err.message);
     }
   }
 
-  // Always write to local content store so local and Supabase remain synchronized and no items disappear
-  const store = readStore();
-  const storeRow = createdInsight ? { ...row, id: createdInsight.id } : row;
-  store.insights.unshift(storeRow);
-  writeStore(store);
+  // Save locally
+  const local = readInsightsStore();
+  if (createdInsight) {
+    // Remote succeeded, save with remote id
+    local.unshift({ ...row, id: createdInsight.id });
+  } else if (hasKey) {
+    // Remote failed but key is configured, mark pending
+    local.unshift({ ...row, _pending: true });
+  } else {
+    // No key configured, just save
+    local.unshift(row);
+  }
+  writeInsightsStore(local);
 
   return createdInsight || mapInsight(row);
 }
 
 export async function updateInsight(id, updates) {
   let updatedInsight = null;
-  if (await isSupabaseAvailable()) {
+  const hasKey = hasConfiguredSupabaseKey();
+
+  if (hasKey && (await isInsightsSupabaseAvailable())) {
     try {
       const { data, error } = await supabase
         .from("insights")
@@ -690,18 +956,20 @@ export async function updateInsight(id, updates) {
         .single();
       if (!error && data) {
         updatedInsight = mapInsight(data);
+      } else if (error) {
+        console.error("[Insights] updateInsight Supabase error:", error.message);
       }
-    } catch {
-      supabaseCheck.available = false;
+    } catch (err) {
+      console.error("[Insights] updateInsight exception:", err.message);
     }
   }
 
-  // Always update local content store as well
-  const store = readStore();
-  const idx = store.insights.findIndex((i) => i.id === id);
+  // Update local store
+  const local = readInsightsStore();
+  const idx = local.findIndex((i) => i.id === id);
   if (idx >= 0) {
-    store.insights[idx] = {
-      ...store.insights[idx],
+    local[idx] = {
+      ...local[idx],
       ...(updates.title !== undefined && { title: updates.title }),
       ...(updates.description !== undefined && { description: updates.description }),
       ...(updates.detail !== undefined && { detail: updates.detail }),
@@ -710,8 +978,15 @@ export async function updateInsight(id, updates) {
         image_url: updates.image_url ?? updates.imageUrl,
       }),
     };
-    writeStore(store);
-    return mapInsight(store.insights[idx]);
+    if (updatedInsight) {
+      // Success, clear pending flag
+      delete local[idx]._pending;
+    } else if (hasKey) {
+      // Failed but key configured, mark pending
+      local[idx]._pending = true;
+    }
+    writeInsightsStore(local);
+    return mapInsight(local[idx]);
   }
 
   return updatedInsight;
@@ -720,7 +995,12 @@ export async function updateInsight(id, updates) {
 export async function deleteInsight(id) {
   let remoteDeleted = false;
   let remoteChecked = false;
-  if (await isSupabaseAvailable()) {
+  const hasKey = hasConfiguredSupabaseKey();
+
+  if (hasKey) {
+    if (!(await isInsightsSupabaseAvailable())) {
+      throw new Error("Cannot delete insight: Supabase is currently unavailable");
+    }
     remoteChecked = true;
     try {
       const { data, error } = await supabase
@@ -729,17 +1009,28 @@ export async function deleteInsight(id) {
         .eq("id", id)
         .select("id")
         .maybeSingle();
-      if (error) throw error;
+      if (error) {
+        console.error("[Insights] deleteInsight Supabase error:", error.message);
+        throw error;
+      }
       remoteDeleted = Boolean(data);
     } catch (error) {
-      if (isMissingOrAuthError(error)) supabaseCheck.available = false;
-      else throw error;
+      console.error("[Insights] deleteInsight exception:", error.message);
+      throw error;
     }
   }
 
-  const localDeleted = removeLocal("insights", id);
-  if (remoteChecked) return remoteDeleted || localDeleted;
-  return localDeleted;
+  // Delete from local mirror
+  const local = readInsightsStore();
+  const filtered = local.filter((i) => i.id !== id);
+  const localDeleted = filtered.length < local.length;
+  if (localDeleted) writeInsightsStore(filtered);
+
+  // Delete from legacy store
+  const legacyDeleted = removeLocal("insights", id);
+
+  if (remoteChecked) return remoteDeleted || localDeleted || legacyDeleted;
+  return localDeleted || legacyDeleted;
 }
 
 // ======================== TESTIMONIALS ========================

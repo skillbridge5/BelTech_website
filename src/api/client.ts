@@ -137,9 +137,48 @@ export const loadInsights = async (full = false): Promise<Insight[]> => {
 };
 
 export const loadInsight = async (id: string): Promise<Insight | null> => {
-  const res = await api.get(`/insights/${encodeURIComponent(id)}`);
-  const data = res.data;
-  return data?.data || data || null;
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await api.get(`/insights/${encodeURIComponent(id)}`, {
+        timeout: 30000,
+      });
+      const data = res.data;
+      return data?.data || data || null;
+    } catch (err: unknown) {
+      lastError = err;
+      if (err && typeof err === "object" && "response" in err) {
+        const response = err as { response?: { status?: number } };
+        if (response.response?.status === 404) {
+          return null; // Not found
+        }
+        // Retry on 5xx
+        if (
+          response.response?.status &&
+          response.response.status >= 500 &&
+          response.response.status < 600 &&
+          attempt === 0
+        ) {
+          await new Promise((resolve) => setTimeout(resolve, 800));
+          continue;
+        }
+      }
+      // Retry on network errors
+      const message = String((err as Error)?.message || "");
+      if (
+        (message.includes("network") ||
+          message.includes("timeout") ||
+          message.includes("ECONNREFUSED")) &&
+        attempt === 0
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        continue;
+      }
+      // Don't retry other errors
+      break;
+    }
+  }
+  throw lastError;
 };
 
 // ===== Solutions =====

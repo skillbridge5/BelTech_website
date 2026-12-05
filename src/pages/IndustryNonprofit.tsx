@@ -6,23 +6,23 @@ import above_the_footer from "./../assets/above_the_footer.jpg";
 import PageIntro from "../components/PageIntro";
 
 const IndustryNonprofit = () => {
-  const outcomes = [
-    { num: "01", title: "Donor & grant mgmt", desc: "Manage donors, grants, and funding for Ethiopian NGOs." },
-    { num: "02", title: "Program tracking", desc: "Track programs, projects, and beneficiary records." },
-    { num: "03", title: "Fund accounting", desc: "Fund accounting and reporting in Ethiopian birr." },
+  const accent = "text-brand bg-brand/5 border-brand/20";
+
+  const stats = [
+    { value: "50+", label: "Donors tracked" },
+    { value: "0", label: "Grant leakage" },
+    { value: "99%", label: "Reporting accuracy" },
   ];
 
-  const features = [
-    { icon: Heart, title: "Donor & Grant Mgmt", desc: "Manage donors, grants, and funding for NGOs." },
-    { icon: Users, title: "Program Tracking", desc: "Track programs, projects, and beneficiaries." },
-    { icon: CreditCard, title: "Fund Accounting", desc: "Fund accounting and reporting in Ethiopian birr." },
-    { icon: Clock, title: "Volunteer Records", desc: "Volunteer and beneficiary management." },
-    { icon: Building2, title: "Compliance Reporting", desc: "Ethiopian NGO reporting and regulatory support." },
-    { icon: CheckCircle, title: "Mission-Focused", desc: "More impact, less admin work." },
+  const outcomes = [
+    { num: "01", title: "Donor & grant mgmt", desc: "Manage donors, grants, and funding." },
+    { num: "02", title: "Program tracking", desc: "Track programs, projects, beneficiaries." },
+    { num: "03", title: "Fund accounting", desc: "Fund accounting and reporting in birr." },
   ];
+
 
   const tiers = [
-    { label: "NGO-ready", title: "Odoo Accounting (ETB)", desc: "Fund accounting in Ethiopian birr." },
+    { label: "NGO-ready", title: "Odoo Accounting (ETB)", desc: "Fund accounting in birr." },
     { label: "Donor-synced", title: "Odoo CRM", desc: "Donor and grant relationship management." },
     { label: "Program-aligned", title: "Odoo Project", desc: "Program and project tracking." },
   ];
@@ -30,37 +30,31 @@ const IndustryNonprofit = () => {
   return (
     <div className="min-h-screen bg-white">
       <PageIntro
-        image="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&h=800&fit=crop"
-        overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
+        image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600&h=800&fit=crop"
+        overlayClassName="bg-gradient-to-b from-brand/40 via-brand/20 to-brand/50"
         title="ERP for non-profit & NGOs"
         label="Non-profit"
       >
-        Focus on the mission, not the paperwork. Manage donors, grants, programs, fund accounting, and beneficiaries in one system.
+        Focus on the mission, not the paperwork. Manage donors, grants, programs, fund accounting, and beneficiaries.
       </PageIntro>
 
-      <section className="py-20 bg-[#f7f8fa]">
+      <section className="py-24 bg-white border-b border-gray-200">
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#0078B7] bg-blue-50 rounded-full mb-4">
-                Addis Ababa · NGOs · Non-profits
-              </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                 Built for Ethiopian non-profits & NGOs
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
-                From Addis Ababa NGOs to national non-profits, BelTech implements Odoo and ERPNext for Ethiopian non-profit organizations. Manage donors, grants, programs, fund accounting, and beneficiaries — all in Ethiopian birr with local compliance support.
+                From Addis Ababa NGOs to national non-profits, BelTech implements Odoo and ERPNext for Ethiopian non-profit organizations.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {outcomes.map((item) => (
-                <div key={item.num} className="px-4">
-                  <div className="flex items-start gap-3 mb-4">
-                    <span className="text-2xl font-bold text-[#0078B7]">{item.num}</span>
-                    <h3 className="text-lg font-bold text-gray-900">{item.title}</h3>
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+            <div className="grid gap-6 md:grid-cols-3 border-t border-gray-200 pt-12">
+              {stats.map((stat) => (
+                <div key={stat.value} className="pt-8 text-center border-r border-gray-200 last:border-0 md:last:border-r-0">
+                  <div className="text-4xl font-bold text-brand mb-1">{stat.value}</div>
+                  <div className="text-sm text-gray-500">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -68,43 +62,82 @@ const IndustryNonprofit = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-[#f7f8fa]">
         <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Operational capabilities</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian NGOs</p>
+          <div className="grid gap-12 md:grid-cols-2 items-center">
+            <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&h=600&fit=crop"
+                alt="Nonprofit operations"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-md">
+                <span className="text-xs font-bold text-brand uppercase tracking-wider mb-1 block">
+                  Non-profit Operations
+                </span>
+                <h3 className="text-lg font-bold text-gray-900">Mission first, admin second</h3>
+              </div>
+            </div>
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+                Focus on the mission, not the paperwork
+              </h2>
+              <p className="text-gray-600 leading-relaxed mb-8">
+                Manage donors, grants, programs, fund accounting, and beneficiaries — all in Ethiopian birr.
+              </p>
+              <div className="space-y-4">
+                {[
+                  "Donor and grant management",
+                  "Program and project tracking",
+                  "Fund accounting in birr",
+                  "Volunteer and beneficiary records",
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <CheckCircle className="w-4 h-4 text-brand shrink-0 mt-0.5" />
+                    <span className="text-sm text-gray-600">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {features.map((feature, index) => (
+        </div>
+      </section>
+
+      <section className="py-24 bg-white">
+        <div className="site-wide">
+          <div className="text-center mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Operational outcomes</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">Measurable results for your non-profit</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {outcomes.map((item) => (
               <motion.div
-                key={feature.title}
+                key={item.num}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+                transition={{ duration: 0.4 }}
+                className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}
               >
-                <div className="w-10 h-10 rounded-xl bg-[#0078B7]/10 flex items-center justify-center mb-5">
-                  <feature.icon className="w-5 h-5 text-[#0078B7]" />
-                </div>
-                <h4 className="text-sm font-bold text-gray-900 mb-2">{feature.title}</h4>
-                <p className="text-sm text-gray-600 leading-relaxed">{feature.desc}</p>
+                <span className="text-2xl font-bold text-brand mb-3 block">{item.num}</span>
+                <h4 className="text-sm font-bold text-gray-900 mb-2">{item.title}</h4>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-[#f7f8fa]">
+      <section className="py-24 bg-gray-100">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">ERP modules for non-profits</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian NGOs</p>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {tiers.map((tier) => (
-              <div key={tier.title} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:border-[#0078B7]/30 transition-colors">
-                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-[#0078B7] bg-blue-50 rounded mb-3 uppercase tracking-wider">
+              <div key={tier.title} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow ${accent}`}>
+                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-brand bg-brand/5 rounded mb-3 uppercase tracking-wider">
                   {tier.label}
                 </span>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{tier.title}</h4>
@@ -115,25 +148,23 @@ const IndustryNonprofit = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-[#f7f8fa]">
+      <section className="py-24 bg-white">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Implementation process</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              From donor setup to program go-live, BelTech delivers your non-profit ERP with minimal disruption.
-            </p>
+            <p className="text-gray-600 max-w-2xl mx-auto">From donor setup to program go-live</p>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-5">
             {[
-              { num: "01", title: "Discovery", desc: "Map your donor workflows, grant cycles, and program activities." },
-              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian birr fund accounting." },
-              { num: "03", title: "Configure", desc: "Set up donor management, program tracking, and beneficiary records." },
-              { num: "04", title: "Deploy", desc: "Migrate donor and program data to cloud or on-premise servers." },
-              { num: "05", title: "Train", desc: "Onsite training for NGO staff in Addis Ababa, EN & AM." },
+              { num: "01", title: "Discovery", desc: "Map your workflows and processes." },
+              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian operations." },
+              { num: "03", title: "Configure", desc: "Set up modules and workflows." },
+              { num: "04", title: "Deploy", desc: "Migrate data and go live." },
+              { num: "05", title: "Train", desc: "Onsite training in Addis Ababa." },
             ].map((step) => (
-              <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
+              <div key={step.num} className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm flex flex-col ${accent}`}>
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>
+                  <span className="text-2xl font-bold text-brand">{step.num}</span>
                   <h4 className="text-sm font-bold text-gray-900">{step.title}</h4>
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
@@ -143,87 +174,49 @@ const IndustryNonprofit = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-[#f7f8fa]">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Why Ethiopian non-profits trust BelTech</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Local expertise, local currency, local support — built for Addis Ababa NGOs.
-            </p>
+            <p className="text-gray-600 max-w-2xl mx-auto">Local expertise, local currency, local support</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3 text-center">
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ETB</div>
-              <p className="text-sm text-gray-600 font-medium">Fund accounting in Ethiopian birr</p>
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-brand mb-2">ETB</div>
+              <p className="text-sm text-gray-600 font-medium">Fund accounting in birr</p>
             </div>
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Compliance</div>
-              <p className="text-sm text-gray-600 font-medium">Ethiopian NGO reporting support</p>
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-brand mb-2">Compliance</div>
+              <p className="text-sm text-gray-600 font-medium">Ethiopian NGO reporting</p>
             </div>
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Onsite</div>
-              <p className="text-sm text-gray-600 font-medium">Training in Addis Ababa, EN &amp; AM</p>
+            <div className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm ${accent}`}>
+              <div className="text-3xl md:text-4xl font-bold text-brand mb-2">Onsite</div>
+              <p className="text-sm text-gray-600 font-medium">Training EN &amp; AM</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 bg-[#f7f8fa]">
-        <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Frequently asked questions</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Answers to common questions about non-profit ERP in Ethiopia.
-            </p>
-          </div>
-          <div className="max-w-3xl mx-auto space-y-4">
-            {[
-              {
-                q: "Can BelTech implement ERP for my NGO?",
-                a: "Yes. We configure Odoo Accounting and CRM for Ethiopian non-profits with donor and grant management.",
-              },
-              {
-                q: "Is ETB fund accounting supported?",
-                a: "Yes. Fund accounting and reporting in Ethiopian birr for Ethiopian NGOs.",
-              },
-              {
-                q: "Do you provide onsite training?",
-                a: "Yes. Onsite training for NGO staff in Addis Ababa, in English and Amharic.",
-              },
-              {
-                q: "Can we track beneficiaries?",
-                a: "Yes. Volunteer and beneficiary records management for Ethiopian non-profits.",
-              },
-            ].map((faq) => (
-              <div key={faq.q} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-                <h4 className="text-sm font-bold text-gray-900 mb-2">{faq.q}</h4>
-                <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
       <section
-        className="relative py-16 text-white"
+        className="relative py-20 text-white"
         style={{
           backgroundImage: `url(${above_the_footer})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.7)" }}></div>
-        <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.6 }}></div>
+        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.6)" }}></div>
+        <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.5 }}></div>
         <div className="site-shell relative z-10 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Let's discuss your non-profit project.</h2>
-          <p className="text-base font-normal mb-8 max-w-2xl mx-auto text-white/90">
-            BelTech implements Odoo and ERPNext for non-profits and NGOs across Ethiopia.
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Let&rsquo;s build your non-profit system.</h2>
+          <p className="text-base text-white/90 max-w-2xl mx-auto mb-8">
+            BelTech implements Odoo and ERPNext for non-profits across Ethiopia.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#0078B7] font-semibold hover:bg-[#f7f8fa] transition-all" asChild>
+            <Button size="lg" variant="ghost" className="px-8 py-3 text-base bg-[#0078B7] text-white hover:bg-[#005C8A] transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
-            <Button size="lg" className="px-8 py-3 text-base border border-white/20 text-white hover:bg-white/10 transition-all" asChild>
+            <Button size="lg" variant="ghost" className="px-8 py-3 text-base bg-[#0078B7] text-white hover:bg-[#005C8A] transition-all" asChild>
               <a href="/industries">View All Industries</a>
             </Button>
           </div>

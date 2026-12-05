@@ -6,7 +6,7 @@ import {
   createContact,
   updateContactStatus,
   deleteContact,
-} from "../db/repository.js";
+} from "../db/repository-postgres.js";
 
 const router = Router();
 

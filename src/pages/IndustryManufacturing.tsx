@@ -1,94 +1,163 @@
 // @ts-ignore
-import { Factory, CheckCircle, Truck, Building2, DollarSign, Clock } from "lucide-react";
+import { Factory, CheckCircle, Truck, Building2, DollarSign, Clock, Users, BarChart3, Shield, Cog, Package, Zap } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { motion } from "framer-motion";
 import above_the_footer from "./../assets/above_the_footer.jpg";
 import PageIntro from "../components/PageIntro";
 
 const IndustryManufacturing = () => {
-  const outcomes = [
-    { num: "01", title: "Controlled production", desc: "BoM, work orders, and shop-floor tracking for Ethiopian factories." },
-    { num: "02", title: "Quality assurance", desc: "Inspection checkpoints aligned with Ethiopian Standards (ES) compliance." },
-    { num: "03", title: "Cost visibility", desc: "Production costing in Ethiopian birr — labor, utilities, and overhead." },
-  ];
+  const accent = "text-brand bg-brand/5 border-brand/20";
 
-  const features = [
-    { icon: Factory, title: "Bill of Materials", desc: "Define raw materials and assembly steps for Ethiopian-made products." },
-    { icon: Truck, title: "Work Orders", desc: "Track production from raw material intake to finished goods." },
-    { icon: Building2, title: "Quality Control", desc: "ES and FDA-aligned inspection and batch traceability." },
-    { icon: DollarSign, title: "Costing in ETB", desc: "Product costing in Ethiopian birr with local tax rules." },
-    { icon: Clock, title: "Batch Tracking", desc: "Trace every batch for Ethiopian regulatory compliance." },
-    { icon: CheckCircle, title: "Inventory Planning", desc: "Link stock to sales orders and auto-reorder locally." },
+  const capabilities = [
+    { icon: Factory, title: "Bill of Materials", desc: "Multi-level BoM with version control and phantom assemblies." },
+    { icon: Cog, title: "Work Orders", desc: "From raw material intake to finished goods with real-time tracking." },
+    { icon: Shield, title: "Quality Control", desc: "ES and FDA-aligned inspection at every checkpoint." },
+    { icon: DollarSign, title: "Costing in ETB", desc: "Product costing in Ethiopian birr with full cost rollup." },
+    { icon: Package, title: "Batch Tracking", desc: "Lot and serial traceability for compliance and recalls." },
+    { icon: Zap, title: "Production Planning", desc: "MRP-driven schedules linked to inventory and sales orders." },
   ];
 
   const tiers = [
-    { label: "Factory-ready", title: "Odoo Manufacturing (MRP)", desc: "Shop-floor control for Addis Ababa industrial zones." },
-    { label: "Inventory-synced", title: "Odoo Inventory", desc: "Raw material tracking linked to production orders." },
-    { label: "Compliance-ready", title: "Odoo Quality", desc: "Ethiopian Standards-aligned quality checkpoints." },
+    { label: "Factory-ready", title: "Odoo Manufacturing (MRP)", desc: "Shop-floor control with work centers and routing." },
+    { label: "Inventory-synced", title: "Odoo Inventory", desc: "Raw material tracking with putaway rules and cycles." },
+    { label: "Compliance-ready", title: "Odoo Quality", desc: "ES-aligned quality checks with alerts and certificates." },
+  ];
+
+  const outcomes = [
+    { num: "01", title: "End-to-end traceability", desc: "From raw material lot to finished product shipment." },
+    { num: "02", title: "Real-time cost control", desc: "Know your cost per unit before production starts." },
+    { num: "03", title: "Compliance built-in", desc: "ES and FDA quality checks with automatic documentation." },
   ];
 
   return (
     <div className="min-h-screen bg-white">
       <PageIntro
-        image="https://images.unsplash.com/photo-1581092150261-408154793351?w=1600&h=800&fit=crop"
-        overlayClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/60"
+        image="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1920&q=80"
+        overlayClassName="bg-gradient-to-b from-brand/50 via-brand/30 to-transparent"
         title="Manufacturing ERP for Ethiopian factories"
         label="Manufacturing"
       >
         Turn production into a controlled, measurable process with Odoo and ERPNext — from bill of materials to finished goods, priced in Ethiopian birr.
       </PageIntro>
 
-      {/* Institutional Hero Context */}
-      <section className="py-20 bg-[#f7f8fa]">
+      {/* Intro section */}
+      <section className="py-24 bg-white">
         <div className="site-wide">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="inline-block px-3 py-1 text-xs font-semibold text-[#0078B7] bg-blue-50 rounded-full mb-4">
-                Industrial zones · Addis Ababa · Oromia
-              </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Built for Ethiopian manufacturing operations
+                Built for Ethiopian manufacturing
               </h2>
               <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
-                Whether you operate in Addis Ababa's industrial zones or regional hubs, BelTech implements Odoo and ERPNext configured for Ethiopian manufacturers — BoM, work orders, quality control, and production costing — all in birr with local tax compliance.
+                Whether you operate in Addis Ababa&rsquo;s industrial zones or regional hubs, BelTech implements Odoo and ERPNext configured for Ethiopian manufacturers.
               </p>
             </div>
 
-            {/* Numbered Outcomes */}
-            <div className="grid md:grid-cols-3 gap-8">
-              {outcomes.map((item) => (
-                <div key={item.num} className="px-4">
-                  <div className="flex items-start gap-3 mb-4">
-                    <span className="text-2xl font-bold text-[#0078B7]">{item.num}</span>
-                    <h3 className="text-lg font-bold text-gray-900">{item.title}</h3>
+            <div className="grid gap-6 md:grid-cols-3 border-t border-gray-200 pt-12">
+              {capabilities.slice(0, 3).map((cap, idx) => (
+                <motion.div
+                  key={cap.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1, duration: 0.4 }}
+                  className="pt-8 text-center border-r border-gray-200 last:border-0 md:last:border-r-0"
+                >
+                  <div className="w-14 h-14 rounded-xl bg-brand/10 flex items-center justify-center mx-auto mb-4">
+                    <cap.icon className="w-6 h-6 text-brand" />
                   </div>
-                  <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
-                </div>
+                  <h4 className="text-sm font-bold text-gray-900 mb-1">{cap.title}</h4>
+                  <p className="text-sm text-gray-500">{cap.desc}</p>
+                </motion.div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section className="py-20 bg-white">
+      {/* Split image + text with better visual */}
+      <section className="py-24 bg-white">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="grid gap-12 md:grid-cols-2 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6 }}
+              className="relative h-[500px] rounded-2xl overflow-hidden shadow-xl border border-gray-200"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1000&h=600&fit=crop"
+                alt="Factory floor operations"
+                className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand/30 via-transparent to-transparent" />
+              <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur px-6 py-4 rounded-xl shadow-lg border border-gray-100">
+                <span className="text-xs font-bold text-brand uppercase tracking-wider mb-1 block flex items-center gap-1">
+                  <Zap className="w-3 h-3" />
+                  Production Floor
+                </span>
+                <h3 className="text-lg font-bold text-gray-900">Complete shop-floor visibility</h3>
+              </div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+                Everything you need to run production
+              </h2>
+              <p className="text-gray-600 leading-relaxed mb-8">
+                From raw materials to finished goods, track every step of your manufacturing process in one system. Bill of materials, work orders, quality control, and production costing — all in Ethiopian birr.
+              </p>
+              <div className="space-y-4">
+                {[
+                  "BoM and assembly tracking",
+                  "Work order management",
+                  "Quality inspection checkpoints",
+                  "Production costing in ETB",
+                ].map((item, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.08 }}
+                    className="flex items-start gap-3 p-3 rounded-lg hover:bg-brand/5 transition-colors"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center shrink-0 mt-0.5">
+                      <CheckCircle className="w-4 h-4 text-brand" />
+                    </div>
+                    <span className="text-sm text-gray-700 font-medium">{item}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Capabilities */}
+      <section className="py-24 bg-gray-50">
+        <div className="site-wide">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Operational capabilities</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian manufacturers</p>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {features.map((feature, index) => (
+          <div className="grid gap-4 md:grid-cols-3">
+            {capabilities.map((feature, idx) => (
               <motion.div
                 key={feature.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+                transition={{ delay: idx * 0.08, duration: 0.4 }}
+                className={`p-6 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ${accent}`}
               >
-                <div className="w-10 h-10 rounded-xl bg-[#0078B7]/10 flex items-center justify-center mb-5">
-                  <feature.icon className="w-5 h-5 text-[#0078B7]" />
+                <div className="w-10 h-10 rounded-xl bg-brand/10 flex items-center justify-center mb-4">
+                  <feature.icon className="w-5 h-5 text-brand" />
                 </div>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{feature.title}</h4>
                 <p className="text-sm text-gray-600 leading-relaxed">{feature.desc}</p>
@@ -98,120 +167,124 @@ const IndustryManufacturing = () => {
         </div>
       </section>
 
-      {/* Tier Modules */}
-      <section className="py-20 bg-[#f7f8fa]">
+      {/* Outcomes */}
+      <section className="py-24 bg-white">
         <div className="site-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Measurable outcomes</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">Results manufacturers see after implementation</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {outcomes.map((item, idx) => (
+              <motion.div
+                key={item.num}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1, duration: 0.4 }}
+                className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ${accent} relative overflow-hidden`}
+              >
+                <span className="text-2xl font-bold text-brand mb-3 block relative z-10">{item.num}</span>
+                <h4 className="text-sm font-bold text-gray-900 mb-2 relative z-10">{item.title}</h4>
+                <p className="text-sm text-gray-600 leading-relaxed relative z-10">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Modules */}
+      <section className="py-24 bg-gray-50">
+        <div className="site-wide">
+          <div className="text-center mb-16">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">ERP modules for manufacturing</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">Configured for Ethiopian operations</p>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {tiers.map((tier) => (
-              <div key={tier.title} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:border-[#0078B7]/30 transition-colors">
-                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-[#0078B7] bg-blue-50 rounded mb-3 uppercase tracking-wider">
+          <div className="grid gap-5 md:grid-cols-3">
+            {tiers.map((tier, idx) => (
+              <motion.div
+                key={tier.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1, duration: 0.4 }}
+                className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ${accent}`}
+              >
+                <span className="inline-block px-2.5 py-0.5 text-[10px] font-bold text-brand bg-brand/10 rounded mb-3 uppercase tracking-wider">
                   {tier.label}
                 </span>
                 <h4 className="text-sm font-bold text-gray-900 mb-2">{tier.title}</h4>
                 <p className="text-sm text-gray-600 leading-relaxed">{tier.desc}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Implementation Process */}
-      <section className="py-20 bg-[#f7f8fa]">
+      {/* Implementation */}
+      <section className="py-24 bg-gray-50">
         <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Implementation process
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              From discovery to go-live, BelTech delivers your manufacturing ERP with minimal disruption.
-            </p>
+          <div className="text-center mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Implementation process</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">From discovery to go-live</p>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-5">
             {[
-              { num: "01", title: "Discovery", desc: "Map your production workflows and BoM structure." },
-              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian tax and ES compliance." },
-              { num: "03", title: "Configure", desc: "Set up work orders, inventory, and quality checkpoints." },
-              { num: "04", title: "Deploy", desc: "Migrate data and go live on cloud or on-premise servers." },
-              { num: "05", title: "Train", desc: "Onsite training for your team in Addis Ababa, English and Amharic." },
-            ].map((step) => (
-              <div key={step.num} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col">
+              { num: "01", title: "Discovery", desc: "Map your workflows and processes.", icon: BarChart3 },
+              { num: "02", title: "Design", desc: "Configure Odoo/ERPNext for Ethiopian operations.", icon: Cog },
+              { num: "03", title: "Configure", desc: "Set up modules and workflows.", icon: Shield },
+              { num: "04", title: "Deploy", desc: "Migrate data and go live.", icon: Truck },
+              { num: "05", title: "Train", desc: "Onsite training in Addis Ababa.", icon: Users },
+            ].map((step, idx) => (
+              <motion.div
+                key={step.num}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.08, duration: 0.4 }}
+                className={`p-7 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col ${accent}`}
+              >
+                <div className="w-10 h-10 rounded-xl bg-brand/10 flex items-center justify-center mb-4">
+                  <step.icon className="w-5 h-5 text-brand" />
+                </div>
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="text-2xl font-bold text-[#0078B7]">{step.num}</span>
+                  <span className="text-2xl font-bold text-brand">{step.num}</span>
                   <h4 className="text-sm font-bold text-gray-900">{step.title}</h4>
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Local Impact */}
-      <section className="py-20 bg-white">
+      {/* Why BelTech */}
+      <section className="py-24 bg-white">
         <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Why Ethiopian manufacturers trust BelTech
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Local expertise, local currency, local support — built for Addis Ababa's industrial zones.
-            </p>
+          <div className="text-center mb-16">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Why Ethiopian manufacturers trust BelTech</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">Local expertise, local currency, local support</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3 text-center">
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ETB</div>
-              <p className="text-sm text-gray-600 font-medium">Pricing &amp; billing in Ethiopian birr</p>
-            </div>
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">ES + FDA</div>
-              <p className="text-sm text-gray-600 font-medium">Ethiopian Standards &amp; regulatory compliance</p>
-            </div>
-            <div className="bg-[#f7f8fa] p-8 rounded-2xl border border-gray-100">
-              <div className="text-2xl md:text-3xl font-bold text-[#0078B7] mb-2">Onsite</div>
-              <p className="text-sm text-gray-600 font-medium">Training in Addis Ababa, EN &amp; AM</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-20 bg-[#f7f8fa]">
-        <div className="site-wide">
-          <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Frequently asked questions
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Answers to common questions about manufacturing ERP in Ethiopia.
-            </p>
-          </div>
-          <div className="max-w-3xl mx-auto space-y-4">
             {[
-              {
-                q: "Can BelTech implement Odoo for my Addis Ababa factory?",
-                a: "Yes. We configure Odoo Manufacturing (MRP), Inventory, and Accounting for Ethiopian manufacturers, with BoM, work orders, and quality control aligned to Ethiopian Standards.",
-              },
-              {
-                q: "Is the system priced in Ethiopian birr?",
-                a: "Yes. All ERPNext and Odoo modules are configured for ETB currency, Ethiopian VAT, and withholding tax rules.",
-              },
-              {
-                q: "Do you provide onsite training?",
-                a: "Yes. Our team delivers onsite, role-based training for production, finance, and HR staff in Addis Ababa, in English and Amharic.",
-              },
-              {
-                q: "Can we deploy on-premise?",
-                a: "Yes. BelTech supports both cloud SaaS hosting and on-premise local server deployments for Ethiopian businesses requiring data residency.",
-              },
-            ].map((faq) => (
-              <div key={faq.q} className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-                <h4 className="text-sm font-bold text-gray-900 mb-2">{faq.q}</h4>
-                <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
-              </div>
+              { icon: DollarSign, label: "ETB", desc: "Production costing in birr" },
+              { icon: Shield, label: "Compliance", desc: "ES &amp; FDA quality checks" },
+              { icon: Users, label: "Onsite", desc: "Training EN &amp; AM" },
+            ].map((item, idx) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1, duration: 0.4 }}
+                className={`p-8 rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ${accent}`}
+              >
+                <div className="w-14 h-14 rounded-xl bg-brand/10 flex items-center justify-center mx-auto mb-4">
+                  <item.icon className="w-7 h-7 text-brand" />
+                </div>
+                <div className="text-3xl md:text-4xl font-bold text-brand mb-2">{item.label}</div>
+                <p className="text-sm text-gray-600 font-medium">{item.desc}</p>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -219,28 +292,47 @@ const IndustryManufacturing = () => {
 
       {/* CTA */}
       <section
-        className="relative py-16 text-white"
+        className="relative py-20 text-white"
         style={{
           backgroundImage: `url(${above_the_footer})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.7)" }}></div>
-        <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.6 }}></div>
+        <div className="absolute inset-0 z-0" style={{ backgroundColor: "rgba(0, 0, 0, 0.6)" }}></div>
+        <div className="absolute inset-0 z-0" style={{ background: "linear-gradient(to right, #0078B7, #005C8A)", opacity: 0.5 }}></div>
         <div className="site-shell relative z-10 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Let's discuss your manufacturing project.</h2>
-          <p className="text-base font-normal mb-8 max-w-2xl mx-auto text-white/90">
-            BelTech implements Odoo and ERPNext for manufacturers across Ethiopia, with onsite training in Addis Ababa.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8 py-3 text-base bg-white text-[#0078B7] font-semibold hover:bg-[#f7f8fa] transition-all" asChild>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-2xl md:text-3xl font-bold text-white mb-4"
+          >
+            Let&rsquo;s build your factory system.
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-base text-white/90 max-w-2xl mx-auto mb-8"
+          >
+            BelTech implements Odoo and ERPNext for manufacturers across Ethiopia.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
+            <Button size="lg" variant="ghost" className="px-8 py-3 text-base bg-[#0078B7] text-white hover:bg-[#005C8A] transition-all" asChild>
               <a href="/contact">Request a Consultation</a>
             </Button>
-            <Button size="lg" className="px-8 py-3 text-base border border-white/20 text-white hover:bg-white/10 transition-all" asChild>
+            <Button size="lg" variant="ghost" className="px-8 py-3 text-base bg-[#0078B7] text-white hover:bg-[#005C8A] transition-all" asChild>
               <a href="/industries">View All Industries</a>
             </Button>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>
