@@ -26,10 +26,10 @@ export function blogSeoFromInsight(
   insight: Insight,
   requestedPath?: string,
 ): PageSeo {
-  const id = insight.id || insight._id || slugFrom(insight.title);
+  const slug = slugFrom(insight.title);
   const path = requestedPath?.startsWith("/insights/")
-    ? `/insights/${id}`
-    : `/blog/${id}`;
+    ? `/insights/${slug}`
+    : `/blog/${slug}`;
   const description = clip(
     insight.description || stripHtml(insight.detail) || `${insight.title} — BelTech Solutions insights.`,
   );

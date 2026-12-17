@@ -430,8 +430,8 @@ async function loadDynamicRoutes() {
       payload?.data?.insights || payload?.insights || payload?.data || [];
     if (Array.isArray(insights)) {
       for (const insight of insights) {
-        const id = insight.id || insight._id || slugify(insight.title);
-        const path = `/blog/${id}`;
+        const slug = slugify(insight.title);
+        const path = `/blog/${slug}`;
         if (!id || data.routes[path] || extra[path]) continue;
         extra[path] = {
           title: `${insight.title} | BelTech Solutions`,

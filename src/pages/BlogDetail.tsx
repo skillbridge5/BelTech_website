@@ -20,7 +20,7 @@ const defaultInsights: Insight[] = [];
 
 
 const BlogDetail = () => {
-  const { id } = useParams<{ id: string }>();
+  const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
   const [insight, setInsight] = useState<Insight | null>(null);
   const [related, setRelated] = useState<Insight[]>([]);
@@ -30,12 +30,12 @@ const BlogDetail = () => {
 
   useEffect(() => {
     let active = true;
-    if (!id) return;
+    if (!slug) return;
 
     setLoading(true);
     setError(false);
 
-    const normalized = id.toLowerCase().trim();
+    const normalized = slug.toLowerCase().trim();
     const matches = (item: Insight) => {
       const itemId = (item._id || item.id || "").toLowerCase();
       const itemSlug = (item.title || "")
@@ -57,7 +57,7 @@ const BlogDetail = () => {
       );
     };
 
-    loadInsight(id)
+    loadInsight(slug)
       .then((item) => {
         if (!active) return;
         if (item && (item.title || item.detail)) {
@@ -112,7 +112,7 @@ const BlogDetail = () => {
     return () => {
       active = false;
     };
-  }, [id, location.pathname, attempt]);
+  }, [slug, location.pathname, attempt]);
 
   const handleRetry = () => {
     setAttempt((prev) => prev + 1);
@@ -305,12 +305,15 @@ const BlogDetail = () => {
             <h2 className="text-2xl font-extrabold text-gray-900">Related guides</h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {related.map((item) => {
-                const itemId = item._id || item.id;
-                if (!itemId) return null;
+                const itemSlug = (item.title || "")
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]+/g, "-")
+                  .replace(/(^-|-$)/g, "");
+                if (!itemSlug) return null;
                 return (
-                  <li key={itemId}>
+                  <li key={item._id || item.id}>
                     <Link
-                      to={`/blog/${itemId}`}
+                      to={`/blog/${itemSlug}`}
                       className="block rounded-xl border border-gray-200 bg-white px-5 py-4 font-semibold text-[#0078B7] transition hover:border-[#0078B7] hover:bg-[#f0f8fd]"
                     >
                       {item.title}

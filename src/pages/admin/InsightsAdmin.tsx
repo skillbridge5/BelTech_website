@@ -290,7 +290,7 @@ const InsightsAdmin = () => {
                     <td className="px-4 py-3 align-top">
                       <div className="flex items-center justify-end gap-1.5">
                         <a
-                          href={`/blog/${insight._id || insight.id}`}
+                          href={`/blog/${(insight.title || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="p-2 text-[#0078B7] hover:bg-blue-50 rounded-lg transition-colors"

@@ -24,7 +24,11 @@ const ArticleCard = ({
 }: {
   insight: InsightType;
 }) => {
-  const detailLink = `/blog/${insight._id || insight.id}`;
+  const slug = (insight.title || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+  const detailLink = `/blog/${slug}`;
   return (
     <Card className="border border-gray-200 flex flex-col rounded-lg hover:scale-[1.02] transition-all duration-300 bg-white overflow-hidden h-full">
       <Link to={detailLink} className="block overflow-hidden">
